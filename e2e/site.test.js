@@ -29,7 +29,7 @@ for (const route of routes) {
     expect(socialSize).toEqual([1200, 630]);
 
     // Scroll through so lazy images load, then check each one decoded.
-    const images = page.locator("main img");
+    const images = page.locator(".page-shell img");
     for (const image of await images.all()) {
       if (!(await image.isVisible())) continue; // e.g. collage photos hidden on phones
       await image.scrollIntoViewIfNeeded();
@@ -37,10 +37,12 @@ for (const route of routes) {
     }
     // Every content image carries its dimensions, so nothing shifts as it
     // loads. Decorative images (alt="", e.g. FlameMark's) are sized by CSS.
-    const unsized = await page.locator('main img:not([width]):not([alt=""])').evaluateAll((imgs) =>
+    const unsized = await page.locator('.page-shell img:not([width]):not([alt=""])').evaluateAll((imgs) =>
       imgs.filter((img) => !img.src.endsWith(".svg")).map((img) => img.alt),
     );
     expect(unsized).toEqual([]);
+    const unsizedVideos = await page.locator(".page-shell video:not([width]), .page-shell video:not([height])").count();
+    expect(unsizedVideos).toBe(0);
     expect(errors).toEqual([]);
   });
 }
@@ -206,7 +208,7 @@ test.describe("with reduced motion", () => {
 
   test("loops wait for the play button and the flame holds still", async ({ page }) => {
     await page.goto("/rexan-sound-system");
-    await expect(page.locator("main > header canvas")).toBeHidden();
+    await expect(page.getByRole("banner").locator("canvas")).toBeHidden();
     const video = page.locator("main video").first();
     await video.scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);

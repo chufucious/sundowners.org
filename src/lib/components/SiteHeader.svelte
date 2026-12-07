@@ -27,21 +27,30 @@
   // CompactLogo fades in from HANDOVER (halfway), where they also swap reach.
   let headerLogo;
   let logoSwap = $state(0);
+  let safeTop = 0;
+  function updateSafeTop() {
+    safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-area-top")) || 0;
+  }
   function updateLogoSwap() {
+    if (!headerLogo) return;
     const { top, height } = headerLogo.getBoundingClientRect();
+    if (!height) return;
     // Hand over as the logo leaves the usable area below the status bar.
-    const safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-area-top")) || 0;
     logoSwap = Math.min(Math.max((safeTop - top) / height, 0), 1);
   }
-  $effect(updateLogoSwap);
+  function handleResize() {
+    updateSafeTop();
+    updateLogoSwap();
+  }
+  $effect(handleResize);
   const headerLogoOpacity = $derived(1 - Math.min(logoSwap / 0.6, 1));
 </script>
 
-<svelte:window onscroll={updateLogoSwap} onresize={updateLogoSwap} />
+<svelte:window onscroll={updateLogoSwap} onresize={handleResize} />
 
 <header
   class={[
-    "col-span-12 relative overflow-hidden",
+    "col-span-12 relative overflow-clip",
     hero ? "h-[max(28rem,75svh)] md:h-[clamp(32rem,100svh,60rem)]" : "h-72",
     !hero && !smallHeader && "md:h-144",
   ]}
@@ -51,7 +60,7 @@
     bind:this={headerLogo}
     inert={logoSwap >= HANDOVER}
     style:opacity={headerLogoOpacity}
-    class="header-logo absolute -translate-x-1/2 z-20 block w-75 md:w-150 mix-blend-color-dodge"
+    class="header-logo absolute -translate-x-1/2 z-20 block w-75 md:w-150 mix-blend-color-dodge focus-visible:outline-orange-500 active:scale-[0.98] motion-safe:transition-transform"
   >
     <span class="relative block">
       <!-- Wordmark only; the sun mark (left 23%) is drawn by FlameMark. -->

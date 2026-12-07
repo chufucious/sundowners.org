@@ -43,11 +43,11 @@
   inert={swap < HANDOVER}
   onclick={toTop}
   style={motion}
-  class="fixed z-30 w-18 aspect-551/432 block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+  class="group fixed z-30 w-(--compact-logo-width) aspect-551/432 block focus-visible:outline-orange-500"
 >
   <!-- Use the texture's transparent headroom to restore the phone artwork's
        offset; keep the full link target below the safe edge. -->
-  <FlameMark active={progress > 0} class="absolute inset-0 -translate-y-3.5 md:translate-y-0" />
+  <FlameMark active={progress > 0} class="absolute inset-0 -translate-y-3.5 md:translate-y-0 group-active:scale-[0.96] motion-safe:transition-transform" />
 </a>
 
 <style>

@@ -13,7 +13,7 @@
             {href}
             tabindex="-1"
             aria-hidden="true"
-            class="block overflow-hidden"
+            class="block overflow-clip"
         >
             <enhanced:img
                 src={image}

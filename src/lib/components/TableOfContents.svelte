@@ -9,9 +9,17 @@
   let nav;
   let current = $state(); // set on mount from the scroll position
 
-  // The current section is the last heading scrolled past the top third.
+  // The current section is the last heading scrolled past the top third, or the
+  // last section once the page has reached the bottom (for tall screens).
   function updateCurrent() {
-    if (!nav.offsetParent) return; // hidden (phones): nothing to update
+    if (!nav.offsetParent || !sections.length) return; // hidden (phones): nothing to update
+    const atBottom =
+      document.documentElement.scrollHeight > innerHeight &&
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom) {
+      current = sections.at(-1).id;
+      return;
+    }
     const line = innerHeight / 3;
     let passed = sections[0].id;
     for (const { id } of sections) {
@@ -35,7 +43,7 @@
           href="#{id}"
           aria-current={current === id ? "location" : undefined}
           class={[
-            "relative -ml-px block py-1.5 pl-5 font-sans text-sm leading-snug transition-colors",
+            "relative -ml-px block py-1.5 pl-5 font-sans text-sm leading-snug transition-colors active:opacity-75 focus-visible:outline-offset-2",
             current === id
               ? "text-cyan-800" // matches the blue leaves fabric
               : "text-orange-800 hover:text-orange-950",

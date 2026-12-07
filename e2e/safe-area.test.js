@@ -7,7 +7,7 @@ test("homepage header fills the viewport and both logo links stay usable", async
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
-  const header = page.locator("main > header");
+  const header = page.getByRole("banner");
   const box = await header.boundingBox();
   const width = page.viewportSize().width;
   expect(box.x).toBeCloseTo(0, 0);
@@ -55,7 +55,7 @@ test("simulated safe insets keep both article headers full bleed and logos clear
       await page.goto(route);
       await page.addStyleTag({ content: `:root { --safe-area-top: ${top}px; --safe-area-left: ${left}px; --safe-area-right: ${right}px; }` });
       await page.evaluate(() => window.dispatchEvent(new Event("resize")));
-      const header = page.locator("main > header");
+      const header = page.getByRole("banner");
       const box = await header.boundingBox();
       expect(box.x).toBeCloseTo(0, 0);
       expect(box.y).toBeCloseTo(0, 0);
@@ -71,7 +71,7 @@ test("simulated safe insets keep both article headers full bleed and logos clear
       expect(logo.y).toBeGreaterThanOrEqual(top);
       expect(logo.x).toBeGreaterThanOrEqual(left);
       expect(logo.x + logo.width).toBeLessThanOrEqual(width - right + 1);
-      const footer = await page.locator("main > footer").boundingBox();
+      const footer = await page.getByRole("contentinfo").boundingBox();
       expect(footer.x).toBeGreaterThanOrEqual(left);
       expect(footer.x + footer.width).toBeLessThanOrEqual(width - right + 1);
       await header.evaluate((element) => scrollTo(0, element.getBoundingClientRect().bottom + scrollY + 200));

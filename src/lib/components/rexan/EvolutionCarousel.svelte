@@ -88,7 +88,7 @@
     onclick={() => scrollByCard(direction)}
     {disabled}
     aria-label={direction < 0 ? "Previous years" : "Next years"}
-    class="hit-area relative size-9 rounded-full bg-orange-950/10 hover:bg-orange-950/20 enabled:active:bg-orange-950/30 disabled:opacity-40 disabled:hover:bg-orange-950/10 text-orange-950 grid place-items-center cursor-pointer disabled:cursor-default"
+    class="hit-area relative size-9 rounded-full bg-orange-950/10 hover:bg-orange-950/20 enabled:active:bg-orange-950/30 disabled:opacity-40 disabled:hover:bg-orange-950/10 text-orange-950 grid place-items-center cursor-pointer disabled:cursor-default focus-visible:outline-offset-2"
   >
     <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true">
       <path
@@ -110,7 +110,7 @@
   aria-roledescription={isCarousel ? "carousel" : undefined}
   aria-label="Rexan, year by year"
   tabindex={isCarousel ? undefined : 0}
-  class={isCarousel ? undefined : "overflow-x-auto no-scrollbar focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"}
+  class={isCarousel ? undefined : "overflow-x-auto overscroll-x-contain no-scrollbar"}
 >
   <!-- Align the first and last cards with the reading column while scrolling
        across the full page. Real end spacers also work in Safari. -->
@@ -119,7 +119,7 @@
     onscroll={isCarousel ? updatePosition : undefined}
     style={isCarousel ? "--edge: max(0.5rem, calc((100% - var(--reading-width, 65ch)) / 2 - 1rem))" : undefined}
     class={isCarousel
-      ? "flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-[calc(var(--edge)+1rem)] pb-2 [--card-width:14rem] md:[--card-width:16rem] before:w-(--edge) before:shrink-0 after:w-[max(0px,calc(100%-var(--edge)-2rem-var(--card-width)))] after:shrink-0"
+      ? "flex gap-4 overflow-x-auto overscroll-x-contain no-scrollbar snap-x snap-mandatory scroll-pl-[calc(var(--edge)+1rem)] pb-2 [--card-width:14rem] md:[--card-width:16rem] before:w-(--edge) before:shrink-0 after:w-[max(0px,calc(100%-var(--edge)-2rem-var(--card-width)))] after:shrink-0"
       : "mx-auto min-w-200 max-w-400 px-6 grid grid-cols-7 gap-x-4 pb-2"}
   >
     <!-- Each card: the drawing on a pale wash of its year's fabric, then the

@@ -20,7 +20,7 @@ for (const width of [320, 390, 767]) {
         await page.goto(route);
         await page.evaluate(() => document.fonts.ready);
         await expectPageToFit(page);
-        await page.locator("main > footer").scrollIntoViewIfNeeded();
+        await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
         // The scroll-linked logo confirms hydration has installed the handlers
         // before we try the gallery controls on slower mobile browsers.
         await expect(page.getByRole("link", { name: "Sundowners home", exact: true })).toBeVisible();

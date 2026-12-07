@@ -48,7 +48,7 @@ Shared media components live in `src/lib/components/`:
 
 - `Photo.svelte`: captioned image; accepts `image`, `alt`, `caption`, and optional `sizes`, `class`, and `grow`.
 - `PhotoRow.svelte`: a `photos` array of `{ image, alt, caption }`; matches image heights on desktop and stacks on phones.
-- `VideoLoop.svelte`: silent inline video; accepts `src`, `poster`, `label`, `caption`, and optional `ratio` and `class`.
+- `VideoLoop.svelte`: silent inline video; accepts `src`, `poster`, `label`, `caption`, and optional `width`, `height`, `grow`, `ratio`, and `class`.
 
 ## Add an article
 

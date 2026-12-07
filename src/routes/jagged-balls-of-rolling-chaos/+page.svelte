@@ -20,9 +20,8 @@
   const sectionTitle = Object.fromEntries(sections.map(({ id, title }) => [id, title]));
 </script>
 
-<!-- scroll-mt clears the compact logo when jumping to a section. -->
 {#snippet sectionHeading(id)}
-  <h2 {id} class="scroll-mt-24">{sectionTitle[id]}</h2>
+  <h2 {id}>{sectionTitle[id]}</h2>
 {/snippet}
 
 <article class="col-span-12 pt-8 grid grid-cols-1 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,80rem)_minmax(12rem,1fr)] {articleLayout}">
@@ -290,7 +289,7 @@
           </li>
         </ul>
       </section>
-      <p class="">
+      <p>
         <a href="/" class="text-orange-950 underline hover:text-orange-700"
           >Back to home</a
         >

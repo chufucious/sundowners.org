@@ -11,7 +11,7 @@ test("client navigation updates the hero and one set of social tags", async ({ p
   await page.goto("/");
   const documentStarted = await page.evaluate(() => performance.timeOrigin);
   const banner = "Sundowners walking in Black Rock City";
-  const header = page.locator("main > header");
+  const header = page.getByRole("banner");
   const homeHeight = (await header.boundingBox()).height;
   const homeImage = await header.getByRole("img", { name: banner, exact: true }).evaluate((image) => image.src);
 
@@ -106,7 +106,7 @@ test("client navigation updates the hero and one set of social tags", async ({ p
 
 test("an uncached Rexan hero paints its placeholder during client navigation", async ({ page }, testInfo) => {
   await page.goto("/");
-  const header = page.locator("main > header");
+  const header = page.getByRole("banner");
   const photo = header.locator('img[fetchpriority="high"]');
   await expect.poll(() => photo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
   const documentStarted = await page.evaluate(() => performance.timeOrigin);
@@ -143,7 +143,7 @@ test("an uncached Rexan hero paints its placeholder during client navigation", a
 
 test("the banner paints a placeholder when client navigation returns home", async ({ page }, testInfo) => {
   await page.goto("/rexan-sound-system");
-  const header = page.locator("main > header");
+  const header = page.getByRole("banner");
   const photo = header.locator('img[fetchpriority="high"]');
   await expect.poll(() => photo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
   const documentStarted = await page.evaluate(() => performance.timeOrigin);

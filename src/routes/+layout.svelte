@@ -78,11 +78,11 @@
   Skip to main content
 </a>
 
-<main class="page-shell grid grid-cols-12 gap-4 font-mono text-pretty pb-32 bg-orange-100">
+<div class="page-shell grid grid-cols-12 gap-4 font-mono text-pretty pb-32 bg-orange-100">
   <SiteHeader hero={page.data.headerImage} smallHeader={page.data.smallHeader} />
-  <div id="main-content" class="contents">
+  <main id="main-content" class="col-span-12 grid grid-cols-12 gap-4">
     {@render children()}
-  </div>
+  </main>
   <footer class="col-span-12">
     <img
       src={logoLion}
@@ -144,7 +144,7 @@
       </p>
     </div>
   </footer>
-</main>
+</div>
 
 {#if import.meta.env.DEV}
   <Agentation />

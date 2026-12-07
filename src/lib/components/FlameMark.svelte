@@ -304,6 +304,9 @@
     let lastDraw = null;
     let timeUniform;
     let introUniform;
+    let program = null;
+    let buffer = null;
+    let texture = null;
     const frameInterval = 1000 / 30;
 
     const draw = (now) => {
@@ -340,7 +343,10 @@
     // Visibility changes only start/stop the loop; keep the WebGL resources.
     $effect(() => {
       shouldAnimate = active && pageVisible && !document.hidden && !reduceMotion;
-      if (reduceMotion) status = "reduced motion";
+      if (reduceMotion) {
+        running = false;
+        status = "reduced motion";
+      }
       syncAnimation();
     });
 
@@ -362,23 +368,35 @@
     // Everything the flame draws with. Runs again when the browser restores a
     // context it dropped (memory pressure, a long-backgrounded tab on iOS).
     const setup = () => {
-      const program = gl.createProgram();
+      program = gl.createProgram();
+      let vs = null;
+      let fs = null;
       try {
-        gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vertexShader));
-        gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, fragmentShader));
+        vs = compile(gl, gl.VERTEX_SHADER, vertexShader);
+        fs = compile(gl, gl.FRAGMENT_SHADER, fragmentShader);
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
         gl.linkProgram(program);
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
           status = "link failed: " + gl.getProgramInfoLog(program);
+          gl.deleteProgram(program);
+          program = null;
           return;
         }
       } catch (error) {
         status = "compile failed: " + error.message;
+        gl.deleteProgram(program);
+        program = null;
         return;
+      } finally {
+        if (vs) gl.deleteShader(vs);
+        if (fs) gl.deleteShader(fs);
       }
       gl.useProgram(program);
 
       // One quad covering the canvas.
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(
         gl.ARRAY_BUFFER,
         new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
@@ -391,7 +409,8 @@
       introUniform = gl.getUniformLocation(program, "intro");
       const markScaleUniform = gl.getUniformLocation(program, "markScale");
 
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       // Premultiply on upload so linear filtering doesn't blend the colors
       // with the black stored in transparent pixels (a dark, crawling rim).
@@ -447,6 +466,13 @@
       observer.disconnect();
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", setup);
+      image.onload = null;
+      image.onerror = null;
+      if (!gl.isContextLost()) {
+        if (texture) gl.deleteTexture(texture);
+        if (buffer) gl.deleteBuffer(buffer);
+        if (program) gl.deleteProgram(program);
+      }
       running = false;
     };
   });

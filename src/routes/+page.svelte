@@ -53,10 +53,26 @@
         sameAs: ["https://www.instagram.com/sundownerssafari/", "https://www.facebook.com/sundownersbrc"],
     });
 
+    const galleryButtonClass = "hit-area relative underline hover:text-orange-700 active:text-orange-950 cursor-pointer";
+
     function updateGalleryEnds() {
+        if (!gallery) return;
         galleryAtStart = gallery.scrollLeft <= 1;
         galleryAtEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
     }
+
+    $effect(() => {
+        if (!gallery) return;
+        updateGalleryEnds();
+        const observer = new ResizeObserver(updateGalleryEnds);
+        observer.observe(gallery);
+        // Lazy images inside #gallery expand scrollWidth when they finish loading.
+        gallery.addEventListener("load", updateGalleryEnds, true);
+        return () => {
+            observer.disconnect();
+            gallery.removeEventListener("load", updateGalleryEnds, true);
+        };
+    });
 
 </script>
 
@@ -404,7 +420,7 @@
             class="col-start-2 col-span-10 md:col-start-2 md:col-span-10 md:w-3/4 md:mx-auto grid grid-cols-2 md:grid-cols-3 items-start"
         >
             {#each build2026Photos as { image, alt } (image)}
-                <div class="aspect-4/3 overflow-hidden">
+                <div class="aspect-4/3 overflow-clip">
                     <enhanced:img
                         src={image}
                         sizes="(max-width: 768px) 42vw, 21vw"
@@ -425,14 +441,14 @@
             <button
                 type="button"
                 onclick={() => scrollGallery(-1)}
-                class={["hit-area relative underline hover:text-orange-700 active:text-orange-950 cursor-pointer", galleryAtStart && "invisible"]}
+                class={[galleryButtonClass, galleryAtStart && "invisible"]}
             >
                 ← back
             </button>
             <button
                 type="button"
                 onclick={() => scrollGallery(1)}
-                class={["hit-area relative underline hover:text-orange-700 active:text-orange-950 cursor-pointer", galleryAtEnd && "invisible"]}
+                class={[galleryButtonClass, galleryAtEnd && "invisible"]}
             >
                 more photos →
             </button>
@@ -462,7 +478,7 @@
                 {:else}
                     <enhanced:img
                         src={image}
-                        sizes="(max-width: 768px) 100vw, 400px"
+                        sizes="(max-width: 768px) 100vw, 680px"
                         {alt}
                         loading="lazy"
                         class={["w-full object-cover snap-start", fit]}

@@ -18,7 +18,7 @@ const scrollLogoOff = (page, fraction) =>
 
 // Scrolls until the header (and its logo) is just out of view, or further.
 const scrollPastHeader = (page, extra = 200) =>
-  page.locator("main > header").evaluate((header, extra) => scrollTo(0, header.getBoundingClientRect().bottom + scrollY + extra), extra);
+  page.getByRole("banner").evaluate((header, extra) => scrollTo(0, header.getBoundingClientRect().bottom + scrollY + extra), extra);
 
 test("the still mark stands in while the flame's WebGL context is lost", async ({ page }) => {
   // iOS drops WebGL contexts under memory pressure and in long-backgrounded
@@ -180,11 +180,12 @@ test("the rexan post leads with its own photo as the header", async ({ page }) =
   // The page supplies headerImage from its load(); other pages keep the
   // default banner at its usual height.
   await page.goto("/rexan-sound-system");
-  const hero = page.locator("main > header img[alt^='Rexan at dusk']");
+  const header = page.getByRole("banner");
+  const hero = header.locator("img[alt^='Rexan at dusk']");
   await expect(hero).toBeVisible();
-  const { height } = await page.locator("main > header").boundingBox();
+  const { height } = await header.boundingBox();
   expect(height).toBeGreaterThan(page.viewportSize().height * 0.7);
 
   await page.goto("/");
-  await expect(page.locator("main > header img[alt='Sundowners walking in Black Rock City']")).toBeVisible();
+  await expect(header.locator("img[alt='Sundowners walking in Black Rock City']")).toBeVisible();
 });

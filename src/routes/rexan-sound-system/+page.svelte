@@ -52,9 +52,8 @@
   const sectionTitle = Object.fromEntries(sections.map(({ id, title }) => [id, title]));
 </script>
 
-<!-- scroll-mt clears the compact logo when jumping to a section. -->
 {#snippet sectionHeading(id)}
-  <h2 {id} class="scroll-mt-24 pt-8 md:pt-12">{sectionTitle[id]}</h2>
+  <h2 {id} class="pt-8 md:pt-12">{sectionTitle[id]}</h2>
 {/snippet}
 
 <!-- The hero photo is the site header on this page (headerImage in +page.server.ts). -->
@@ -251,6 +250,8 @@
       <VideoLoop
         src={duskLoop}
         poster={duskLoopPoster}
+        width={1280}
+        height={720}
         label="Rexan at dusk on the playa, headlight eyes glowing, a DJ up top and people walking past"
         caption="Rexan at dusk on the playa."
       />
@@ -290,23 +291,26 @@
       </p>
     </ArticleText>
 
-    <!-- Aspect ratios are the encoded clips' own: 720×1100 and 1280×720. -->
     <div class="{photoColumn} my-12 flex flex-col md:flex-row gap-10 md:gap-6">
       <!-- Full width on a phone, this tall clip would fill the screen. -->
       <VideoLoop
         src={panelTestLoop}
         poster={panelTestLoopPoster}
+        width={720}
+        height={1100}
+        grow
         label="A laser-cut zebra panel lying on the floor, its LEDs shifting through pink, red and white"
         caption="Testing a zebra panel's LEDs before it goes on the car."
-        ratio={720 / 1100}
         class="max-md:w-3/4 max-md:mx-auto"
       />
       <VideoLoop
         src={panelsLoop}
         poster={panelsLoopPoster}
+        width={1280}
+        height={720}
+        grow
         label="Rexan's zebra-striped LED panels glowing purple, green and pink over the rear wheel"
         caption="The panels on Rexan, part of the roughly 4,000 LEDs the batteries carry."
-        ratio={1280 / 720}
       />
     </div>
 
