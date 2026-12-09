@@ -528,9 +528,8 @@
         {/each}
 
         <div class="story-diagram">
-          <p class="story-diagram__caption">
-            Proposed 2027 layout: line array tops and side-tower subs.
-          </p>
+          <h3 class="benefit__title">Proposed 2027 layout</h3>
+          <p class="story-diagram__lede">Line array tops and side-tower subs.</p>
           <SideTowersDiagram />
         </div>
       </section>
@@ -1191,10 +1190,16 @@
     margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
   }
 
-  .story-diagram__caption {
-    margin-block: 0 1.5rem;
+  /* Set apart like the benefits above it: a rule, then a heading. */
+  .story-diagram {
+    padding-block-start: 1.75rem;
+    border-block-start: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .story-diagram__lede {
+    margin-block: 0.5rem 2rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--color-orange-800);
   }
 
