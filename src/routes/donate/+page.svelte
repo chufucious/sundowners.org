@@ -191,13 +191,6 @@
     },
   ];
 
-  const schedule = [
-    { when: "Dec – mid-Jan", what: "Fundraise and close the campaign in January" },
-    { when: "February", what: "Order the QSC rig, replacement inverter, and steel for mounts" },
-    { when: "April", what: "Weld brackets, wire the rig, and sound-check in Reno" },
-    { when: "August 2027", what: "Roll Rexan out for year ten on the playa" },
-  ];
-
   const faqs = [
     {
       question: "Is my donation tax-deductible or eligible for employer matching?",
@@ -532,18 +525,6 @@
           <p class="story-diagram__lede">Line array tops and side-tower subs.</p>
           <SideTowersDiagram />
         </div>
-      </section>
-
-      <section class="story-section" aria-labelledby="schedule">
-        <h2 id="schedule">Schedule</h2>
-        <dl class="ruled-list">
-          {#each schedule as step (step.when)}
-            <div class="ruled-list__row">
-              <dt class="ruled-list__key">{step.when}</dt>
-              <dd class="ruled-list__val">{step.what}</dd>
-            </div>
-          {/each}
-        </dl>
       </section>
 
       <section class="story-section" aria-labelledby="faq">
