@@ -850,16 +850,16 @@
   .rail-card {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    padding-block: 1.5rem;
-    padding-inline: 1.35rem;
+    gap: 1.75rem;
+    padding-block: 2rem;
+    padding-inline: clamp(1.35rem, 5cqi, 1.75rem);
     background-color: var(--color-orange-50);
   }
 
   .rail-goal {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.5rem;
   }
 
   /* One line at one size: the amount raised in bold, the goal in a lighter
@@ -904,7 +904,7 @@
   .action-group {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.85rem;
   }
 
   .action-group--row {
@@ -1000,15 +1000,15 @@
   /* Compact facts inside rail when no supporters are listed yet */
   .rail-facts {
     margin: 0;
-    padding-block-start: 0.25rem;
+    padding-block-start: 0.5rem;
     border-block-start: 1px solid var(--color-orange-200);
   }
 
   .rail-facts__row {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    padding-block: 0.65rem;
+    gap: 0.25rem;
+    padding-block: 0.9rem;
   }
 
   .rail-facts__row + .rail-facts__row {
