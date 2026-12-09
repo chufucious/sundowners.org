@@ -44,7 +44,7 @@
   /* The tag overlaps the sticker's wheels, like a label stuck on top. */
   .donate-fab__tag {
     margin-block-start: -2.5rem;
-    padding: 0.4rem 0.75rem;
+    padding: 0.6rem 1rem;
     border: 2px solid white;
     border-radius: 0.85rem;
     background-color: var(--color-orange-500);
@@ -54,7 +54,9 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    line-height: 1.2;
+    line-height: 1;
+    /* Caps only, so trim the empty descender space for even padding. */
+    text-box: trim-both cap alphabetic;
     /* One line, a little narrower than the sticker. */
     white-space: nowrap;
     text-align: center;
