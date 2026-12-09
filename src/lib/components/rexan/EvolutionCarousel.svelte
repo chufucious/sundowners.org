@@ -223,14 +223,10 @@
 </div>
 
 <style>
-  /* A pale blueprint: blue wash with a faint grid, dashed parts in blue. */
+  /* A pale blueprint: blue wash, dashed parts in blue. */
   .blueprint {
     --blueprint-ink: oklch(0.45 0.14 255);
     background-color: oklch(0.94 0.03 240);
-    background-image:
-      linear-gradient(color-mix(in oklch, var(--blueprint-ink) 10%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklch, var(--blueprint-ink) 10%, transparent) 1px, transparent 1px);
-    background-size: 12px 12px;
   }
 
   .blueprint__plan {
