@@ -142,24 +142,12 @@
     {
       name: "Core upgrade",
       amount: "$19,200",
-      summary: "Proper line array, deeper bass, and playa-grade mounting and power.",
-      items: [
-        "4× QSC LA112 line array tops (2 per side), fanless convection cooling for playa dust",
-        "Array frames, ground-stack kits, rigging hardware, and covers",
-        "1× QSC LS218 dual-18″ sub alongside our two existing KS118s",
-        "Welded hang points, shock-isolated platforms, and weatherproof cabling",
-        "Replacement 6 kW pure-sine battery inverter and Honda EU3200i backup generator",
-      ],
+      summary: "Concert-grade speakers, deeper bass, and playa-grade mounts and power.",
     },
     {
       name: "Stretch goal",
       amount: "$22,400",
       summary: "Adds a second dual-18″ sub.",
-      items: [
-        "Everything in the core upgrade",
-        "Second QSC LS218 dual-18″ subwoofer for balanced low end on both sides",
-        "Second sub mount, jumper cabling, and intake dust protection",
-      ],
     },
   ];
 
@@ -544,11 +532,6 @@
                 <p class="tier-block__amount tabular-nums">{tier.amount}</p>
               </div>
               <p class="tier-block__summary">{tier.summary}</p>
-              <ul class="tier-block__items">
-                {#each tier.items as item (item)}
-                  <li>{item}</li>
-                {/each}
-              </ul>
             </div>
           {/each}
         </div>
@@ -1329,7 +1312,7 @@
   }
 
   .tier-block__summary {
-    margin-block: 0.5rem 1.25rem;
+    margin-block: 0.5rem 0;
     font-size: var(--text-body);
     line-height: 1.5;
     color: var(--color-orange-900);
@@ -1368,7 +1351,6 @@
     color: var(--color-orange-700);
   }
 
-  .tier-block__items,
   .spec-list {
     display: flex;
     flex-direction: column;
@@ -1386,7 +1368,6 @@
     margin-block-start: 1.1rem;
   }
 
-  .tier-block__items li::marker,
   .spec-list li::marker {
     color: oklch(0.666 0.179 58.32);
   }
