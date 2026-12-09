@@ -364,7 +364,7 @@
     </div>
 
     <!-- Sticky action rail (right col spanning full story on desktop, right after hero on phones) -->
-    <aside class="campaign-rail" aria-label="Donation summary">
+    <aside id="give" class="campaign-rail" aria-label="Donation summary">
       <!-- A cream panel in a sunflower-fabric frame, like a flyer pinned beside the story. -->
       <div
         class="pattern-frame fabric-shadow rail-frame"
@@ -729,6 +729,11 @@
   }
 
   /* Page dots; the current one is a short bar that fills while autoplaying. */
+  /* Anchor target for "Donate" links on the page; clears the fixed logo. */
+  #give {
+    scroll-margin-block-start: calc(var(--compact-logo-height) + var(--safe-area-top) + 1.5rem);
+  }
+
   .hero-dots {
     display: flex;
     justify-content: center;
