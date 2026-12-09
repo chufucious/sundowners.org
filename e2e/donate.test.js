@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-test("the floating donate button opens /donate and hides while there", async ({ page }) => {
+test("the floating donate link opens /donate and hides while there", async ({ page }) => {
   await page.goto("/");
-  const fab = page.getByRole("link", { name: "Help Rexan Get Louder: donate to the 2027 sound upgrade" });
+  // The sticker on wide screens, the bottom bar on phones; role queries skip
+  // whichever one is display: none.
+  const fab = page.getByRole("link", { name: /help rexan get louder/i });
   await expect(fab).toBeVisible();
 
   const box = await fab.boundingBox();
@@ -55,4 +57,20 @@ test("the floating donate button opens /donate and hides while there", async ({ 
   // The camp-tips guide keeps its list text clear of the button.
   await page.goto("/jagged-balls-of-rolling-chaos");
   await expect(fab).toHaveCount(0);
+});
+
+test("phones get a Donate and Share bar once the rail's buttons scroll away", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Wide screens keep the sticky rail instead.");
+  await page.goto("/donate");
+  const bar = page.locator(".donate-sticky");
+  await expect(bar).toBeHidden();
+
+  // Story heading at the top of the screen, the rail's buttons above it.
+  await page.locator("#why-2027").evaluate((el) => el.scrollIntoView());
+  await expect(bar.getByRole("link", { name: "Donate", exact: true })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Share" })).toBeVisible();
+
+  // Hidden again at the matching pair at the end of the story.
+  await page.locator(".story-footer").scrollIntoViewIfNeeded();
+  await expect(bar).toBeHidden();
 });

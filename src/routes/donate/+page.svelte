@@ -79,6 +79,27 @@
 
   const donateHref = DONATION_URL || DONATION_EMAIL;
 
+  // Phones: between the rail's Donate and Share buttons (scrolled away above)
+  // and the matching pair at the end of the story, a bar with the same
+  // buttons slides up from the bottom edge, as on GoFundMe.
+  let stickyShown = $state(false);
+
+  $effect(() => {
+    const [railGroup, footerGroup] = document.querySelectorAll(".campaign-layout .action-group");
+    const update = () => {
+      stickyShown =
+        railGroup.getBoundingClientRect().bottom < 0 &&
+        footerGroup.getBoundingClientRect().top > window.innerHeight;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  });
+
   let copied = $state(false);
   let copyTimer;
 
@@ -554,6 +575,17 @@
       </div>
     </div>
   </div>
+
+  <div class={["donate-sticky", stickyShown && "is-shown"]} inert={!stickyShown}>
+    <p class="donate-sticky__line tabular-nums">
+      {#if supporters.length > 0}
+        <strong>{supporters[0].name}</strong>{supporters.length > 1 ? ` + ${supporters.length - 1} others` : ""} donated
+      {:else}
+        <strong>{formatDollars(AMOUNT_RAISED)} raised</strong> of {formatDollars(activeGoal)}
+      {/if}
+    </p>
+    {@render actionButtons("row")}
+  </div>
 </div>
 
 <style>
@@ -925,6 +957,65 @@
     align-items: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 0.75rem;
+  }
+
+  /* The phone bar with Donate and Share (see stickyShown). Hidden below the
+     bottom edge until it's needed; wide screens have the sticky rail instead. */
+  .donate-sticky {
+    display: none;
+  }
+
+  @container (width < 54rem) {
+    .donate-sticky {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 30;
+      display: grid;
+      gap: 0.6rem;
+      padding-block: 0.75rem calc(0.75rem + var(--safe-area-bottom));
+      padding-inline: calc(1rem + var(--safe-area-left)) calc(1rem + var(--safe-area-right));
+      border-block-start: 1px solid oklch(0.84 0.05 60);
+      background-color: var(--color-orange-50);
+      box-shadow: 0 -2px 8px oklch(0 0 none / 0.08);
+      translate: 0 100%;
+      visibility: hidden;
+    }
+
+    .donate-sticky.is-shown {
+      translate: 0 0;
+      visibility: visible;
+    }
+
+    .donate-sticky .action-group--row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .donate-sticky__line {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-fine);
+    color: var(--color-orange-800);
+  }
+
+  .donate-sticky__line strong {
+    font-weight: 600;
+    color: var(--color-orange-950);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .donate-sticky {
+      transition:
+        translate 250ms var(--ease-out),
+        visibility 0s 250ms;
+    }
+
+    .donate-sticky.is-shown {
+      transition:
+        translate 250ms var(--ease-out),
+        visibility 0s;
+    }
   }
 
   .btn {
