@@ -175,6 +175,7 @@
   // Plain-language benefits up front; the gear behind each one as a short list.
   const workBreakdown = [
     {
+      icon: "sound",
       title: "Sound that reaches the whole dance floor",
       body: "Clear music from the front of the crowd to the back, and deeper bass you can feel. The new speakers have no fans, so fine playa dust can’t choke them in the middle of a set.",
       specs: [
@@ -183,16 +184,19 @@
       ],
     },
     {
+      icon: "mount",
       title: "Speakers that stay put",
       body: "Rexan bounces across miles of rutted lakebed with 30 people dancing on deck. In 2026 that cracked our old mounts. New welded mounts hold every speaker steady all week.",
       specs: ["Welded hang points and side brackets", "Shock-isolated platforms", "Grade-8 / M20 hardware"],
     },
     {
+      icon: "sun",
       title: "Music from sundown to sunrise",
       body: "A bigger system needs more power through 10-hour nights. A new inverter keeps the power steady (ours drifted in 2026), and a quiet backup generator takes over if the batteries run low.",
       specs: ["6 kW pure-sine battery inverter", "Honda EU3200i backup generator"],
     },
     {
+      icon: "wind",
       title: "Built for dust storms",
       body: "Sealed cables, dust filters, and spare parts keep the rig playing when the wind picks up.",
       specs: [
@@ -255,6 +259,62 @@
       />
     </svg>
   </button>
+{/snippet}
+
+<!-- Hand-drawn-style line icons for the benefits, in the boho line-art
+     manner: rays, arches, dots, swirls. Decorative; the heading carries the meaning. -->
+{#snippet benefitIcon(name)}
+  <svg
+    viewBox="0 0 48 48"
+    class="benefit__icon"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {#if name === "sound"}
+      <!-- A speaker cone sending out rainbow arches, dots carried to the far side. -->
+      <circle cx="10" cy="24" r="3.5" />
+      <path d="M17 17a10 10 0 0 1 0 14" />
+      <path d="M22 12a17 17 0 0 1 0 24" />
+      <path d="M27 7a24 24 0 0 1 0 34" />
+      <circle cx="34" cy="16" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="37" cy="24" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="34" cy="32" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="41" cy="20" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="41" cy="28" r="0.9" fill="currentColor" stroke="none" />
+    {:else if name === "mount"}
+      <!-- A speaker box bolted to its bracket, standing firm on the playa. -->
+      <rect x="15" y="6" width="18" height="24" rx="2.5" />
+      <circle cx="24" cy="21" r="5" />
+      <circle cx="24" cy="11.5" r="1.75" />
+      <path d="M12 30h24M15 30v6M33 30v6M12 36h24" />
+      <circle cx="18" cy="33" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="30" cy="33" r="0.9" fill="currentColor" stroke="none" />
+      <path d="M6 42h4M14 42h8M26 42h8M38 42h4" />
+    {:else if name === "sun"}
+      <!-- A half sun on the horizon with rays, a crescent moon and stars above. -->
+      <path d="M12 36a12 12 0 0 1 24 0" />
+      <path d="M24 20v-4M15 24.5l-2.5-2.5M33 24.5l2.5-2.5M10 31H6M42 31h-4" />
+      <path d="M4 36h40M10 41h28" />
+      <path d="M37 6a5 5 0 1 0 5 7 4 4 0 0 1-5-7z" />
+      <circle cx="10" cy="10" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="6" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="28" cy="10" r="0.9" fill="currentColor" stroke="none" />
+    {:else}
+      <!-- Wind curling into spirals, with specks of dust. -->
+      <path d="M5 18h22a5 5 0 1 0-5-5" />
+      <path d="M5 26h30a5.5 5.5 0 1 1-5.5 5.5" />
+      <path d="M5 34h14" />
+      <circle cx="38" cy="14" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="42" cy="20" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="25" cy="40" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="40" r="0.9" fill="currentColor" stroke="none" />
+    {/if}
+  </svg>
 {/snippet}
 
 {#snippet actionButtons(layout = "stack")}
@@ -517,7 +577,10 @@
         <h2 id="what-it-covers">What your donation builds</h2>
         {#each workBreakdown as part (part.title)}
           <div class="benefit">
-            <h3 class="benefit__title">{part.title}</h3>
+            <h3 class="benefit__title">
+              {@render benefitIcon(part.icon)}
+              {part.title}
+            </h3>
             <p>{part.body}</p>
             <ul class="spec-list">
               {#each part.specs as spec (spec)}
@@ -1325,11 +1388,21 @@
   }
 
   .benefit__title {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
     font-family: var(--font-serif);
     font-size: var(--text-h3);
     font-weight: 600;
     line-height: 1.25;
     color: var(--color-orange-950);
+  }
+
+  .benefit__icon {
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    color: var(--color-orange-700);
   }
 
   .tier-block__items,
