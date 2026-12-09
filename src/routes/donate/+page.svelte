@@ -12,6 +12,7 @@
   import rexanDancer from "#lib/assets/Photos/rexan-dancer.jpg?w=400;800;1200&enhanced";
   import rexanTempleBurn from "#lib/assets/Photos/rexan-temple-burn.jpg?w=400;800;1200&enhanced";
   import rexanReflection from "#lib/assets/Photos/rexan-reflection.jpg?w=400;800;1200&enhanced";
+  import patternSunrise from "#lib/assets/wax-fabric/sunrise.jpeg?w=600&format=avif&quality=50";
   import patternSunflower from "#lib/assets/wax-fabric/sunflower.webp?w=600&format=avif&quality=50";
   import patternChickens from "#lib/assets/wax-fabric/chickens.webp?w=600&format=avif&quality=50";
   import patternLeaves from "#lib/assets/wax-fabric/leaves.jpeg?w=600&format=avif&quality=50";
@@ -319,7 +320,7 @@
       <!-- A cream panel in a sunflower-fabric frame, like a flyer pinned beside the story. -->
       <div
         class="pattern-frame fabric-shadow rail-frame"
-        style:background-image="url({patternSunflower})"
+        style:background-image="url({patternSunrise})"
       >
         <div class="rail-card">
           <div class="rail-goal">
@@ -713,8 +714,9 @@
   }
 
   /* Sticky right action rail */
+  /* The yellow-and-purple sunburst fabric, echoing the band under the header. */
   .rail-frame {
-    --tint: #a07517;
+    --tint: #5b2d72;
     padding: 0.5rem;
   }
 
@@ -829,13 +831,15 @@
     inline-size: auto;
   }
 
-  /* Same colours as the floating Donate button, so the action looks the same everywhere. */
+  /* The site's orange button, as on the footer's Email and Instagram links. */
   .btn--primary {
-    --btn-bg: oklch(0.266 0.079 36.26);
-    --btn-accent: oklch(0.75 0.183 55.93);
     border: 1px solid transparent;
-    background-color: var(--btn-bg);
-    color: oklch(0.98 0.016 73.68);
+    background-color: var(--color-orange-500);
+    color: var(--color-orange-950);
+  }
+
+  .btn--primary:active {
+    background-color: var(--color-orange-600);
   }
 
   .btn--secondary {
@@ -855,7 +859,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn--primary:hover {
-      background-color: color-mix(in oklch, var(--btn-bg) 86%, var(--btn-accent));
+      background-color: var(--color-orange-400);
     }
 
     .btn--secondary:hover {
