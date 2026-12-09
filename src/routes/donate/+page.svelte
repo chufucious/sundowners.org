@@ -468,7 +468,7 @@
           {/each}
         </div>
 
-        <h3 class="sub-heading">What smaller contributions cover</h3>
+        <h3 class="sub-heading">What your contributions cover</h3>
         <p>
           Any amount helps—even a modest gift pays for parts the build depends on.
         </p>
