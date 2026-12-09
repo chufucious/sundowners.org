@@ -1,5 +1,6 @@
 <script>
   import { resolve } from "$app/paths";
+  import PhotoRow from "#lib/components/PhotoRow.svelte";
   import EvolutionCarousel from "#lib/components/rexan/EvolutionCarousel.svelte";
   import SideTowersDiagram from "#lib/components/rexan/SideTowersDiagram.svelte";
   import logoLion from "#lib/assets/logo/lion.svg";
@@ -95,7 +96,6 @@
   const contributionExamples = [
     { amount: "$50", covers: "Dust intake mesh filters, DeoxIT, and connector weatherproofing" },
     { amount: "$150", covers: "Weatherproof powerCON and XLR speaker cable runs and spares" },
-    { amount: "$384", covers: "One share if 50 Sundowners split the core goal evenly" },
     { amount: "$1,000", covers: "Welded hang points, shock-isolated platforms, and grade-8/M20 hardware" },
   ];
 
@@ -121,15 +121,13 @@
   const beforeAfter = [
     {
       image: sunrise2025,
-      tape: "Sunrise, 2025",
       alt: "Rexan at sunrise in 2025 with speakers on the top bar and subs on the passenger side",
-      caption: "The trash-fence dance floor we’re building year ten for.",
+      caption: "Sunrise, 2025: the trash-fence dance floor we’re building year ten for.",
     },
     {
       image: afterMounts2026,
-      tape: "2026: mounts cracked",
       alt: "Rexan in 2026 with the K12.2s stacked in pairs on each side after the pole mounts cracked",
-      caption: "The lakebed cracked the old pole mounts, so we’re rebuilding the rigging from the frame up.",
+      caption: "2026, after the lakebed cracked the old pole mounts: why we’re rebuilding the rigging from the frame up.",
     },
   ];
 
@@ -215,7 +213,6 @@
 
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
-    <p class="eyebrow">Rexan · 2017 → 2027</p>
     <h1 class="campaign-title">
       <span class="campaign-title__big">Year Ten</span>
       <span class="campaign-title__sub">Help upgrade Rexan’s sound system for 2027</span>
@@ -227,7 +224,7 @@
     <div class="campaign-hero">
       <figure class="hero-figure">
         <div
-          class="pattern-frame relative p-2 -rotate-1 drop-shadow-xl"
+          class="pattern-frame p-2 -rotate-1 drop-shadow-xl"
           style:background-image="url({patternSunflower})"
         >
           <enhanced:img
@@ -237,10 +234,6 @@
             class="[inline-size:100%] h-auto block"
             fetchpriority="high"
           />
-          <!-- Label-maker tape, as on the homepage's hero photo. -->
-          <p class="label-tape hero-tape">
-            <span class="fabric-shadow">Ten years on the playa</span>
-          </p>
         </div>
       </figure>
 
@@ -364,25 +357,8 @@
           us a serious assist to make this happen. Now it’s on us to cover the rest.
         </p>
 
-        <!-- Before and after: what we play for, and what the lakebed did to the mounts. -->
         <div class="story-photos">
-          {#each beforeAfter as photo (photo.tape)}
-            <figure class="story-photo" style:flex-grow={photo.image.img.w / photo.image.img.h}>
-              <div class="relative">
-                <enhanced:img
-                  src={photo.image}
-                  sizes="(max-width: 864px) 46vw, 22rem"
-                  alt={photo.alt}
-                  loading="lazy"
-                  class="[inline-size:100%] h-auto block"
-                />
-                <p class="label-tape story-photo__tape">
-                  <span class="fabric-shadow">{photo.tape}</span>
-                </p>
-              </div>
-              <figcaption class="story-photo__caption">{photo.caption}</figcaption>
-            </figure>
-          {/each}
+          <PhotoRow photos={beforeAfter} />
         </div>
       </section>
 
@@ -517,7 +493,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    margin-block: 0.5rem 0;
+    margin-block: 0;
     font-family: var(--font-garamond);
     font-weight: 400;
     color: var(--color-orange-950);
@@ -534,36 +510,6 @@
     line-height: 1.25;
     text-wrap: balance;
     color: var(--color-orange-900);
-  }
-
-  /* Label-maker tape on the hero photo, matching the homepage's greeting. */
-  .label-tape {
-    --tint: #a07517;
-    margin: 0;
-    font: 400 min(11px, 2.6vw) / 2.9 var(--font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--color-orange-50);
-  }
-
-  .label-tape > span {
-    padding: 0.55em 1em;
-    background: var(--color-orange-950);
-  }
-
-  @container (width >= 48rem) {
-    .label-tape {
-      font-size: clamp(11px, 1.15cqi, 14px);
-      letter-spacing: 0.14em;
-    }
-  }
-
-  .hero-tape {
-    position: absolute;
-    inset-inline-start: -0.5rem;
-    inset-block-end: 1.25rem;
-    rotate: -3deg;
   }
 
   /* Mobile: Hero -> Rail -> Story. Desktop: Hero + Story on left, sticky Rail on right. */
@@ -938,32 +884,8 @@
     margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
   }
 
-  /* Before and after, side by side at matched heights (flex-grow is each photo's aspect ratio). */
   .story-photos {
-    display: flex;
-    gap: clamp(0.75rem, 2.5vw, 1.25rem);
     margin-block-start: 2rem;
-  }
-
-  .story-photo {
-    flex-basis: 0;
-    min-inline-size: 0;
-    margin: 0;
-  }
-
-  .story-photo__tape {
-    position: absolute;
-    inset-inline-start: -0.4rem;
-    inset-block-end: 0.9rem;
-    rotate: -2deg;
-  }
-
-  .story-photo__caption {
-    margin-block-start: 0.75rem;
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--color-orange-900);
   }
 
   .story-diagram {
