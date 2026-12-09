@@ -149,7 +149,6 @@
   .donate-bar__button {
     flex: none;
     padding: 0.85rem 1.25rem;
-    border-radius: 999px;
     background-color: var(--color-orange-500);
     font-family: var(--font-mono);
     font-size: 0.875rem;

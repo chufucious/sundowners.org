@@ -1087,7 +1087,6 @@
     min-block-size: 2.9rem;
     padding-block: 0.75rem;
     padding-inline: 1.15rem;
-    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: var(--text-small);
     font-weight: 600;

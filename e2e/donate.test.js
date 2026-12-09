@@ -65,8 +65,8 @@ test("phones get a Donate and Share bar once the rail's buttons scroll away", as
   const bar = page.locator(".donate-sticky");
   await expect(bar).toBeHidden();
 
-  // Story heading at the top of the screen, the rail's buttons above it.
-  await page.locator("#why-2027").evaluate((el) => el.scrollIntoView());
+  // The story's carousel at the top of the screen, the rail's buttons well above it.
+  await page.locator(".story-carousel").evaluate((el) => el.scrollIntoView());
   await expect(bar.getByRole("link", { name: "Donate", exact: true })).toBeVisible();
   await expect(bar.getByRole("button", { name: "Share" })).toBeVisible();
 
