@@ -29,15 +29,18 @@ test("the floating donate button opens /donate and hides while there", async ({ 
   await expect(page.getByText("We’ll reply with bank transfer details.").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Share" }).first()).toBeVisible();
 
-  // The hero gallery steps through photos with its buttons and wraps around.
+  // The hero gallery advances on its own until someone uses its buttons.
   const heroAlt = () => page.locator(".hero-slide.is-active img").getAttribute("alt");
-  const first = await heroAlt();
+  const start = await heroAlt();
+  await expect.poll(heroAlt, { timeout: 5_000 }).not.toBe(start);
   await page.getByRole("button", { name: "Next photo" }).click();
-  expect(await heroAlt()).not.toBe(first);
-  await page.getByRole("button", { name: "Previous photo" }).click();
-  await page.getByRole("button", { name: "Previous photo" }).click();
+  const picked = await heroAlt();
+  await page.waitForTimeout(3_500);
+  expect(await heroAlt()).toBe(picked);
   await page.getByRole("button", { name: "Next photo" }).click();
-  expect(await heroAlt()).toBe(first);
+  expect(await heroAlt()).not.toBe(picked);
+  await page.getByRole("button", { name: "Previous photo" }).click();
+  expect(await heroAlt()).toBe(picked);
 
   // FAQ accordion opens when clicked.
   const faq = page.locator("details.faq-item").first();

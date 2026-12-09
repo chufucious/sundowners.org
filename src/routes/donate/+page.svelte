@@ -32,6 +32,22 @@
   ];
   let heroIndex = $state(0);
 
+  // Step through the photos every 3s until someone taps the photo or an
+  // arrow; then they're in charge. No auto-advance for reduced motion.
+  let heroAutoplay = $state(true);
+  $effect(() => {
+    if (!heroAutoplay || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      heroIndex = (heroIndex + 1) % heroPhotos.length;
+    }, 3000);
+    return () => clearInterval(timer);
+  });
+
+  function stepHero(direction) {
+    heroAutoplay = false;
+    heroIndex = (heroIndex + direction + heroPhotos.length) % heroPhotos.length;
+  }
+
   // Drop in the Mercury (or fiscal sponsor / Givebutter) URL once ready.
   const DONATION_URL = "";
   const DONATION_EMAIL =
@@ -200,7 +216,7 @@
 {#snippet galleryButton(direction)}
   <button
     type="button"
-    onclick={() => (heroIndex = (heroIndex + direction + heroPhotos.length) % heroPhotos.length)}
+    onclick={() => stepHero(direction)}
     aria-label={direction < 0 ? "Previous photo" : "Next photo"}
     class="hit-area relative size-9 rounded-full bg-orange-950/10 hover:bg-orange-950/20 active:bg-orange-950/30 text-orange-950 grid place-items-center cursor-pointer focus-visible:outline-offset-2"
   >
@@ -293,7 +309,7 @@
           class="hero-gallery__next"
           tabindex="-1"
           aria-hidden="true"
-          onclick={() => (heroIndex = (heroIndex + 1) % heroPhotos.length)}
+          onclick={() => stepHero(1)}
         ></button>
       </div>
 
