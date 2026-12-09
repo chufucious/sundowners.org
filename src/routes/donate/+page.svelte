@@ -1000,7 +1000,7 @@
 
   /* Blocks get more room on both sides than paragraphs do. */
   .story-section > :is(.story-carousel, .story-photos, .story-diagram, .tier-list, .ruled-list, .benefit),
-  .story-section > :is(.story-carousel, .story-photos, .story-diagram, .tier-list, .ruled-list, .benefit) + * {
+  .story-section > :is(.story-carousel, .tier-list, .benefit) + * {
     margin-block-start: var(--space-block);
   }
 
@@ -1094,6 +1094,12 @@
     margin-block: 0;
   }
 
+  /* Each benefit is its own small section under a hairline, like the tiers. */
+  .benefit {
+    padding-block-start: 1.75rem;
+    border-block-start: 1px solid oklch(0.84 0.05 60);
+  }
+
   .benefit > * + * {
     margin-block-start: 0.75rem;
   }
@@ -1101,7 +1107,7 @@
   .benefit__title {
     font-family: var(--font-serif);
     font-size: 1.35rem;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.25;
     color: var(--color-orange-950);
   }
