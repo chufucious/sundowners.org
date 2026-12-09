@@ -12,9 +12,9 @@
 </script>
 
 {#if visible}
-  <a href={donatePath} aria-label="Donate to the Rexan 2027 sound upgrade" class="donate-fab">
+  <a href={donatePath} aria-label="Turn it up! Donate to the Rexan 2027 sound upgrade" class="donate-fab">
     <enhanced:img src={rexanDusk} alt="" sizes="96px" class="donate-fab__sticker" />
-    <span class="donate-fab__tag">Donate</span>
+    <span class="donate-fab__tag">Turn it up!</span>
   </a>
 {/if}
 

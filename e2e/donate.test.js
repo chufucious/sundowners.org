@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("the floating donate button opens /donate and hides while there", async ({ page }) => {
   await page.goto("/");
-  const fab = page.getByRole("link", { name: "Donate to the Rexan 2027 sound upgrade" });
+  const fab = page.getByRole("link", { name: "Turn it up! Donate to the Rexan 2027 sound upgrade" });
   await expect(fab).toBeVisible();
 
   const box = await fab.boundingBox();
