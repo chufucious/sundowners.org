@@ -416,7 +416,7 @@
     <!-- Main story column -->
     <div class="campaign-story">
       <section class="story-section" aria-labelledby="why-2027">
-        <h2 id="why-2027">Why year ten</h2>
+        <h2 id="why-2027">A Decade of Sunrises on the Playa</h2>
         <p>
           2027 marks a decade since we first brought Sundowners and Rexan to Black Rock City—and
           it’s Rexan’s 10th birthday too. Over that decade, Rexan’s sound system has grown with us
