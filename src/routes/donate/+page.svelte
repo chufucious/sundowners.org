@@ -298,7 +298,7 @@
       >
         {#each heroPhotos as photo, i (photo.alt)}
           <div
-            class={["hero-slide pattern-frame p-2 drop-shadow-xl", i === heroIndex && "is-active"]}
+            class={["hero-slide pattern-frame drop-shadow-xl", i === heroIndex && "is-active"]}
             style:background-image="url({photo.fabric})"
             style:rotate="{photo.tilt}deg"
             data-depth={(i - heroIndex + heroPhotos.length) % heroPhotos.length}
@@ -592,6 +592,8 @@
 
 <style>
   .campaign-shell {
+    /* Fabric frames: thin on phones, 0.5rem on wide screens. */
+    --frame-width: clamp(0.25rem, 1.2vw, 0.5rem);
     container-type: inline-size;
     inline-size: 100%;
     max-inline-size: 72rem;
@@ -674,6 +676,7 @@
 
   .hero-slide {
     grid-area: 1 / 1;
+    padding: var(--frame-width);
     z-index: 0;
     opacity: 0;
   }
@@ -858,7 +861,7 @@
   /* The yellow-and-purple sunburst fabric, echoing the band under the header. */
   .rail-frame {
     --tint: #5b2d72;
-    padding: 0.5rem;
+    padding: var(--frame-width);
   }
 
   .rail-card {
