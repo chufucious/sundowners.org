@@ -491,13 +491,6 @@
                 </li>
               {/each}
             </ul>
-          {:else}
-            <dl class="rail-facts">
-              <div class="rail-facts__row">
-                <dt>Timeline</dt>
-                <dd>Raising through mid-January for the April Reno build</dd>
-              </div>
-            </dl>
           {/if}
         </div>
       </div>
@@ -524,8 +517,9 @@
         </p>
         <p>
           <strong
-            ><a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer">QSC</a>, the
-            maker of our system, has brought Sundowners on as a sponsored artist</strong
+            ><a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer">QSC</a>, one of
+            the best-known names in concert and club sound and the maker of our system, has brought
+            Sundowners on as a sponsored artist</strong
           > and is giving
           us a serious assist to make this happen. Now it’s on us to cover the rest.
         </p>
@@ -1157,36 +1151,6 @@
     }
   }
 
-  /* Compact facts inside rail when no supporters are listed yet */
-  .rail-facts {
-    margin: 0;
-    padding-block-start: 0.5rem;
-    border-block-start: 1px solid var(--color-orange-200);
-  }
-
-  .rail-facts__row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-block: 0.9rem;
-  }
-
-  .rail-facts__row dt {
-    font-family: var(--font-mono);
-    font-size: var(--text-fine);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-orange-800);
-  }
-
-  .rail-facts__row dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    line-height: 1.5;
-    color: var(--color-orange-950);
-  }
 
   /* Supporter feed inside rail once donations are added */
   .supporter-list {
