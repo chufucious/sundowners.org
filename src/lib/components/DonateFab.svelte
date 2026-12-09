@@ -12,9 +12,9 @@
 </script>
 
 {#if visible}
-  <a href={donatePath} aria-label="Turn it up! Donate to the Rexan 2027 sound upgrade" class="donate-fab">
+  <a href={donatePath} aria-label="Help Rexan Get Louder: donate to the 2027 sound upgrade" class="donate-fab">
     <enhanced:img src={rexanDusk} alt="" sizes="96px" class="donate-fab__sticker" />
-    <span class="donate-fab__tag">Turn it up!</span>
+    <span class="donate-fab__tag">Help Rexan Get Louder</span>
   </a>
 {/if}
 
@@ -50,7 +50,7 @@
     margin-block-start: -0.9rem;
     padding: 0.4rem 0.75rem;
     border: 2px solid white;
-    border-radius: 999px;
+    border-radius: 0.85rem;
     background-color: var(--color-orange-500);
     color: var(--color-orange-950);
     font-family: var(--font-mono);
@@ -58,7 +58,11 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    line-height: 1;
+    line-height: 1.2;
+    /* Two short lines, about as wide as the photo. */
+    max-inline-size: 7.5rem;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .donate-fab:focus-visible {
