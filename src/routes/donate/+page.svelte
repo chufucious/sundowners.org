@@ -1131,7 +1131,7 @@
     margin-block-start: calc(var(--space-block) + 1rem);
     font-family: var(--font-serif);
     font-size: var(--text-h3);
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.25;
     color: var(--color-orange-950);
   }
@@ -1171,7 +1171,7 @@
     margin: 0;
     font-family: var(--font-serif);
     font-size: var(--text-h3);
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.2;
     color: var(--color-orange-950);
   }
