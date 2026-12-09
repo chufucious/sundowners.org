@@ -582,7 +582,6 @@
   }
 
   .campaign-header {
-    max-inline-size: 54rem;
     margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
   }
 
@@ -598,10 +597,12 @@
   }
 
   .campaign-title__big {
-    font-size: clamp(3.5rem, 2rem + 7cqi, 7rem);
+    /* Sized so the one-line title spans the page's width: in Garamond it's
+       about 8.3em wide. */
+    font-size: 11.9cqi;
     line-height: 0.9;
     letter-spacing: -0.015em;
-    text-wrap: balance;
+    white-space: nowrap;
   }
 
   .campaign-title__sub {
