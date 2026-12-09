@@ -1,5 +1,4 @@
-// The 2027 sound-upgrade fundraiser. Update AMOUNT_RAISED as donations arrive;
-// the /donate page and the floating sticker both read from here.
+// The 2027 sound-upgrade fundraiser. Update AMOUNT_RAISED as donations arrive.
 export const AMOUNT_RAISED = 0;
 export const CORE_GOAL = 19200;
 export const STRETCH_GOAL = 22400;
