@@ -470,8 +470,7 @@
 
         <h3 class="sub-heading">What smaller contributions cover</h3>
         <p>
-          If 50 of us chip in about <span class="tabular-nums">$384</span> each, we hit the core
-          goal. Any amount helps—even a modest gift pays for parts the build depends on.
+          Any amount helps—even a modest gift pays for parts the build depends on.
         </p>
         <dl class="ruled-list">
           {#each contributionExamples as item (item.amount)}
