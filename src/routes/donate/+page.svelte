@@ -1,6 +1,6 @@
 <script>
   import { resolve } from "$app/paths";
-  import PhotoRow from "#lib/components/PhotoRow.svelte";
+  import EvolutionCarousel from "#lib/components/rexan/EvolutionCarousel.svelte";
   import SideTowersDiagram from "#lib/components/rexan/SideTowersDiagram.svelte";
   import logoLion from "#lib/assets/logo/lion.svg";
   import heroRexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=400;800;1200&enhanced";
@@ -118,6 +118,21 @@
     },
   ];
 
+  const beforeAfter = [
+    {
+      image: sunrise2025,
+      tape: "Sunrise, 2025",
+      alt: "Rexan at sunrise in 2025 with speakers on the top bar and subs on the passenger side",
+      caption: "The trash-fence dance floor we’re building year ten for.",
+    },
+    {
+      image: afterMounts2026,
+      tape: "2026: mounts cracked",
+      alt: "Rexan in 2026 with the K12.2s stacked in pairs on each side after the pole mounts cracked",
+      caption: "The lakebed cracked the old pole mounts, so we’re rebuilding the rigging from the frame up.",
+    },
+  ];
+
   const schedule = [
     { when: "Dec – mid-Jan", what: "Fundraise and close the campaign in January" },
     { when: "February", what: "Order the QSC rig, replacement inverter, and steel for mounts" },
@@ -200,10 +215,11 @@
 
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
-    <h1 class="campaign-title">Upgrade Rexan’s Sound System for 2027</h1>
-    <p class="campaign-subtitle">
-      Ten years of Sundowners and Rexan on the playa. Help us build the 2027 rig.
-    </p>
+    <p class="eyebrow">Rexan · 2017 → 2027</p>
+    <h1 class="campaign-title">
+      <span class="campaign-title__big">Year Ten</span>
+      <span class="campaign-title__sub">Help upgrade Rexan’s sound system for 2027</span>
+    </h1>
   </header>
 
   <div class="campaign-layout">
@@ -211,7 +227,7 @@
     <div class="campaign-hero">
       <figure class="hero-figure">
         <div
-          class="pattern-frame p-2 drop-shadow-xl"
+          class="pattern-frame relative p-2 -rotate-1 drop-shadow-xl"
           style:background-image="url({patternSunflower})"
         >
           <enhanced:img
@@ -221,6 +237,10 @@
             class="[inline-size:100%] h-auto block"
             fetchpriority="high"
           />
+          <!-- Label-maker tape, as on the homepage's hero photo. -->
+          <p class="label-tape hero-tape">
+            <span class="fabric-shadow">Ten years on the playa</span>
+          </p>
         </div>
       </figure>
 
@@ -240,67 +260,81 @@
 
     <!-- Sticky action rail (right col spanning full story on desktop, right after hero on phones) -->
     <aside class="campaign-rail" aria-label="Donation summary">
-      <div class="rail-card">
-        <div class="rail-goal">
-          <p class="rail-goal__figure tabular-nums">
-            <strong>{formatDollars(AMOUNT_RAISED)}</strong>
-            <span class="rail-goal__of">
-              of {formatDollars(activeGoal)} raised
-            </span>
-          </p>
-          <div
-            class="progress-track"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={activeGoal}
-            aria-valuenow={AMOUNT_RAISED}
-            aria-valuetext={`${formatDollars(AMOUNT_RAISED)} of ${formatDollars(activeGoal)} raised`}
-          >
-            <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
-          </div>
-          <p class="rail-goal__sub tabular-nums">
-            Stretch goal: {formatDollars(STRETCH_GOAL)} (second dual-18″ sub){#if supporters.length > 0}
-              · {supporters.length} {supporters.length === 1 ? "donation" : "donations"}{/if}
-          </p>
-        </div>
-
-        {@render actionButtons("stack")}
-
-        {#if supporters.length > 0}
-          <ul class="supporter-list" aria-label="Recent donations">
-            {#each supporters as supporter (`${supporter.name}-${supporter.date}`)}
-              <li class="supporter-row">
-                <span class="supporter-row__avatar" aria-hidden="true">
-                  {initialsOf(supporter.name)}
+      <!-- A cream panel in a sunflower-fabric frame, like a flyer pinned beside the story. -->
+      <div
+        class="pattern-frame fabric-shadow rail-frame"
+        style:background-image="url({patternSunflower})"
+      >
+        <div class="rail-card">
+          <div class="rail-goal">
+            <!-- Lead with the goal until money comes in, instead of an empty bar. -->
+            {#if AMOUNT_RAISED > 0}
+              <p class="rail-goal__figure tabular-nums">
+                <strong>{formatDollars(AMOUNT_RAISED)}</strong>
+                <span class="rail-goal__of">
+                  of {formatDollars(activeGoal)} raised
                 </span>
-                <div class="supporter-row__body">
-                  <p class="supporter-row__name">{supporter.name}</p>
-                  <p class="supporter-row__meta tabular-nums">
-                    <strong>{formatDollars(supporter.amount)}</strong> · {supporter.date}
-                  </p>
-                  {#if supporter.note}
-                    <p class="supporter-row__note">{supporter.note}</p>
-                  {/if}
-                </div>
-              </li>
-            {/each}
-          </ul>
-        {:else}
-          <dl class="rail-facts">
-            <div class="rail-facts__row">
-              <dt>Timeline</dt>
-              <dd>Raising through mid-January for the April Reno build</dd>
-            </div>
-            <div class="rail-facts__row">
-              <dt>Per person</dt>
-              <dd class="tabular-nums">About $384 each if 50 of us pitch in</dd>
-            </div>
-            <div class="rail-facts__row">
-              <dt>Account</dt>
-              <dd>Direct to Sundowners LLC (fiscal sponsorship in progress)</dd>
-            </div>
-          </dl>
-        {/if}
+              </p>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={activeGoal}
+                aria-valuenow={AMOUNT_RAISED}
+                aria-valuetext={`${formatDollars(AMOUNT_RAISED)} of ${formatDollars(activeGoal)} raised`}
+              >
+                <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
+              </div>
+            {:else}
+              <p class="rail-goal__figure tabular-nums">
+                <strong>{formatDollars(CORE_GOAL)}</strong>
+                <span class="rail-goal__of">to build the year-ten rig</span>
+              </p>
+            {/if}
+            <p class="rail-goal__sub tabular-nums">
+              Stretch goal: {formatDollars(STRETCH_GOAL)} (second dual‑18″ sub){#if supporters.length > 0}
+                · {supporters.length} {supporters.length === 1 ? "donation" : "donations"}{/if}
+            </p>
+          </div>
+
+          {@render actionButtons("stack")}
+
+          {#if supporters.length > 0}
+            <ul class="supporter-list" aria-label="Recent donations">
+              {#each supporters as supporter (`${supporter.name}-${supporter.date}`)}
+                <li class="supporter-row">
+                  <span class="supporter-row__avatar" aria-hidden="true">
+                    {initialsOf(supporter.name)}
+                  </span>
+                  <div class="supporter-row__body">
+                    <p class="supporter-row__name">{supporter.name}</p>
+                    <p class="supporter-row__meta tabular-nums">
+                      <strong>{formatDollars(supporter.amount)}</strong> · {supporter.date}
+                    </p>
+                    {#if supporter.note}
+                      <p class="supporter-row__note">{supporter.note}</p>
+                    {/if}
+                  </div>
+                </li>
+              {/each}
+            </ul>
+          {:else}
+            <dl class="rail-facts">
+              <div class="rail-facts__row">
+                <dt>Timeline</dt>
+                <dd>Raising through mid-January for the April Reno build</dd>
+              </div>
+              <div class="rail-facts__row">
+                <dt>Per person</dt>
+                <dd class="tabular-nums">About $384 each if 50 of us pitch in</dd>
+              </div>
+              <div class="rail-facts__row">
+                <dt>Account</dt>
+                <dd>Direct to Sundowners LLC (fiscal sponsorship in progress)</dd>
+              </div>
+            </dl>
+          {/if}
+        </div>
       </div>
     </aside>
 
@@ -315,6 +349,9 @@
           that carries our sunrise sets out at the trash fence
           (<a href={resolve("/rexan-sound-system")}>read the full story</a>).
         </p>
+        <div class="story-carousel">
+          <EvolutionCarousel />
+        </div>
         <p>
           Art cars that roam deep into the day and night take a beating. Instead of patching what
           wore out in 2026, we’re giving Rexan a proper line array, more low end, and mounting and
@@ -327,21 +364,25 @@
           us a serious assist to make this happen. Now it’s on us to cover the rest.
         </p>
 
+        <!-- Before and after: what we play for, and what the lakebed did to the mounts. -->
         <div class="story-photos">
-          <PhotoRow
-            photos={[
-              {
-                image: sunrise2025,
-                alt: "Rexan at sunrise in 2025 with speakers on the top bar and subs on the passenger side",
-                caption: "Sunrise, 2025: the trash-fence dance floor we’re building year ten for.",
-              },
-              {
-                image: afterMounts2026,
-                alt: "Rexan in 2026 with the K12.2s stacked in pairs on each side after the pole mounts cracked",
-                caption: "2026, after the lakebed cracked the old pole mounts: why we’re rebuilding the rigging from the frame up.",
-              },
-            ]}
-          />
+          {#each beforeAfter as photo (photo.tape)}
+            <figure class="story-photo" style:flex-grow={photo.image.img.w / photo.image.img.h}>
+              <div class="relative">
+                <enhanced:img
+                  src={photo.image}
+                  sizes="(max-width: 864px) 46vw, 22rem"
+                  alt={photo.alt}
+                  loading="lazy"
+                  class="[inline-size:100%] h-auto block"
+                />
+                <p class="label-tape story-photo__tape">
+                  <span class="fabric-shadow">{photo.tape}</span>
+                </p>
+              </div>
+              <figcaption class="story-photo__caption">{photo.caption}</figcaption>
+            </figure>
+          {/each}
         </div>
       </section>
 
@@ -473,23 +514,56 @@
   }
 
   .campaign-title {
-    margin-block: 0;
-    font-family: var(--font-sans);
-    font-size: clamp(2.1rem, 1.35rem + 3.2cqi, 3.75rem);
-    font-weight: 300;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    text-wrap: balance;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block: 0.5rem 0;
+    font-family: var(--font-garamond);
+    font-weight: 400;
     color: var(--color-orange-950);
   }
 
-  .campaign-subtitle {
-    margin-block: 0.75rem 0;
-    font-family: var(--font-garamond);
-    font-size: clamp(1.25rem, 1.05rem + 0.8cqi, 1.65rem);
-    line-height: 1.35;
+  .campaign-title__big {
+    font-size: clamp(3.5rem, 2rem + 7cqi, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+  }
+
+  .campaign-title__sub {
+    font-size: clamp(1.35rem, 1.1rem + 1cqi, 1.85rem);
+    line-height: 1.25;
+    text-wrap: balance;
     color: var(--color-orange-900);
+  }
+
+  /* Label-maker tape on the hero photo, matching the homepage's greeting. */
+  .label-tape {
+    --tint: #a07517;
+    margin: 0;
+    font: 400 min(11px, 2.6vw) / 2.9 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-orange-50);
+  }
+
+  .label-tape > span {
+    padding: 0.55em 1em;
+    background: var(--color-orange-950);
+  }
+
+  @container (width >= 48rem) {
+    .label-tape {
+      font-size: clamp(11px, 1.15cqi, 14px);
+      letter-spacing: 0.14em;
+    }
+  }
+
+  .hero-tape {
+    position: absolute;
+    inset-inline-start: -0.5rem;
+    inset-block-end: 1.25rem;
+    rotate: -3deg;
   }
 
   /* Mobile: Hero -> Rail -> Story. Desktop: Hero + Story on left, sticky Rail on right. */
@@ -557,16 +631,18 @@
   }
 
   /* Sticky right action rail */
+  .rail-frame {
+    --tint: #a07517;
+    padding: 0.5rem;
+  }
+
   .rail-card {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
     padding-block: 1.5rem;
     padding-inline: 1.35rem;
-    border: 1px solid var(--color-orange-200);
-    border-radius: 0.5rem;
-    background-color: oklch(1 0 none);
-    box-shadow: 0 2px 12px oklch(0.3 0.05 45 / 0.06);
+    background-color: var(--color-orange-50);
   }
 
   .rail-goal {
@@ -642,7 +718,7 @@
     min-block-size: 2.9rem;
     padding-block: 0.75rem;
     padding-inline: 1.15rem;
-    border-radius: 0.375rem;
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 0.875rem;
     font-weight: 600;
@@ -660,21 +736,23 @@
     inline-size: auto;
   }
 
+  /* Same colours as the floating Donate button, so the action looks the same everywhere. */
   .btn--primary {
-    --btn-bg: oklch(0.705 0.213 47.6);
+    --btn-bg: oklch(0.266 0.079 36.26);
+    --btn-accent: oklch(0.75 0.183 55.93);
     border: 1px solid transparent;
     background-color: var(--btn-bg);
-    color: var(--color-orange-950);
-    transition: background-color 160ms var(--ease-out);
+    color: oklch(0.98 0.016 73.68);
+  }
+
+  .btn--primary .btn__icon {
+    color: var(--btn-accent);
   }
 
   .btn--secondary {
     border: 1px solid oklch(0.78 0.07 55);
     background-color: transparent;
     color: var(--color-orange-950);
-    transition:
-      background-color 160ms var(--ease-out),
-      border-color 160ms var(--ease-out);
   }
 
   .btn:focus-visible {
@@ -688,7 +766,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn--primary:hover {
-      background-color: color-mix(in oklch, var(--btn-bg) 82%, white);
+      background-color: color-mix(in oklch, var(--btn-bg) 86%, var(--btn-accent));
     }
 
     .btn--secondary:hover {
@@ -855,8 +933,37 @@
     color: var(--color-orange-950);
   }
 
+  /* Let the carousel cards line up with the text edge and run to the column's edges. */
+  .story-carousel {
+    margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
+  }
+
+  /* Before and after, side by side at matched heights (flex-grow is each photo's aspect ratio). */
   .story-photos {
+    display: flex;
+    gap: clamp(0.75rem, 2.5vw, 1.25rem);
     margin-block-start: 2rem;
+  }
+
+  .story-photo {
+    flex-basis: 0;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .story-photo__tape {
+    position: absolute;
+    inset-inline-start: -0.4rem;
+    inset-block-end: 0.9rem;
+    rotate: -2deg;
+  }
+
+  .story-photo__caption {
+    margin-block-start: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--color-orange-900);
   }
 
   .story-diagram {
@@ -1023,9 +1130,9 @@
 
   .faq-item__body p {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.65;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.55;
     color: var(--color-orange-900);
   }
 

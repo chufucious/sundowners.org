@@ -14,11 +14,12 @@ test("the floating donate button opens /donate and hides while there", async ({ 
 
   await fab.click();
   await expect(page).toHaveURL("/donate");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upgrade Rexan’s Sound System for 2027");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Year Ten\s*Help upgrade Rexan’s sound system for 2027/);
   await expect(fab).toHaveCount(0);
 
-  await expect(page.getByRole("progressbar")).toBeVisible();
-  await expect(page.getByText("of $19,200 raised")).toBeVisible();
+  // With nothing raised yet, the card leads with the goal instead of an empty bar.
+  await expect(page.getByRole("progressbar")).toHaveCount(0);
+  await expect(page.getByText("to build the year-ten rig")).toBeVisible();
   await expect(page.getByText("$19,200").first()).toBeVisible();
   await expect(page.getByText("$22,400").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Email for transfer details" }).first()).toHaveAttribute(
@@ -37,4 +38,8 @@ test("the floating donate button opens /donate and hides while there", async ({ 
   await page.getByRole("link", { name: "Back to home", exact: true }).click();
   await expect(page).toHaveURL("/");
   await expect(fab).toBeVisible();
+
+  // The camp-tips guide keeps its list text clear of the button.
+  await page.goto("/jagged-balls-of-rolling-chaos");
+  await expect(fab).toHaveCount(0);
 });
