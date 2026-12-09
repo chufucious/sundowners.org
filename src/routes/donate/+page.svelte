@@ -32,20 +32,25 @@
   ];
   let heroIndex = $state(0);
 
-  // Step through the photos every 3s until someone taps the photo or an
-  // arrow; then they're in charge. No auto-advance for reduced motion.
+  // The current dot fills over 5s and the photo changes when it's full, until
+  // someone taps the photo, an arrow or a dot; then they're in charge. The fill
+  // only runs without reduced motion, so neither does the auto-advance.
   let heroAutoplay = $state(true);
-  $effect(() => {
-    if (!heroAutoplay || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      heroIndex = (heroIndex + 1) % heroPhotos.length;
-    }, 3000);
-    return () => clearInterval(timer);
-  });
 
-  function stepHero(direction) {
+  // "next" when moving one photo forward (the top print fades off the pile),
+  // "jump" otherwise (the chosen photo fades in on top).
+  let heroDir = $state("next");
+
+  function moveHero(i) {
+    const n = heroPhotos.length;
+    const target = (i + n) % n;
+    heroDir = target === (heroIndex + 1) % n ? "next" : "jump";
+    heroIndex = target;
+  }
+
+  function showHero(i) {
     heroAutoplay = false;
-    heroIndex = (heroIndex + direction + heroPhotos.length) % heroPhotos.length;
+    moveHero(i);
   }
 
   // Drop in the Mercury (or fiscal sponsor / Givebutter) URL once ready.
@@ -216,7 +221,7 @@
 {#snippet galleryButton(direction)}
   <button
     type="button"
-    onclick={() => stepHero(direction)}
+    onclick={() => showHero(heroIndex + direction)}
     aria-label={direction < 0 ? "Previous photo" : "Next photo"}
     class="hit-area relative size-9 rounded-full bg-orange-950/10 hover:bg-orange-950/20 active:bg-orange-950/30 text-orange-950 grid place-items-center cursor-pointer focus-visible:outline-offset-2"
   >
@@ -284,7 +289,13 @@
     <!-- Hero photo + organizer attribution (left col on desktop, first on phones) -->
     <div class="campaign-hero">
       <!-- A stack of framed prints: click the photo for the next one, each on its own wax fabric. -->
-      <div class="hero-gallery" role="group" aria-roledescription="gallery" aria-label="Photos of Rexan">
+      <div
+        class="hero-gallery"
+        role="group"
+        aria-roledescription="gallery"
+        aria-label="Photos of Rexan"
+        data-dir={heroDir}
+      >
         {#each heroPhotos as photo, i (photo.alt)}
           <div
             class={["hero-slide pattern-frame p-2 drop-shadow-xl", i === heroIndex && "is-active"]}
@@ -309,8 +320,29 @@
           class="hero-gallery__next"
           tabindex="-1"
           aria-hidden="true"
-          onclick={() => stepHero(1)}
+          onclick={() => showHero(heroIndex + 1)}
         ></button>
+      </div>
+
+      <div class="hero-dots" role="group" aria-label="Choose a photo">
+        {#each heroPhotos as photo, i (photo.alt)}
+          <button
+            type="button"
+            class="hero-dot"
+            aria-label="Photo {i + 1} of {heroPhotos.length}"
+            aria-current={i === heroIndex ? "true" : undefined}
+            onclick={() => showHero(i)}
+          >
+            <span class="hero-dot__track">
+              {#if i === heroIndex}
+                <span
+                  class={["hero-dot__fill", heroAutoplay && "is-playing"]}
+                  onanimationend={() => moveHero(heroIndex + 1)}
+                ></span>
+              {/if}
+            </span>
+          </button>
+        {/each}
       </div>
 
       <div class="organizer-bar">
@@ -642,12 +674,18 @@
 
   .hero-slide {
     grid-area: 1 / 1;
+    z-index: 0;
     opacity: 0;
   }
 
   .hero-slide[data-depth="0"] {
-    z-index: 3;
+    z-index: 4;
     opacity: 1;
+  }
+
+  /* A photo picked out of order lands above the one it replaces. */
+  .hero-gallery[data-dir="jump"] .hero-slide[data-depth="0"] {
+    z-index: 5;
   }
 
   .hero-slide[data-depth="1"] {
@@ -663,7 +701,7 @@
   }
 
   .hero-gallery__next {
-    z-index: 4;
+    z-index: 6;
   }
 
   .hero-slide__img {
@@ -687,6 +725,71 @@
     scale: 0.99;
   }
 
+  /* Page dots; the current one is a short bar that fills while autoplaying. */
+  .hero-dots {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 0.25rem;
+  }
+
+  .hero-dot {
+    padding: 0.6rem 0.25rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .hero-dot__track {
+    position: relative;
+    display: block;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 999px;
+    background-color: color-mix(in oklch, var(--color-orange-950) 22%, transparent);
+    overflow: clip;
+  }
+
+  .hero-dot[aria-current="true"] .hero-dot__track {
+    inline-size: 1.75rem;
+  }
+
+  .hero-dot__fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-orange-800);
+  }
+
+  .hero-dot:focus-visible {
+    outline: 2px solid var(--color-orange-700);
+    outline-offset: -2px;
+    border-radius: 999px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-dot:hover .hero-dot__track {
+      background-color: color-mix(in oklch, var(--color-orange-950) 40%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-dot__track {
+      transition: inline-size 220ms var(--ease-out);
+    }
+
+    .hero-dot__fill.is-playing {
+      animation: hero-dot-fill 5s linear;
+    }
+  }
+
+  @keyframes hero-dot-fill {
+    from {
+      inline-size: 0;
+    }
+    to {
+      inline-size: 100%;
+    }
+  }
+
   .hero-nav {
     display: flex;
     gap: 0.75rem;
@@ -694,11 +797,33 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* Material's "fade through", told as a pile of prints. A photo leaving the
+       top fades out fast (150ms, emphasized accelerate) and only drops behind
+       once it's gone, so the next print shows through and settles into place
+       (350ms, emphasized decelerate). A photo picked out of order fades in on
+       top instead. */
     .hero-slide {
       transition:
-        opacity 220ms var(--ease-out),
-        translate 220ms var(--ease-out),
-        scale 140ms var(--ease-out);
+        opacity 150ms cubic-bezier(0.3, 0, 0.8, 0.15),
+        translate 350ms cubic-bezier(0.05, 0.7, 0.1, 1),
+        scale 140ms var(--ease-out),
+        z-index 0s 150ms;
+    }
+
+    .hero-slide[data-depth="0"] {
+      transition:
+        opacity 350ms cubic-bezier(0.05, 0.7, 0.1, 1),
+        translate 350ms cubic-bezier(0.05, 0.7, 0.1, 1),
+        scale 140ms var(--ease-out),
+        z-index 0s;
+    }
+
+    .hero-gallery[data-dir="next"] .hero-slide[data-depth="0"] {
+      transition:
+        opacity 350ms cubic-bezier(0.05, 0.7, 0.1, 1),
+        translate 350ms cubic-bezier(0.05, 0.7, 0.1, 1),
+        scale 140ms var(--ease-out),
+        z-index 0s 150ms;
     }
   }
 
