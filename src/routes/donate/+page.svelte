@@ -5,18 +5,18 @@
   import EvolutionCarousel from "#lib/components/rexan/EvolutionCarousel.svelte";
   import SideTowersDiagram from "#lib/components/rexan/SideTowersDiagram.svelte";
   import logoLion from "#lib/assets/logo/lion.svg";
-  import heroRexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=400;800;1200&enhanced";
+  import heroRexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=400;800;1200;1600&enhanced";
   import sunrise2025 from "#lib/assets/rexan-sound/2025-sunrise.jpg?w=400;800;1179&enhanced";
   import afterMounts2026 from "#lib/assets/rexan-sound/2026-after-mounts.jpg?w=400;800;1179&enhanced";
   import crewOnRexan from "#lib/assets/rexan-sound/crew-on-rexan.jpg?w=400;800;1200&enhanced";
-  import rexanNight from "#lib/assets/Photos/rexan-night.jpg?w=400;800;1200&enhanced";
-  import rexanDancer from "#lib/assets/Photos/rexan-dancer.jpg?w=400;800;1200&enhanced";
-  import rexanNightWide from "#lib/assets/Photos/rexan-night-wide.jpg?w=400;800;1200&enhanced";
-  import behringer2017 from "#lib/assets/rexan-sound/2017-behringer.jpg?w=400;800;1200&enhanced";
-  import lanternSunset from "#lib/assets/Photos/lantern-sunset.jpg?w=400;800;1200&enhanced";
-  import buildSide2017 from "#lib/assets/Photos/2017-build-side.jpg?w=400;800;1200&enhanced";
-  import devoDecks from "#lib/assets/Photos/devo-decks.jpg?w=400;800;1200&enhanced";
-  import rexanReflection from "#lib/assets/Photos/rexan-reflection.jpg?w=400;800;1200&enhanced";
+  import rexanNight from "#lib/assets/Photos/rexan-night.jpg?w=400;800;1200;1600&enhanced";
+  import rexanDancer from "#lib/assets/Photos/rexan-dancer.jpg?w=400;800;1200;1600&enhanced";
+  import rexanNightWide from "#lib/assets/Photos/rexan-night-wide.jpg?w=400;800;1200;1600&enhanced";
+  import behringer2017 from "#lib/assets/rexan-sound/2017-behringer.jpg?w=400;800;1200;1600&enhanced";
+  import lanternSunset from "#lib/assets/Photos/lantern-sunset.jpg?w=400;800;1200;1600&enhanced";
+  import buildSide2017 from "#lib/assets/Photos/2017-build-side.jpg?w=400;800;1200;1600&enhanced";
+  import devoDecks from "#lib/assets/Photos/devo-decks.jpg?w=400;800;1200;1600&enhanced";
+  import rexanReflection from "#lib/assets/Photos/rexan-reflection.jpg?w=400;800;1200;1600&enhanced";
   import patternSunrise from "#lib/assets/wax-fabric/sunrise.jpeg?w=600&format=avif&quality=50";
   import patternSunflower from "#lib/assets/wax-fabric/sunflower.webp?w=600&format=avif&quality=50";
   import patternChickens from "#lib/assets/wax-fabric/chickens.webp?w=600&format=avif&quality=50";
@@ -293,7 +293,7 @@
       >
         {#each heroPhotos as photo, i (photo.alt)}
           <div
-            class={["hero-slide pattern-frame drop-shadow-xl", i === heroIndex && "is-active"]}
+            class={["hero-slide pattern-frame fabric-shadow", i === heroIndex && "is-active"]}
             style:background-image="url({photo.fabric})"
             style:rotate="{photo.tilt}deg"
             data-depth={(i - heroIndex + heroPhotos.length) % heroPhotos.length}
@@ -301,7 +301,7 @@
           >
             <enhanced:img
               src={photo.image}
-              sizes="(max-width: 864px) 94vw, 60vw"
+              sizes="(max-width: 864px) 94vw, min(60vw, 41rem)"
               alt={photo.alt}
               class="hero-slide__img"
               fetchpriority={i === 0 ? "high" : undefined}
@@ -652,6 +652,7 @@
   }
 
   .hero-slide {
+    --tint: var(--color-orange-900);
     grid-area: 1 / 1;
     padding: var(--frame-width);
     z-index: 0;
@@ -680,10 +681,6 @@
     translate: 0.8rem 0.8rem;
   }
 
-  .hero-gallery__next {
-    z-index: 6;
-  }
-
   .hero-slide__img {
     display: block;
     inline-size: 100%;
@@ -696,6 +693,7 @@
   .hero-gallery__next {
     position: absolute;
     inset: 0;
+    z-index: 6;
     border: 0;
     background: none;
     cursor: pointer;
@@ -705,12 +703,12 @@
     scale: 0.99;
   }
 
-  /* Page dots; the current one is a short bar that fills while autoplaying. */
   /* Anchor target for "Donate" links on the page; clears the fixed logo. */
   #give {
     scroll-margin-block-start: calc(var(--compact-logo-height) + var(--safe-area-top) + 1.5rem);
   }
 
+  /* Page dots; the current one is a short bar that fills while autoplaying. */
   .hero-dots {
     display: flex;
     justify-content: center;
@@ -718,10 +716,22 @@
   }
 
   .hero-dot {
+    position: relative;
     padding: 0.6rem 0.25rem;
     border: 0;
     background: none;
     cursor: pointer;
+  }
+
+  /* A 44px tap target around each small dot; neighbours overlap harmlessly. */
+  .hero-dot::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, (100% - 44px) / 2);
+  }
+
+  .hero-dot:active .hero-dot__track {
+    background-color: color-mix(in oklch, var(--color-orange-950) 50%, transparent);
   }
 
   .hero-dot__track {
@@ -738,10 +748,12 @@
     inline-size: 1.75rem;
   }
 
+  /* Fills by scaling from the left, which skips layout on every frame. */
   .hero-dot__fill {
     position: absolute;
     inset: 0;
     background-color: var(--color-orange-800);
+    transform-origin: left;
   }
 
   .hero-dot:focus-visible {
@@ -768,10 +780,7 @@
 
   @keyframes hero-dot-fill {
     from {
-      inline-size: 0;
-    }
-    to {
-      inline-size: 100%;
+      scale: 0 1;
     }
   }
 
