@@ -280,6 +280,7 @@
             class={["hero-slide pattern-frame p-2 drop-shadow-xl", i === heroIndex && "is-active"]}
             style:background-image="url({photo.fabric})"
             style:rotate="{photo.tilt}deg"
+            data-depth={(i - heroIndex + heroPhotos.length) % heroPhotos.length}
             aria-hidden={i !== heroIndex}
           >
             <enhanced:img
@@ -619,10 +620,14 @@
     }
   }
 
-  /* All slides share one grid cell; only the active one shows. */
+  /* All slides share one grid cell, like a pile of prints: the current photo
+     on top, the next two peeking out below and to the right, the rest hidden.
+     The padding leaves room for the pile. */
   .hero-gallery {
     position: relative;
     display: grid;
+    padding-inline-end: 0.8rem;
+    padding-block-end: 0.8rem;
   }
 
   .hero-slide {
@@ -630,8 +635,25 @@
     opacity: 0;
   }
 
-  .hero-slide.is-active {
+  .hero-slide[data-depth="0"] {
+    z-index: 3;
     opacity: 1;
+  }
+
+  .hero-slide[data-depth="1"] {
+    z-index: 2;
+    opacity: 1;
+    translate: 0.4rem 0.4rem;
+  }
+
+  .hero-slide[data-depth="2"] {
+    z-index: 1;
+    opacity: 1;
+    translate: 0.8rem 0.8rem;
+  }
+
+  .hero-gallery__next {
+    z-index: 4;
   }
 
   .hero-slide__img {
@@ -665,6 +687,7 @@
     .hero-slide {
       transition:
         opacity 220ms var(--ease-out),
+        translate 220ms var(--ease-out),
         scale 140ms var(--ease-out);
     }
   }
