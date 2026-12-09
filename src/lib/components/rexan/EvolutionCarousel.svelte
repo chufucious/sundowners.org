@@ -173,20 +173,16 @@
                   <rect x="80" y="320" width="108" height="88" />
                   <rect x="375" y="320" width="108" height="88" />
                 </g>
-                <g fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="3.5" stroke-dasharray="7 4" stroke-linejoin="round">
-                  <!-- LA112 line array: six boxes a side, curving in -->
-                  <path d="M84 322 H186 L184 349 H85 Z" />
-                  <path d="M86 353 H184 L181 380 H88 Z" />
-                  <path d="M88 384 H181 L177 411 H91 Z" />
-                  <path d="M92 415 H176 L171 442 H96 Z" />
-                  <path d="M96 446 H169 L163 473 H101 Z" />
-                  <path d="M100 477 H161 L154 504 H106 Z" />
-                  <path d="M377 322 H479 L478 349 H379 Z" />
-                  <path d="M379 353 H477 L475 380 H382 Z" />
-                  <path d="M382 384 H475 L472 411 H386 Z" />
-                  <path d="M387 415 H471 L467 442 H392 Z" />
-                  <path d="M394 446 H467 L462 473 H400 Z" />
-                  <path d="M402 477 H463 L457 504 H409 Z" />
+                <g fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="4" stroke-dasharray="9 5" stroke-linejoin="round">
+                  <!-- LA112 line array, four a side, to the drawing's scale (630 × 392 mm each) -->
+                  <rect x="91" y="322" width="86" height="54" rx="3" />
+                  <rect x="91" y="379" width="86" height="54" rx="3" />
+                  <rect x="91" y="436" width="86" height="54" rx="3" />
+                  <rect x="91" y="493" width="86" height="54" rx="3" />
+                  <rect x="386" y="322" width="86" height="54" rx="3" />
+                  <rect x="386" y="379" width="86" height="54" rx="3" />
+                  <rect x="386" y="436" width="86" height="54" rx="3" />
+                  <rect x="386" y="493" width="86" height="54" rx="3" />
                   <!-- LS218 dual-18″ sub on the side bracket -->
                   <rect x="436" y="664" width="88" height="112" rx="4" />
                   <circle cx="480" cy="693" r="20" />
