@@ -53,6 +53,8 @@
     tint: "#5b2d72",
     story: "The line array and subs we’re building with your help.",
     blueprint: true,
+    // 2027's Burning Man theme; the expeditions list starts it once we've been.
+    theme: "Spellbound",
   };
   const cards = $derived(isCarousel ? [...years, nextYear] : years);
 
@@ -142,7 +144,7 @@
     <!-- Each card: the drawing on a pale wash of its year's fabric, then the
          fabric itself with a cream label on it, like the label on a length
          of wax print (a gold double rule, that year's Burning Man theme). -->
-    {#each cards as { year, image, fabric, tint, story, chassisCenter, blueprint }, i (year)}
+    {#each cards as { year, image, fabric, tint, story, chassisCenter, blueprint, theme }, i (year)}
       <li
         class={isCarousel ? "pattern-frame ring-1 ring-inset ring-(--tint) p-2 flex flex-col snap-start shrink-0 w-(--card-width)" : "min-w-0 text-center"}
         style:background-image={isCarousel ? `url(${fabric})` : undefined}
@@ -187,7 +189,7 @@
           <div class="fabric-shadow w-[82%] flex bg-orange-50 p-1">
             <div class="flex-1 border border-gold outline outline-gold/40 -outline-offset-4 px-3 pt-2.5 pb-3">
               <p class="font-mono text-[10px] leading-snug uppercase tracking-[0.14em] text-gold-dark">
-                {themeOf(year) ?? "Year ten"}
+                {theme ?? themeOf(year)}
               </p>
               <p class="mt-1 font-garamond text-3xl text-orange-950">{year}</p>
               <p class="mt-2 font-serif text-sm text-orange-950 leading-relaxed">{story}</p>
