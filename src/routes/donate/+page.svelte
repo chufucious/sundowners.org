@@ -273,8 +273,8 @@
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
     <h1 class="campaign-title">
-      <span class="campaign-title__big">Year Ten</span>
-      <span class="campaign-title__sub">Help upgrade Rexan’s sound system for 2027</span>
+      <span class="campaign-title__big">Help Rexan get louder</span>
+      <span class="campaign-title__sub">Donate to upgrade its sound system for year ten, 2027</span>
     </h1>
   </header>
 
@@ -589,7 +589,8 @@
   .campaign-title {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    /* Clears the title's descenders, which hang below its tight line height. */
+    gap: clamp(0.6rem, 2.5cqi, 1.5rem);
     margin-block: 0;
     font-family: var(--font-garamond);
     font-weight: 400;
@@ -600,6 +601,7 @@
     font-size: clamp(3.5rem, 2rem + 7cqi, 7rem);
     line-height: 0.9;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   .campaign-title__sub {

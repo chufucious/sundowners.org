@@ -14,7 +14,7 @@ test("the floating donate button opens /donate and hides while there", async ({ 
 
   await fab.click();
   await expect(page).toHaveURL("/donate");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Year Ten\s*Help upgrade Rexan’s sound system for 2027/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Help Rexan get louder\s*Donate to upgrade its sound system for year ten, 2027/);
   await expect(fab).toHaveCount(0);
 
   // With nothing raised yet, the card leads with the goal instead of an empty bar.
