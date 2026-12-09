@@ -10,7 +10,9 @@
   import crewOnRexan from "#lib/assets/rexan-sound/crew-on-rexan.jpg?w=400;800;1200&enhanced";
   import rexanNight from "#lib/assets/Photos/rexan-night.jpg?w=400;800;1200&enhanced";
   import rexanDancer from "#lib/assets/Photos/rexan-dancer.jpg?w=400;800;1200&enhanced";
-  import rexanTempleBurn from "#lib/assets/Photos/rexan-temple-burn.jpg?w=400;800;1200&enhanced";
+  import rexanNightWide from "#lib/assets/Photos/rexan-night-wide.jpg?w=400;800;1200&enhanced";
+  import joshOnRexan from "#lib/assets/Photos/josh-on-rexan.jpg?w=400;800;1200&enhanced";
+  import behringer2017 from "#lib/assets/rexan-sound/2017-behringer.jpg?w=400;800;1200&enhanced";
   import rexanReflection from "#lib/assets/Photos/rexan-reflection.jpg?w=400;800;1200&enhanced";
   import patternSunrise from "#lib/assets/wax-fabric/sunrise.jpeg?w=600&format=avif&quality=50";
   import patternSunflower from "#lib/assets/wax-fabric/sunflower.webp?w=600&format=avif&quality=50";
@@ -19,6 +21,8 @@
   import patternEyes from "#lib/assets/wax-fabric/eyes.webp?w=600&format=avif&quality=50";
   import patternRedstrokes from "#lib/assets/wax-fabric/redstrokes.jpg?w=600&format=avif&quality=50";
   import patternHandshake from "#lib/assets/wax-fabric/handshake.jpg?w=600&format=avif&quality=50";
+  import patternFans from "#lib/assets/wax-fabric/fans.jpg?w=600&format=avif&quality=50";
+  import patternFeathers from "#lib/assets/wax-fabric/feathers.webp?w=600&format=avif&quality=50";
 
   // Hero gallery: each photo sits on its own wax fabric at its own slight tilt,
   // like a stack of prints. The dusk photo stays first (it's also the share image).
@@ -27,8 +31,10 @@
     { image: crewOnRexan, fabric: patternChickens, tilt: 1, alt: "The crew piled onto Rexan’s decks under a blue sky, cheering and waving" },
     { image: rexanNight, fabric: patternLeaves, tilt: -1.5, alt: "Rexan at night, zebra-striped panels and blue headlight eyes glowing, lanterns on the top deck" },
     { image: rexanDancer, fabric: patternEyes, tilt: 0.75, alt: "A dancer silhouetted on Rexan’s top rail against a red sunset" },
-    { image: rexanTempleBurn, fabric: patternRedstrokes, tilt: -0.75, alt: "Campmates crowded on Rexan’s decks at night, lit warm from below" },
+    { image: joshOnRexan, fabric: patternRedstrokes, tilt: -0.75, alt: "A DJ in Rexan’s booth at dusk above its zebra-striped headlight" },
     { image: rexanReflection, fabric: patternHandshake, tilt: 1.25, alt: "Rexan’s zebra-striped body reflected in a mirrored art piece on the playa" },
+    { image: behringer2017, fabric: patternFans, tilt: -1.25, alt: "Rexan in 2017 under cloudy skies, riders and a toy lion on its deck" },
+    { image: rexanNightWide, fabric: patternFeathers, tilt: 1, alt: "Rexan glowing far out on the dark playa at night, the city’s lights on the horizon" },
   ];
   let heroIndex = $state(0);
 
