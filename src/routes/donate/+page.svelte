@@ -7,7 +7,29 @@
   import heroRexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=400;800;1200&enhanced";
   import sunrise2025 from "#lib/assets/rexan-sound/2025-sunrise.jpg?w=400;800;1179&enhanced";
   import afterMounts2026 from "#lib/assets/rexan-sound/2026-after-mounts.jpg?w=400;800;1179&enhanced";
+  import crewOnRexan from "#lib/assets/rexan-sound/crew-on-rexan.jpg?w=400;800;1200&enhanced";
+  import rexanNight from "#lib/assets/Photos/rexan-night.jpg?w=400;800;1200&enhanced";
+  import rexanDancer from "#lib/assets/Photos/rexan-dancer.jpg?w=400;800;1200&enhanced";
+  import rexanTempleBurn from "#lib/assets/Photos/rexan-temple-burn.jpg?w=400;800;1200&enhanced";
+  import rexanReflection from "#lib/assets/Photos/rexan-reflection.jpg?w=400;800;1200&enhanced";
   import patternSunflower from "#lib/assets/wax-fabric/sunflower.webp?w=600&format=avif&quality=50";
+  import patternChickens from "#lib/assets/wax-fabric/chickens.webp?w=600&format=avif&quality=50";
+  import patternLeaves from "#lib/assets/wax-fabric/leaves.jpeg?w=600&format=avif&quality=50";
+  import patternEyes from "#lib/assets/wax-fabric/eyes.webp?w=600&format=avif&quality=50";
+  import patternRedstrokes from "#lib/assets/wax-fabric/redstrokes.jpg?w=600&format=avif&quality=50";
+  import patternHandshake from "#lib/assets/wax-fabric/handshake.jpg?w=600&format=avif&quality=50";
+
+  // Hero gallery: each photo sits on its own wax fabric at its own slight tilt,
+  // like a stack of prints. The dusk photo stays first (it's also the share image).
+  const heroPhotos = [
+    { image: heroRexanDusk, fabric: patternSunflower, tilt: -1, alt: "Rexan at dusk on the playa, headlight eyes glowing blue, speakers and lanterns on the top deck" },
+    { image: crewOnRexan, fabric: patternChickens, tilt: 1, alt: "The crew piled onto Rexan’s decks under a blue sky, cheering and waving" },
+    { image: rexanNight, fabric: patternLeaves, tilt: -1.5, alt: "Rexan at night, zebra-striped panels and blue headlight eyes glowing, lanterns on the top deck" },
+    { image: rexanDancer, fabric: patternEyes, tilt: 0.75, alt: "A dancer silhouetted on Rexan’s top rail against a red sunset" },
+    { image: rexanTempleBurn, fabric: patternRedstrokes, tilt: -0.75, alt: "Campmates crowded on Rexan’s decks at night, lit warm from below" },
+    { image: rexanReflection, fabric: patternHandshake, tilt: 1.25, alt: "Rexan’s zebra-striped body reflected in a mirrored art piece on the playa" },
+  ];
+  let heroIndex = $state(0);
 
   // Drop in the Mercury (or fiscal sponsor / Givebutter) URL once ready.
   const DONATION_URL = "";
@@ -27,7 +49,10 @@
   const progressPct = Math.min((AMOUNT_RAISED / activeGoal) * 100, 100);
 
   const donateHref = DONATION_URL || DONATION_EMAIL;
-  const donateLabel = DONATION_URL ? "Donate now" : "Email for transfer details";
+  // What tapping Donate does, said under the button.
+  const donateNote = DONATION_URL
+    ? "Opens our donation page in a new tab."
+    : "Opens an email to sundownersbrc@gmail.com. We’ll reply with bank transfer details.";
 
   let copied = $state(false);
   let copyTimer;
@@ -99,22 +124,35 @@
     { amount: "$1,000", covers: "Welded hang points, shock-isolated platforms, and grade-8/M20 hardware" },
   ];
 
+  // Plain-language benefits up front; the gear behind each one as a short list.
   const workBreakdown = [
     {
-      title: "Line array and low end",
-      body: "Four QSC LA112 boxes (two per side) throw cleanly across the dance floor—and because they’re convection-cooled with no fans, fine playa dust can’t choke them. An LS218 dual-18″ sub (or two at the stretch goal) gives the low end the weight to keep up.",
+      title: "Sound that reaches the whole dance floor",
+      body: "Clear music from the front of the crowd to the back, and deeper bass you can feel. The new speakers have no fans, so fine playa dust can’t choke them in the middle of a set.",
+      specs: [
+        "4× QSC LA112 line array speakers, 2 per side, convection-cooled",
+        "1× QSC LS218 dual-18″ subwoofer (a second one at the stretch goal)",
+      ],
     },
     {
-      title: "Mounting built for the playa",
-      body: "Art cars bounce across miles of rutted lakebed and sway with 30 people dancing on deck. We’re welding dedicated hang points, shock-isolated platforms, grade-8/M20 hardware, and side brackets so every cabinet stays put all week.",
+      title: "Speakers that stay put",
+      body: "Rexan bounces across miles of rutted lakebed with 30 people dancing on deck. In 2026 that cracked our old mounts. New welded mounts hold every speaker steady all week.",
+      specs: ["Welded hang points and side brackets", "Shock-isolated platforms", "Grade-8 / M20 hardware"],
     },
     {
-      title: "Power for sunrise runs",
-      body: "A bigger system draws more power over 10-hour nights. The budget covers a replacement 6 kW pure-sine battery inverter (fixing the voltage drift we hit in 2026) and a Honda EU3200i backup generator.",
+      title: "Music all the way to sunrise",
+      body: "A bigger system needs more power through 10-hour nights. A new inverter keeps the power steady (ours drifted in 2026), and a quiet backup generator takes over if the batteries run low.",
+      specs: ["6 kW pure-sine battery inverter", "Honda EU3200i backup generator"],
     },
     {
-      title: "Cabling, spares, and dust defense",
-      body: "Weatherproof powerCON and XLR runs, contact treatment, intake mesh filters for the sub fans, and spare hardware keep the rig playing when the wind picks up.",
+      title: "Built for dust storms",
+      body: "Sealed cables, dust filters and spare parts keep the rig playing when the wind picks up.",
+      specs: [
+        "Weatherproof powerCON and XLR cable runs",
+        "DeoxIT contact treatment for connectors",
+        "Intake mesh filters for the sub fans",
+        "Spare hardware",
+      ],
     },
   ];
 
@@ -157,34 +195,47 @@
   ];
 </script>
 
-{#snippet actionButtons(layout = "stack")}
-  <div class={["action-group", layout === "row" && "action-group--row"]}>
-    <a
-      href={donateHref}
-      class="btn btn--primary"
-      target={DONATION_URL ? "_blank" : undefined}
-      rel={DONATION_URL ? "noopener noreferrer" : undefined}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        class="btn__icon"
+<!-- Same round buttons as the Rexan evolution carousel; the gallery wraps around. -->
+{#snippet galleryButton(direction)}
+  <button
+    type="button"
+    onclick={() => (heroIndex = (heroIndex + direction + heroPhotos.length) % heroPhotos.length)}
+    aria-label={direction < 0 ? "Previous photo" : "Next photo"}
+    class="hit-area relative size-9 rounded-full bg-orange-950/10 hover:bg-orange-950/20 active:bg-orange-950/30 text-orange-950 grid place-items-center cursor-pointer focus-visible:outline-offset-2"
+  >
+    <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true">
+      <path
+        d={direction < 0 ? "M10 3L5 8l5 5" : "M6 3l5 5-5 5"}
         fill="none"
         stroke="currentColor"
-        stroke-width="1.85"
+        stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
-        aria-hidden="true"
-        focusable="false"
+      />
+    </svg>
+  </button>
+{/snippet}
+
+{#snippet actionButtons(layout = "stack")}
+  <div class={["action-group", layout === "row" && "action-group--row"]}>
+    <div class="donate-cta">
+      <a
+        href={donateHref}
+        class="btn btn--primary"
+        target={DONATION_URL ? "_blank" : undefined}
+        rel={DONATION_URL ? "noopener noreferrer" : undefined}
       >
-        {#if DONATION_URL}
-          <path d="M12 21s-7-4.35-9.33-8.56C.8 9.07 2.4 5 6.3 5c2.1 0 3.55 1.15 4.7 2.65C12.15 6.15 13.6 5 15.7 5c3.9 0 5.5 4.07 3.63 7.44C19 16.65 12 21 12 21Z" />
-        {:else}
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 6 9 7 9-7" />
-        {/if}
-      </svg>
-      <span>{donateLabel}</span>
-    </a>
+        <!-- The same sound-bars mark as the floating Donate button. -->
+        <svg viewBox="0 0 24 20" class="btn__icon" fill="currentColor" aria-hidden="true" focusable="false">
+          <rect x="1" y="7" width="3.5" height="12" rx="1.75" />
+          <rect x="7" y="2" width="3.5" height="17" rx="1.75" />
+          <rect x="13" y="5" width="3.5" height="14" rx="1.75" />
+          <rect x="19" y="9" width="3.5" height="10" rx="1.75" />
+        </svg>
+        <span>Donate</span>
+      </a>
+      <p class="donate-cta__note">{donateNote}</p>
+    </div>
 
     <button type="button" class="btn btn--secondary" onclick={sharePage}>
       <svg
@@ -222,20 +273,34 @@
   <div class="campaign-layout">
     <!-- Hero photo + organizer attribution (left col on desktop, first on phones) -->
     <div class="campaign-hero">
-      <figure class="hero-figure">
-        <div
-          class="pattern-frame p-2 -rotate-1 drop-shadow-xl"
-          style:background-image="url({patternSunflower})"
-        >
-          <enhanced:img
-            src={heroRexanDusk}
-            sizes="(max-width: 864px) 94vw, 60vw"
-            alt="Rexan at dusk on the playa, headlight eyes glowing blue, speakers and lanterns on the top deck"
-            class="[inline-size:100%] h-auto block"
-            fetchpriority="high"
-          />
-        </div>
-      </figure>
+      <!-- A stack of framed prints: click the photo for the next one, each on its own wax fabric. -->
+      <div class="hero-gallery" role="group" aria-roledescription="gallery" aria-label="Photos of Rexan">
+        {#each heroPhotos as photo, i (photo.alt)}
+          <div
+            class={["hero-slide pattern-frame p-2 drop-shadow-xl", i === heroIndex && "is-active"]}
+            style:background-image="url({photo.fabric})"
+            style:rotate="{photo.tilt}deg"
+            aria-hidden={i !== heroIndex}
+          >
+            <enhanced:img
+              src={photo.image}
+              sizes="(max-width: 864px) 94vw, 60vw"
+              alt={photo.alt}
+              class="hero-slide__img"
+              fetchpriority={i === 0 ? "high" : undefined}
+              loading={i === 0 ? undefined : "lazy"}
+            />
+          </div>
+        {/each}
+        <!-- Tapping the photo also advances; keyboard and screen readers use the buttons below. -->
+        <button
+          type="button"
+          class="hero-gallery__next"
+          tabindex="-1"
+          aria-hidden="true"
+          onclick={() => (heroIndex = (heroIndex + 1) % heroPhotos.length)}
+        ></button>
+      </div>
 
       <div class="organizer-bar">
         <img
@@ -248,6 +313,10 @@
         <p class="organizer-bar__text">
           Organized by <strong>Joshuah Vincent</strong> and the <strong>Sundowners</strong> crew
         </p>
+        <div class="hero-nav">
+          {@render galleryButton(-1)}
+          {@render galleryButton(1)}
+        </div>
       </div>
     </div>
 
@@ -402,12 +471,17 @@
       </section>
 
       <section class="story-section" aria-labelledby="what-it-covers">
-        <h2 id="what-it-covers">What it covers</h2>
+        <h2 id="what-it-covers">What your donation builds</h2>
         {#each workBreakdown as part (part.title)}
-          <p>
-            <strong>{part.title}.</strong>
-            {part.body}
-          </p>
+          <div class="benefit">
+            <h3 class="benefit__title">{part.title}</h3>
+            <p>{part.body}</p>
+            <ul class="spec-list">
+              {#each part.specs as spec (spec)}
+                <li>{spec}</li>
+              {/each}
+            </ul>
+          </div>
         {/each}
 
         <div class="story-diagram">
@@ -545,8 +619,54 @@
     }
   }
 
-  .hero-figure {
-    margin: 0;
+  /* All slides share one grid cell; only the active one shows. */
+  .hero-gallery {
+    position: relative;
+    display: grid;
+  }
+
+  .hero-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+
+  .hero-slide__img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  /* The whole photo is the "next" button. */
+  .hero-gallery__next {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .hero-gallery:has(.hero-gallery__next:active) .is-active {
+    scale: 0.99;
+  }
+
+  .hero-nav {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline-start: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-slide {
+      transition:
+        opacity 220ms var(--ease-out),
+        scale 140ms var(--ease-out);
+    }
   }
 
   .organizer-bar {
@@ -651,6 +771,7 @@
 
   .action-group--row {
     display: grid;
+    align-items: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 0.75rem;
   }
@@ -670,6 +791,16 @@
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+  }
+
+  .donate-cta__note {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: var(--color-orange-800);
   }
 
   .btn > span {
@@ -944,7 +1075,29 @@
     color: var(--color-orange-900);
   }
 
-  .tier-block__items {
+  /* One benefit: a plain-language heading and paragraph, then the gear as a list. */
+  .benefit > * {
+    margin-block: 0;
+  }
+
+  .benefit > * + * {
+    margin-block-start: 0.5rem;
+  }
+
+  .story-section > .benefit {
+    margin-block-start: 2rem;
+  }
+
+  .benefit__title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-orange-950);
+  }
+
+  .tier-block__items,
+  .spec-list {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
@@ -957,7 +1110,12 @@
     list-style-type: disc;
   }
 
-  .tier-block__items li::marker {
+  .benefit .spec-list {
+    margin-block-start: 0.75rem;
+  }
+
+  .tier-block__items li::marker,
+  .spec-list li::marker {
     color: oklch(0.666 0.179 58.32);
   }
 

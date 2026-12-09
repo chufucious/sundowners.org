@@ -22,11 +22,22 @@ test("the floating donate button opens /donate and hides while there", async ({ 
   await expect(page.getByText("to build the year-ten rig")).toBeVisible();
   await expect(page.getByText("$19,200").first()).toBeVisible();
   await expect(page.getByText("$22,400").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Email for transfer details" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Donate", exact: true }).first()).toHaveAttribute(
     "href",
     /^mailto:sundownersbrc@gmail\.com/,
   );
+  await expect(page.getByText("We’ll reply with bank transfer details.").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Share" }).first()).toBeVisible();
+
+  // The hero gallery steps through photos with its buttons and wraps around.
+  const heroAlt = () => page.locator(".hero-slide.is-active img").getAttribute("alt");
+  const first = await heroAlt();
+  await page.getByRole("button", { name: "Next photo" }).click();
+  expect(await heroAlt()).not.toBe(first);
+  await page.getByRole("button", { name: "Previous photo" }).click();
+  await page.getByRole("button", { name: "Previous photo" }).click();
+  await page.getByRole("button", { name: "Next photo" }).click();
+  expect(await heroAlt()).toBe(first);
 
   // FAQ accordion opens when clicked.
   const faq = page.locator("details.faq-item").first();
