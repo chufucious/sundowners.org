@@ -463,9 +463,10 @@
           of the crowd, deeper bass you can feel, and mounts and power built to last.
         </p>
         <p>
-          <a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer"
-            ><strong>QSC</strong></a
-          >, the maker of our system, has brought Sundowners on as a sponsored artist and is giving
+          <strong
+            ><a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer">QSC</a>, the
+            maker of our system, has brought Sundowners on as a sponsored artist</strong
+          > and is giving
           us a serious assist to make this happen. Now it’s on us to cover the rest.
         </p>
 
