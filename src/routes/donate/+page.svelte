@@ -365,7 +365,7 @@
       >
         <div class="rail-card">
           <div class="rail-goal">
-            <!-- Lead with the goal until money comes in, instead of an empty bar. -->
+            <!-- Lead with the goal until money comes in, then with the total. -->
             {#if AMOUNT_RAISED > 0}
               <p class="rail-goal__figure tabular-nums">
                 <strong>{formatDollars(AMOUNT_RAISED)}</strong>
@@ -373,22 +373,22 @@
                   of {formatDollars(activeGoal)} raised
                 </span>
               </p>
-              <div
-                class="progress-track"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={activeGoal}
-                aria-valuenow={AMOUNT_RAISED}
-                aria-valuetext={`${formatDollars(AMOUNT_RAISED)} of ${formatDollars(activeGoal)} raised`}
-              >
-                <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
-              </div>
             {:else}
               <p class="rail-goal__figure tabular-nums">
                 <strong>{formatDollars(CORE_GOAL)}</strong>
                 <span class="rail-goal__of">to build the year-ten rig</span>
               </p>
             {/if}
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={activeGoal}
+              aria-valuenow={AMOUNT_RAISED}
+              aria-valuetext={`${formatDollars(AMOUNT_RAISED)} of ${formatDollars(activeGoal)} raised`}
+            >
+              <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
+            </div>
             <p class="rail-goal__sub tabular-nums">
               Stretch goal: {formatDollars(STRETCH_GOAL)} (second dual‑18″ sub){#if supporters.length > 0}
                 · {supporters.length} {supporters.length === 1 ? "donation" : "donations"}{/if}
@@ -904,7 +904,7 @@
 
   .progress-track {
     position: relative;
-    margin-block: 0.35rem;
+    margin-block: 0.75rem 0.6rem;
     block-size: 0.5rem;
     border-radius: 999px;
     background-color: oklch(0.92 0.03 65);

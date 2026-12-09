@@ -18,7 +18,7 @@ test("the floating donate button opens /donate and hides while there", async ({ 
   await expect(fab).toHaveCount(0);
 
   // With nothing raised yet, the card leads with the goal instead of an empty bar.
-  await expect(page.getByRole("progressbar")).toHaveCount(0);
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "$0 of $19,200 raised");
   await expect(page.getByText("to build the year-ten rig")).toBeVisible();
   await expect(page.getByText("$19,200").first()).toBeVisible();
   await expect(page.getByText("$22,400").first()).toBeVisible();
