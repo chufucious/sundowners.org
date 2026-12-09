@@ -975,13 +975,18 @@
   }
 
   /* Left story column typography */
+  /* Three steps of space: between paragraphs, around blocks (photos, lists,
+     diagrams), and between sections. */
   .campaign-story {
+    --space-text: 1.5rem;
+    --space-block: clamp(2.25rem, 1.5rem + 2vw, 3rem);
+    --space-section: clamp(4.5rem, 3rem + 5vw, 7rem);
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    gap: var(--space-section);
     font-family: var(--font-serif);
     font-size: 1.25rem;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--color-orange-950);
   }
 
@@ -990,7 +995,13 @@
   }
 
   .story-section > * + * {
-    margin-block-start: 1.15rem;
+    margin-block-start: var(--space-text);
+  }
+
+  /* Blocks get more room on both sides than paragraphs do. */
+  .story-section > :is(.story-carousel, .story-photos, .story-diagram, .tier-list, .ruled-list, .benefit),
+  .story-section > :is(.story-carousel, .story-photos, .story-diagram, .tier-list, .ruled-list, .benefit) + * {
+    margin-block-start: var(--space-block);
   }
 
   .story-section h2 {
@@ -1013,8 +1024,8 @@
     }
   }
 
-  .sub-heading {
-    margin-block-start: 2.25rem;
+  .story-section > .sub-heading {
+    margin-block-start: calc(var(--space-block) + 1rem);
     font-family: var(--font-serif);
     font-size: 1.45rem;
     font-weight: 400;
@@ -1027,16 +1038,8 @@
     margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
   }
 
-  .story-photos {
-    margin-block-start: 2rem;
-  }
-
-  .story-diagram {
-    margin-block-start: 2rem;
-  }
-
   .story-diagram__caption {
-    margin-block: 0 1.25rem;
+    margin-block: 0 1.5rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-orange-800);
@@ -1046,12 +1049,11 @@
   .tier-list {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
-    margin-block-start: 1.5rem;
+    gap: var(--space-block);
   }
 
   .tier-block {
-    padding-block-start: 1.25rem;
+    padding-block-start: 1.75rem;
     border-block-start: 1px solid oklch(0.84 0.05 60);
   }
 
@@ -1081,7 +1083,7 @@
   }
 
   .tier-block__summary {
-    margin-block: 0.35rem 0.85rem;
+    margin-block: 0.5rem 1.25rem;
     font-size: 1.125rem;
     line-height: 1.5;
     color: var(--color-orange-900);
@@ -1093,11 +1095,7 @@
   }
 
   .benefit > * + * {
-    margin-block-start: 0.5rem;
-  }
-
-  .story-section > .benefit {
-    margin-block-start: 2rem;
+    margin-block-start: 0.75rem;
   }
 
   .benefit__title {
@@ -1112,7 +1110,7 @@
   .spec-list {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.6rem;
     margin: 0;
     padding-inline-start: 1.2rem;
     font-family: var(--font-mono);
@@ -1123,7 +1121,7 @@
   }
 
   .benefit .spec-list {
-    margin-block-start: 0.75rem;
+    margin-block-start: 1.1rem;
   }
 
   .tier-block__items li::marker,
@@ -1133,7 +1131,6 @@
 
   /* Ruled key/value list */
   .ruled-list {
-    margin-block: 1rem 0;
     border-block-start: 1px solid oklch(0.84 0.05 60);
   }
 
@@ -1142,7 +1139,7 @@
     grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
     gap: 0.35rem 1.5rem;
     align-items: baseline;
-    padding-block: 0.8rem;
+    padding-block: 1.1rem;
     border-block-end: 1px solid oklch(0.84 0.05 60);
   }
 
@@ -1186,7 +1183,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 1.05rem;
+    padding-block: 1.35rem;
     font-family: var(--font-garamond);
     font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.35rem);
     line-height: 1.3;
@@ -1216,7 +1213,7 @@
   }
 
   .faq-item__body {
-    padding-block-end: 1.15rem;
+    padding-block-end: 1.5rem;
     padding-inline-end: 2rem;
   }
 
@@ -1250,7 +1247,7 @@
   .story-footer {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.75rem;
   }
 
   .story-footer > p {
