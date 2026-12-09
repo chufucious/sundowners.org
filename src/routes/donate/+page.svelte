@@ -71,10 +71,6 @@
   const progressPct = Math.min((AMOUNT_RAISED / activeGoal) * 100, 100);
 
   const donateHref = DONATION_URL || DONATION_EMAIL;
-  // What tapping Donate does, said under the button.
-  const donateNote = DONATION_URL
-    ? "Opens our donation page in a new tab."
-    : "Opens an email to sundownersbrc@gmail.com. We’ll reply with bank transfer details.";
 
   let copied = $state(false);
   let copyTimer;
@@ -242,7 +238,6 @@
       >
         <span>Donate</span>
       </a>
-      <p class="donate-cta__note">{donateNote}</p>
     </div>
 
     <button type="button" class="btn btn--secondary" onclick={sharePage}>
@@ -412,14 +407,6 @@
                 <dt>Timeline</dt>
                 <dd>Raising through mid-January for the April Reno build</dd>
               </div>
-              <div class="rail-facts__row">
-                <dt>Per person</dt>
-                <dd class="tabular-nums">About $384 each if 50 of us pitch in</dd>
-              </div>
-              <div class="rail-facts__row">
-                <dt>Account</dt>
-                <dd>Direct to Sundowners LLC (fiscal sponsorship in progress)</dd>
-              </div>
             </dl>
           {/if}
         </div>
@@ -510,9 +497,12 @@
           </div>
         {/each}
 
+      </section>
+
+      <section class="story-section" aria-labelledby="layout-2027">
+        <h2 id="layout-2027">Proposed 2027 layout</h2>
+        <p class="story-diagram__lede">Line array tops and side-tower subs.</p>
         <div class="story-diagram">
-          <h3 class="benefit__title">Proposed 2027 layout</h3>
-          <p class="story-diagram__lede">Line array tops and side-tower subs.</p>
           <SideTowersDiagram />
         </div>
       </section>
@@ -934,16 +924,6 @@
     cursor: pointer;
   }
 
-  .donate-cta__note {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-fine);
-    line-height: 1.5;
-    text-align: center;
-    overflow-wrap: anywhere;
-    color: var(--color-orange-800);
-  }
-
   .btn > span {
     text-box: trim-both cap alphabetic;
   }
@@ -1012,10 +992,6 @@
     flex-direction: column;
     gap: 0.25rem;
     padding-block: 0.9rem;
-  }
-
-  .rail-facts__row + .rail-facts__row {
-    border-block-start: 1px solid oklch(0.92 0.03 65);
   }
 
   .rail-facts__row dt {
@@ -1165,14 +1141,7 @@
     margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
   }
 
-  /* Set apart like the benefits above it: a rule, then a heading. */
-  .story-diagram {
-    padding-block-start: 1.75rem;
-    border-block-start: 1px solid oklch(0.84 0.05 60);
-  }
-
   .story-diagram__lede {
-    margin-block: 0.5rem 2rem;
     font-family: var(--font-mono);
     font-size: var(--text-small);
     color: var(--color-orange-800);

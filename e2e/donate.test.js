@@ -26,7 +26,6 @@ test("the floating donate button opens /donate and hides while there", async ({ 
     "href",
     /^mailto:sundownersbrc@gmail\.com/,
   );
-  await expect(page.getByText("We’ll reply with bank transfer details.").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Share" }).first()).toBeVisible();
 
   // The hero gallery advances on its own (every 5s) until someone uses its buttons.
