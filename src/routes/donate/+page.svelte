@@ -375,7 +375,7 @@
               <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
             </div>
             <p class="rail-goal__sub tabular-nums">
-              Stretch goal: {formatDollars(STRETCH_GOAL)} (second dual‑18″ sub){#if supporters.length > 0}
+              Stretch goal: {formatDollars(STRETCH_GOAL)}{#if supporters.length > 0}
                 · {supporters.length} {supporters.length === 1 ? "donation" : "donations"}{/if}
             </p>
           </div>
