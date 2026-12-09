@@ -572,6 +572,14 @@
 
 <style>
   .campaign-shell {
+    /* The page's type scale. Apart from the big title, every size on the page
+       is one of these five. */
+    --text-h2: clamp(1.65rem, 1.4rem + 0.8vw, 2rem);
+    --text-h3: 1.35rem;
+    --text-body: 1.25rem;
+    --text-small: 0.875rem;
+    --text-fine: 0.75rem;
+
     /* Fabric frames: thin on phones, 0.5rem on wide screens. */
     --frame-width: clamp(0.25rem, 1.2vw, 0.5rem);
     container-type: inline-size;
@@ -605,7 +613,7 @@
   }
 
   .campaign-title__sub {
-    font-size: clamp(1.35rem, 1.1rem + 1cqi, 1.85rem);
+    font-size: var(--text-h3);
     line-height: 1.25;
     text-wrap: balance;
     color: var(--color-orange-900);
@@ -832,7 +840,7 @@
   .organizer-bar__text {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
     line-height: 1.45;
     color: var(--color-orange-900);
   }
@@ -875,21 +883,21 @@
 
   .rail-goal__figure strong {
     font-family: var(--font-mono);
-    font-size: clamp(1.65rem, 1.35rem + 0.8vw, 2rem);
+    font-size: var(--text-h2);
     font-weight: 700;
     color: var(--color-orange-950);
   }
 
   .rail-goal__of {
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: var(--color-orange-800);
   }
 
   .rail-goal__sub {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-fine);
     line-height: 1.5;
     color: var(--color-orange-900);
   }
@@ -934,7 +942,7 @@
     padding-inline: 1.15rem;
     border-radius: 999px;
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -943,7 +951,7 @@
   .donate-cta__note {
     margin: 0.5rem 0 0;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-fine);
     line-height: 1.5;
     text-align: center;
     overflow-wrap: anywhere;
@@ -1026,7 +1034,7 @@
 
   .rail-facts__row dt {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-fine);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1036,7 +1044,7 @@
   .rail-facts__row dd {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.78125rem;
+    font-size: var(--text-small);
     line-height: 1.5;
     color: var(--color-orange-950);
   }
@@ -1071,7 +1079,7 @@
     border-radius: 50%;
     background-color: oklch(0.94 0.04 68);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-fine);
     font-weight: 600;
     color: var(--color-orange-950);
   }
@@ -1083,7 +1091,7 @@
   .supporter-row__name {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--color-orange-950);
   }
@@ -1091,7 +1099,7 @@
   .supporter-row__meta {
     margin: 0.1rem 0 0;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-fine);
     color: var(--color-orange-800);
   }
 
@@ -1102,7 +1110,7 @@
   .supporter-row__note {
     margin: 0.35rem 0 0;
     font-family: var(--font-serif);
-    font-size: 1rem;
+    font-size: var(--text-body);
     line-height: 1.4;
     color: var(--color-orange-950);
   }
@@ -1118,7 +1126,7 @@
     flex-direction: column;
     gap: var(--space-section);
     font-family: var(--font-serif);
-    font-size: 1.25rem;
+    font-size: var(--text-body);
     line-height: 1.65;
     color: var(--color-orange-950);
   }
@@ -1139,7 +1147,7 @@
 
   .story-section h2 {
     font-family: var(--font-serif);
-    font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2rem);
+    font-size: var(--text-h2);
     font-weight: 400;
     line-height: 1.2;
     color: var(--color-orange-950);
@@ -1160,7 +1168,7 @@
   .story-section > .sub-heading {
     margin-block-start: calc(var(--space-block) + 1rem);
     font-family: var(--font-serif);
-    font-size: 1.45rem;
+    font-size: var(--text-h3);
     font-weight: 400;
     line-height: 1.25;
     color: var(--color-orange-950);
@@ -1180,7 +1188,7 @@
   .story-diagram__lede {
     margin-block: 0.5rem 2rem;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
     color: var(--color-orange-800);
   }
 
@@ -1207,7 +1215,7 @@
   .tier-block__title {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
     font-weight: 400;
     line-height: 1.2;
     color: var(--color-orange-950);
@@ -1216,14 +1224,14 @@
   .tier-block__amount {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 1.2rem;
+    font-size: var(--text-body);
     font-weight: 700;
     color: var(--color-orange-950);
   }
 
   .tier-block__summary {
     margin-block: 0.5rem 1.25rem;
-    font-size: 1.125rem;
+    font-size: var(--text-body);
     line-height: 1.5;
     color: var(--color-orange-900);
   }
@@ -1245,7 +1253,7 @@
 
   .benefit__title {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
+    font-size: var(--text-h3);
     font-weight: 600;
     line-height: 1.25;
     color: var(--color-orange-950);
@@ -1259,7 +1267,7 @@
     margin: 0;
     padding-inline-start: 1.2rem;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
     line-height: 1.6;
     color: var(--color-orange-950);
     list-style-type: disc;
@@ -1290,7 +1298,7 @@
 
   .ruled-list__key {
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--color-orange-950);
   }
@@ -1298,7 +1306,7 @@
   .ruled-list__val {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
     line-height: 1.55;
     color: var(--color-orange-900);
   }
@@ -1330,7 +1338,7 @@
     gap: 1rem;
     padding-block: 1.35rem;
     font-family: var(--font-garamond);
-    font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.35rem);
+    font-size: var(--text-h3);
     line-height: 1.3;
     color: var(--color-orange-950);
     cursor: pointer;
@@ -1365,7 +1373,7 @@
   .faq-item__body p {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: 1.125rem;
+    font-size: var(--text-body);
     line-height: 1.55;
     color: var(--color-orange-900);
   }
@@ -1404,7 +1412,7 @@
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
 
   .story-footer__links a {
