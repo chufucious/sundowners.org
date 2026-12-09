@@ -18,18 +18,6 @@
     style:--fab-pattern="url({patternSunflower})"
   >
     <span class="donate-fab__inner">
-      <svg
-        viewBox="0 0 24 20"
-        class="donate-fab__bars"
-        fill="currentColor"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <rect x="1" y="7" width="3.5" height="12" rx="1.75" />
-        <rect x="7" y="2" width="3.5" height="17" rx="1.75" />
-        <rect x="13" y="5" width="3.5" height="14" rx="1.75" />
-        <rect x="19" y="9" width="3.5" height="10" rx="1.75" />
-      </svg>
       <span class="donate-fab__label">Donate</span>
     </span>
   </a>
@@ -64,7 +52,6 @@
   .donate-fab__inner {
     display: inline-flex;
     align-items: center;
-    gap: 0.55em;
     min-block-size: 2.75rem;
     padding-block: 0.65rem;
     padding-inline: 1.05rem;
@@ -80,13 +67,6 @@
 
   .donate-fab__label {
     text-box: trim-both cap alphabetic;
-  }
-
-  .donate-fab__bars {
-    flex: none;
-    block-size: 1.2cap;
-    inline-size: auto;
-    color: var(--fab-accent);
   }
 
   .donate-fab:focus-visible {

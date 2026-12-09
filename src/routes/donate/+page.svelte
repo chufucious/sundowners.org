@@ -225,13 +225,6 @@
         target={DONATION_URL ? "_blank" : undefined}
         rel={DONATION_URL ? "noopener noreferrer" : undefined}
       >
-        <!-- The same sound-bars mark as the floating Donate button. -->
-        <svg viewBox="0 0 24 20" class="btn__icon" fill="currentColor" aria-hidden="true" focusable="false">
-          <rect x="1" y="7" width="3.5" height="12" rx="1.75" />
-          <rect x="7" y="2" width="3.5" height="17" rx="1.75" />
-          <rect x="13" y="5" width="3.5" height="14" rx="1.75" />
-          <rect x="19" y="9" width="3.5" height="10" rx="1.75" />
-        </svg>
         <span>Donate</span>
       </a>
       <p class="donate-cta__note">{donateNote}</p>
@@ -843,10 +836,6 @@
     border: 1px solid transparent;
     background-color: var(--btn-bg);
     color: oklch(0.98 0.016 73.68);
-  }
-
-  .btn--primary .btn__icon {
-    color: var(--btn-accent);
   }
 
   .btn--secondary {
