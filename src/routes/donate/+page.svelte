@@ -141,11 +141,17 @@
   const tiers = [
     {
       name: "Core upgrade",
+      icon: "array",
+      fabric: patternMic,
+      tint: "oklch(0.71 0.12 62)",
       amount: "$19,200",
       summary: "Concert-grade speakers, deeper bass, and playa-grade mounts and power.",
     },
     {
       name: "Stretch goal",
+      icon: "sub",
+      fabric: patternFans,
+      tint: "oklch(0.42 0.14 25)",
       amount: "$22,400",
       summary: "Adds a second dual-18″ sub.",
     },
@@ -249,12 +255,13 @@
   </button>
 {/snippet}
 
-<!-- Hand-drawn-style line icons for the benefits, in the boho line-art
-     manner: rays, arches, dots, swirls. Decorative; the heading carries the meaning. -->
-{#snippet benefitIcon(name)}
+<!-- Hand-drawn-style line icons for the tiers and benefits, in the boho
+     line-art manner: rays, arches, dots, swirls. Decorative; the heading
+     carries the meaning. -->
+{#snippet lineIcon(name, className)}
   <svg
     viewBox="0 0 48 48"
-    class="benefit__icon"
+    class={className}
     fill="none"
     stroke="currentColor"
     stroke-width="1.75"
@@ -292,6 +299,29 @@
       <circle cx="10" cy="10" r="0.9" fill="currentColor" stroke="none" />
       <circle cx="18" cy="6" r="0.9" fill="currentColor" stroke="none" />
       <circle cx="28" cy="10" r="0.9" fill="currentColor" stroke="none" />
+    {:else if name === "array"}
+      <!-- A line array: four speakers hung in a gentle curve, sound fanning out. -->
+      <path d="M20 2v4" />
+      <rect x="12" y="6" width="16" height="7" rx="1.5" />
+      <rect x="12.5" y="14.5" width="16" height="7" rx="1.5" transform="rotate(4 20.5 18)" />
+      <rect x="13.5" y="23" width="16" height="7" rx="1.5" transform="rotate(9 21.5 26.5)" />
+      <rect x="15" y="31.5" width="16" height="7" rx="1.5" transform="rotate(15 23 35)" />
+      <path d="M34 12a9 9 0 0 1 2 12" />
+      <path d="M39 9a15 15 0 0 1 3 19" />
+      <circle cx="38" cy="33" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="42" cy="37" r="0.9" fill="currentColor" stroke="none" />
+      <path d="M6 44h6M16 44h10M30 44h6" />
+    {:else if name === "sub"}
+      <!-- A dual-18 subwoofer with a plus: one more on the stack. -->
+      <rect x="4" y="16" width="32" height="24" rx="2.5" />
+      <circle cx="13" cy="28" r="6" />
+      <circle cx="27" cy="28" r="6" />
+      <circle cx="13" cy="28" r="1.75" />
+      <circle cx="27" cy="28" r="1.75" />
+      <path d="M41 4v10M36 9h10" />
+      <circle cx="42" cy="22" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="44" cy="30" r="0.9" fill="currentColor" stroke="none" />
+      <path d="M2 44h6M12 44h16M32 44h6" />
     {:else}
       <!-- Wind curling into spirals, with specks of dust. -->
       <path d="M5 18h22a5 5 0 1 0-5-5" />
@@ -526,12 +556,18 @@
 
         <div class="tier-list">
           {#each tiers as tier (tier.name)}
-            <div class="tier-block">
-              <div class="tier-block__head">
+            <!-- Each tier a small cream card in its own fabric frame, like the rail. -->
+            <div
+              class="tier-block pattern-frame fabric-shadow"
+              style:background-image="url({tier.fabric})"
+              style:--tint={tier.tint}
+            >
+              <div class="tier-block__card">
+                {@render lineIcon(tier.icon, "tier-block__icon")}
                 <h3 class="tier-block__title">{tier.name}</h3>
                 <p class="tier-block__amount tabular-nums">{tier.amount}</p>
+                <p class="tier-block__summary">{tier.summary}</p>
               </div>
-              <p class="tier-block__summary">{tier.summary}</p>
             </div>
           {/each}
         </div>
@@ -555,7 +591,7 @@
         {#each workBreakdown as part (part.title)}
           <div class="benefit">
             <h3 class="benefit__title">
-              {@render benefitIcon(part.icon)}
+              {@render lineIcon(part.icon, "benefit__icon")}
               {part.title}
             </h3>
             <p>{part.body}</p>
@@ -1275,46 +1311,58 @@
   }
 
   /* Hairline-separated tier breakdown */
+  /* The two tiers side by side where they fit, each a framed card. */
   .tier-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-block);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
   }
 
   .tier-block {
-    padding-block-start: 1.75rem;
-    border-block-start: 1px solid oklch(0.84 0.05 60);
+    padding: var(--frame-width);
   }
 
-  .tier-block__head {
+  .tier-block__card {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
+    flex-direction: column;
+    block-size: 100%;
+    padding: 1.5rem;
+    background-color: var(--color-orange-50);
+  }
+
+  .tier-block__card > * {
+    margin: 0;
+  }
+
+  .tier-block__icon {
+    inline-size: 3rem;
+    block-size: 3rem;
+    margin-block-end: 1rem;
+    color: var(--color-orange-700);
   }
 
   .tier-block__title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-h3);
+    font-family: var(--font-mono);
+    font-size: var(--text-fine);
     font-weight: 600;
-    line-height: 1.2;
-    color: var(--color-orange-950);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange-800);
   }
 
   .tier-block__amount {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-body);
-    font-weight: 700;
+    margin-block-start: 0.25rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1.1;
     color: var(--color-orange-950);
   }
 
   .tier-block__summary {
-    margin-block: 0.5rem 0;
+    margin-block-start: 0.6rem;
     font-size: var(--text-body);
-    line-height: 1.5;
+    line-height: 1.45;
     color: var(--color-orange-900);
   }
 
