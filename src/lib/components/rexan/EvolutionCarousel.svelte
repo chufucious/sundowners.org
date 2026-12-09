@@ -157,7 +157,7 @@
               src={image}
               sizes={isCarousel ? "(min-width: 768px) 200px, 168px" : "(min-width: 1600px) 208px, (min-width: 816px) calc((100vw - 160px) / 7), 94px"}
               alt={blueprint
-                ? "Blueprint of Rexan for 2027: the 2026 rig faded, with the new line array speakers and subwoofer drawn in dashed lines"
+                ? "Blueprint of Rexan for 2027: the 2026 rig faded, with line arrays in place of the top speakers and a new subwoofer, drawn in dashed lines"
                 : `Line drawing of Rexan from the front in ${year}`}
               loading="lazy"
               class="w-full h-auto"
@@ -168,14 +168,19 @@
               <div class="blueprint__rig absolute inset-0 mix-blend-screen"></div>
               <!-- Drawn in the 542×870 space of the 2026 drawing. -->
               <svg viewBox="0 0 542 870" class="blueprint__plan absolute inset-0 size-full" aria-hidden="true">
+                <!-- The K12.2 pairs on the top bar come off; the line arrays hang in their place. -->
+                <g fill="white">
+                  <rect x="80" y="320" width="108" height="88" />
+                  <rect x="375" y="320" width="108" height="88" />
+                </g>
                 <g fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round">
-                  <!-- LA112 line array: three boxes hung under each top pair, curving in -->
-                  <path d="M86 410 H180 L178 438 H88 Z" />
-                  <path d="M90 444 H178 L172 472 H96 Z" />
-                  <path d="M98 478 H172 L162 504 H108 Z" />
-                  <path d="M362 410 H456 L454 438 H364 Z" />
-                  <path d="M364 444 H452 L446 472 H370 Z" />
-                  <path d="M370 478 H444 L434 504 H380 Z" />
+                  <!-- LA112 line array: three boxes a side, curving in -->
+                  <path d="M84 322 H186 L184 380 H86 Z" />
+                  <path d="M88 386 H184 L178 444 H94 Z" />
+                  <path d="M96 450 H178 L168 508 H106 Z" />
+                  <path d="M377 322 H479 L477 380 H379 Z" />
+                  <path d="M379 386 H475 L469 444 H385 Z" />
+                  <path d="M385 450 H467 L457 508 H395 Z" />
                   <!-- LS218 dual-18″ sub on the side bracket -->
                   <rect x="436" y="664" width="88" height="112" rx="4" />
                   <circle cx="480" cy="693" r="20" />
