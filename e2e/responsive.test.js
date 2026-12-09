@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const routes = ["/", "/rexan-sound-system", "/jagged-balls-of-rolling-chaos"];
+const routes = ["/", "/rexan-sound-system", "/jagged-balls-of-rolling-chaos", "/donate"];
 
 async function expectPageToFit(page) {
   const dimensions = await page.evaluate(() => ({

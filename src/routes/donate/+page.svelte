@@ -1,0 +1,1084 @@
+<script>
+  import { resolve } from "$app/paths";
+  import PhotoRow from "#lib/components/PhotoRow.svelte";
+  import SideTowersDiagram from "#lib/components/rexan/SideTowersDiagram.svelte";
+  import logoLion from "#lib/assets/logo/lion.svg";
+  import heroRexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=400;800;1200&enhanced";
+  import sunrise2025 from "#lib/assets/rexan-sound/2025-sunrise.jpg?w=400;800;1179&enhanced";
+  import afterMounts2026 from "#lib/assets/rexan-sound/2026-after-mounts.jpg?w=400;800;1179&enhanced";
+  import patternSunflower from "#lib/assets/wax-fabric/sunflower.webp?w=600&format=avif&quality=50";
+
+  // Drop in the Mercury (or fiscal sponsor / Givebutter) URL once ready.
+  const DONATION_URL = "";
+  const DONATION_EMAIL =
+    "mailto:sundownersbrc@gmail.com?subject=Rexan%202027%20Sound%20Upgrade%20Donation";
+
+  // Update as pledges and donations arrive; the progress bar and supporter list
+  // appear automatically once real data is added.
+  const AMOUNT_RAISED = 0;
+  const CORE_GOAL = 19200;
+  const STRETCH_GOAL = 22400;
+  /** @type {Array<{ name: string; amount: number; date: string; note?: string }>} */
+  const supporters = [];
+
+  const formatDollars = (n) => `$${n.toLocaleString("en-US")}`;
+  const activeGoal = AMOUNT_RAISED >= CORE_GOAL ? STRETCH_GOAL : CORE_GOAL;
+  const progressPct = Math.min((AMOUNT_RAISED / activeGoal) * 100, 100);
+
+  const donateHref = DONATION_URL || DONATION_EMAIL;
+  const donateLabel = DONATION_URL ? "Donate now" : "Email for transfer details";
+
+  let copied = $state(false);
+  let copyTimer;
+
+  async function sharePage() {
+    const shareData = {
+      title: "Upgrade Rexan’s Sound System for 2027 | Sundowners",
+      url: window.location.href,
+    };
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copied = true;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copied = false;
+      }, 2400);
+    } catch {
+      // Clipboard unavailable.
+    }
+  }
+
+  function initialsOf(name) {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("");
+  }
+
+  // Public fundraising targets only — never publish QSC unit prices or line-item costs.
+  const tiers = [
+    {
+      name: "Core upgrade",
+      amount: "$19,200",
+      summary: "Proper line array, deeper bass, and playa-grade mounting and power.",
+      items: [
+        "4× QSC LA112 line array tops (2 per side), fanless convection cooling for playa dust",
+        "Array frames, ground-stack kits, rigging hardware, and covers",
+        "1× QSC LS218 dual-18″ sub alongside our two existing KS118s",
+        "Welded hang points, shock-isolated platforms, and weatherproof cabling",
+        "Replacement 6 kW pure-sine battery inverter and Honda EU3200i backup generator",
+      ],
+    },
+    {
+      name: "Stretch goal",
+      amount: "$22,400",
+      summary: "Adds a second dual-18″ sub with zero rework.",
+      items: [
+        "Everything in the core upgrade",
+        "Second QSC LS218 dual-18″ subwoofer for balanced low end on both sides",
+        "Second sub mount, jumper cabling, and intake dust protection",
+      ],
+    },
+  ];
+
+  // Non-QSC items and community shares so smaller contributions feel concrete.
+  const contributionExamples = [
+    { amount: "$50", covers: "Dust intake mesh filters, DeoxIT, and connector weatherproofing" },
+    { amount: "$150", covers: "Weatherproof powerCON and XLR speaker cable runs and spares" },
+    { amount: "$384", covers: "One share if 50 Sundowners split the core goal evenly" },
+    { amount: "$1,000", covers: "Welded hang points, shock-isolated platforms, and grade-8/M20 hardware" },
+  ];
+
+  const workBreakdown = [
+    {
+      title: "Line array and low end",
+      body: "Four QSC LA112 boxes (two per side) throw cleanly across the dance floor—and because they’re convection-cooled with no fans, fine playa dust can’t choke them. An LS218 dual-18″ sub (or two at the stretch goal) gives the low end the weight to keep up.",
+    },
+    {
+      title: "Mounting built for the playa",
+      body: "Art cars bounce across miles of rutted lakebed and sway with 30 people dancing on deck. We’re welding dedicated hang points, shock-isolated platforms, grade-8/M20 hardware, and side brackets so every cabinet stays put all week.",
+    },
+    {
+      title: "Power for sunrise runs",
+      body: "A bigger system draws more power over 10-hour nights. The budget covers a replacement 6 kW pure-sine battery inverter (fixing the voltage drift we hit in 2026) and a Honda EU3200i backup generator.",
+    },
+    {
+      title: "Cabling, spares, and dust defense",
+      body: "Weatherproof powerCON and XLR runs, contact treatment, intake mesh filters for the sub fans, and spare hardware keep the rig playing when the wind picks up.",
+    },
+  ];
+
+  const schedule = [
+    { when: "Dec – mid-Jan", what: "Fundraise and close the campaign in January" },
+    { when: "February", what: "Order the QSC rig, replacement inverter, and steel for mounts" },
+    { when: "April", what: "Weld brackets, wire the rig, and sound-check in Reno" },
+    { when: "August 2027", what: "Roll Rexan out for year ten on the playa" },
+  ];
+
+  const faqs = [
+    {
+      question: "Is my donation tax-deductible or eligible for employer matching?",
+      answer:
+        "Right now donations go directly to the Sundowners LLC camp account (not a 501(c)(3)). We’re looking into fiscal sponsorship for tax-deductible gifts and corporate matching—email us if your employer matches and you want a heads-up when that’s set up.",
+    },
+    {
+      question: "What happens if we raise under $19,200, or over $22,400?",
+      answer:
+        "Under $19,200, we prioritize the line array, mounting, and inverter first and cover any remaining gap from camp funds. Above $19,200 goes toward the second LS218 sub ($22,400 stretch), and anything beyond that goes to Rexan’s 2027 build and maintenance.",
+    },
+    {
+      question: "Who manages the funds?",
+      answer:
+        "Donations go directly to the Sundowners LLC camp account managed by camp leadership and are spent on Rexan’s sound system, mounting fabrication, cabling, and power upgrades. We’ll share build photos and sound-check updates from Reno.",
+    },
+  ];
+</script>
+
+{#snippet actionButtons(layout = "stack")}
+  <div class={["action-group", layout === "row" && "action-group--row"]}>
+    <a
+      href={donateHref}
+      class="btn btn--primary"
+      target={DONATION_URL ? "_blank" : undefined}
+      rel={DONATION_URL ? "noopener noreferrer" : undefined}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="btn__icon"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {#if DONATION_URL}
+          <path d="M12 21s-7-4.35-9.33-8.56C.8 9.07 2.4 5 6.3 5c2.1 0 3.55 1.15 4.7 2.65C12.15 6.15 13.6 5 15.7 5c3.9 0 5.5 4.07 3.63 7.44C19 16.65 12 21 12 21Z" />
+        {:else}
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 6 9 7 9-7" />
+        {/if}
+      </svg>
+      <span>{donateLabel}</span>
+    </a>
+
+    <button type="button" class="btn btn--secondary" onclick={sharePage}>
+      <svg
+        viewBox="0 0 24 24"
+        class="btn__icon"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {#if copied}
+          <path d="M20 6 9 17l-5-5" />
+        {:else}
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+          <polyline points="16 6 12 2 8 6" />
+          <line x1="12" y1="2" x2="12" y2="15" />
+        {/if}
+      </svg>
+      <span>{copied ? "Link copied" : "Share"}</span>
+    </button>
+  </div>
+{/snippet}
+
+<div class="campaign-shell col-span-12">
+  <header class="campaign-header">
+    <h1 class="campaign-title">Upgrade Rexan’s Sound System for 2027</h1>
+    <p class="campaign-subtitle">
+      Ten years of Sundowners and Rexan on the playa. Help us build the 2027 rig.
+    </p>
+  </header>
+
+  <div class="campaign-layout">
+    <!-- Hero photo + organizer attribution (left col on desktop, first on phones) -->
+    <div class="campaign-hero">
+      <figure class="hero-figure">
+        <div
+          class="pattern-frame p-2 drop-shadow-xl"
+          style:background-image="url({patternSunflower})"
+        >
+          <enhanced:img
+            src={heroRexanDusk}
+            sizes="(max-width: 864px) 94vw, 60vw"
+            alt="Rexan at dusk on the playa, headlight eyes glowing blue, speakers and lanterns on the top deck"
+            class="[inline-size:100%] h-auto block"
+            fetchpriority="high"
+          />
+        </div>
+      </figure>
+
+      <div class="organizer-bar">
+        <img
+          src={logoLion}
+          width="79"
+          height="71"
+          alt=""
+          class="organizer-bar__mark"
+        />
+        <p class="organizer-bar__text">
+          Organized by <strong>Joshuah Vincent</strong> and the <strong>Sundowners</strong> crew
+        </p>
+      </div>
+    </div>
+
+    <!-- Sticky action rail (right col spanning full story on desktop, right after hero on phones) -->
+    <aside class="campaign-rail" aria-label="Donation summary">
+      <div class="rail-card">
+        <div class="rail-goal">
+          <p class="rail-goal__figure tabular-nums">
+            <strong>{formatDollars(AMOUNT_RAISED)}</strong>
+            <span class="rail-goal__of">
+              of {formatDollars(activeGoal)} raised
+            </span>
+          </p>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={activeGoal}
+            aria-valuenow={AMOUNT_RAISED}
+            aria-valuetext={`${formatDollars(AMOUNT_RAISED)} of ${formatDollars(activeGoal)} raised`}
+          >
+            <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
+          </div>
+          <p class="rail-goal__sub tabular-nums">
+            Stretch goal: {formatDollars(STRETCH_GOAL)} (second dual-18″ sub){#if supporters.length > 0}
+              · {supporters.length} {supporters.length === 1 ? "donation" : "donations"}{/if}
+          </p>
+        </div>
+
+        {@render actionButtons("stack")}
+
+        {#if supporters.length > 0}
+          <ul class="supporter-list" aria-label="Recent donations">
+            {#each supporters as supporter (`${supporter.name}-${supporter.date}`)}
+              <li class="supporter-row">
+                <span class="supporter-row__avatar" aria-hidden="true">
+                  {initialsOf(supporter.name)}
+                </span>
+                <div class="supporter-row__body">
+                  <p class="supporter-row__name">{supporter.name}</p>
+                  <p class="supporter-row__meta tabular-nums">
+                    <strong>{formatDollars(supporter.amount)}</strong> · {supporter.date}
+                  </p>
+                  {#if supporter.note}
+                    <p class="supporter-row__note">{supporter.note}</p>
+                  {/if}
+                </div>
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <dl class="rail-facts">
+            <div class="rail-facts__row">
+              <dt>Timeline</dt>
+              <dd>Raising through mid-January for the April Reno build</dd>
+            </div>
+            <div class="rail-facts__row">
+              <dt>Per person</dt>
+              <dd class="tabular-nums">About $384 each if 50 of us pitch in</dd>
+            </div>
+            <div class="rail-facts__row">
+              <dt>Account</dt>
+              <dd>Direct to Sundowners LLC (fiscal sponsorship in progress)</dd>
+            </div>
+          </dl>
+        {/if}
+      </div>
+    </aside>
+
+    <!-- Main story column -->
+    <div class="campaign-story">
+      <section class="story-section" aria-labelledby="why-2027">
+        <h2 id="why-2027">Why year ten</h2>
+        <p>
+          2027 marks a decade since we first brought Sundowners and Rexan to Black Rock City—and
+          it’s Rexan’s 10th birthday too. Over that decade, Rexan’s sound system has grown with us
+          burn after burn, from two Behringers in the back of a stripped-down van to the QSC rig
+          that carries our sunrise sets out at the trash fence
+          (<a href={resolve("/rexan-sound-system")}>read the full story</a>).
+        </p>
+        <p>
+          Art cars that roam deep into the day and night take a beating. Instead of patching what
+          wore out in 2026, we’re giving Rexan a proper line array, more low end, and mounting and
+          power built to last.
+        </p>
+        <p>
+          <a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer"
+            ><strong>QSC</strong></a
+          >, the maker of our system, has brought Sundowners on as a sponsored artist and is giving
+          us a serious assist to make this happen. Now it’s on us to cover the rest.
+        </p>
+
+        <div class="story-photos">
+          <PhotoRow
+            photos={[
+              {
+                image: sunrise2025,
+                alt: "Rexan at sunrise in 2025 with speakers on the top bar and subs on the passenger side",
+                caption: "Sunrise, 2025: the trash-fence dance floor we’re building year ten for.",
+              },
+              {
+                image: afterMounts2026,
+                alt: "Rexan in 2026 with the K12.2s stacked in pairs on each side after the pole mounts cracked",
+                caption: "2026, after the lakebed cracked the old pole mounts: why we’re rebuilding the rigging from the frame up.",
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section class="story-section" aria-labelledby="goals">
+        <h2 id="goals">Goals &amp; tiers</h2>
+        <p>
+          Frames, rigging, mounting, and power upgrades are built once—so moving from the core goal
+          to the stretch goal is just adding a second dual-18″ sub, never rework.
+        </p>
+
+        <div class="tier-list">
+          {#each tiers as tier (tier.name)}
+            <div class="tier-block">
+              <div class="tier-block__head">
+                <h3 class="tier-block__title">{tier.name}</h3>
+                <p class="tier-block__amount tabular-nums">{tier.amount}</p>
+              </div>
+              <p class="tier-block__summary">{tier.summary}</p>
+              <ul class="tier-block__items">
+                {#each tier.items as item (item)}
+                  <li>{item}</li>
+                {/each}
+              </ul>
+            </div>
+          {/each}
+        </div>
+
+        <h3 class="sub-heading">What smaller contributions cover</h3>
+        <p>
+          If 50 of us chip in about <span class="tabular-nums">$384</span> each, we hit the core
+          goal. Any amount helps—even a modest gift pays for parts the build depends on.
+        </p>
+        <dl class="ruled-list">
+          {#each contributionExamples as item (item.amount)}
+            <div class="ruled-list__row">
+              <dt class="ruled-list__key tabular-nums">{item.amount}</dt>
+              <dd class="ruled-list__val">{item.covers}</dd>
+            </div>
+          {/each}
+        </dl>
+      </section>
+
+      <section class="story-section" aria-labelledby="what-it-covers">
+        <h2 id="what-it-covers">What it covers</h2>
+        {#each workBreakdown as part (part.title)}
+          <p>
+            <strong>{part.title}.</strong>
+            {part.body}
+          </p>
+        {/each}
+
+        <div class="story-diagram">
+          <p class="story-diagram__caption">
+            Proposed 2027 layout: line array tops and side-tower subs.
+          </p>
+          <SideTowersDiagram />
+        </div>
+      </section>
+
+      <section class="story-section" aria-labelledby="schedule">
+        <h2 id="schedule">Schedule</h2>
+        <dl class="ruled-list">
+          {#each schedule as step (step.when)}
+            <div class="ruled-list__row">
+              <dt class="ruled-list__key">{step.when}</dt>
+              <dd class="ruled-list__val">{step.what}</dd>
+            </div>
+          {/each}
+        </dl>
+      </section>
+
+      <section class="story-section" aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq-list">
+          {#each faqs as item (item.question)}
+            <details class="faq-item" name="donate-faq">
+              <summary class="faq-item__summary">
+                <span>{item.question}</span>
+                <svg
+                  viewBox="0 0 20 20"
+                  class="faq-item__plus"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M10 4v12M4 10h12" />
+                </svg>
+              </summary>
+              <div class="faq-item__body">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          {/each}
+        </div>
+      </section>
+
+      <div class="story-footer">
+        <p>
+          Ten years of this crew built Sundowners and Rexan into what it is, and this is how we
+          take it into year ten.
+        </p>
+        {@render actionButtons("row")}
+        <p class="story-footer__links">
+          <a href={resolve("/rexan-sound-system")}>Read the full Rexan sound system story</a>
+          <a href={resolve("/")}>Back to home</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .campaign-shell {
+    container-type: inline-size;
+    inline-size: 100%;
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.5vw, 2rem);
+    padding-block-start: clamp(2rem, 4vw, 3.25rem);
+    color: var(--color-orange-950);
+  }
+
+  .campaign-header {
+    max-inline-size: 54rem;
+    margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .campaign-title {
+    margin-block: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(2.1rem, 1.35rem + 3.2cqi, 3.75rem);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-orange-950);
+  }
+
+  .campaign-subtitle {
+    margin-block: 0.75rem 0;
+    font-family: var(--font-garamond);
+    font-size: clamp(1.25rem, 1.05rem + 0.8cqi, 1.65rem);
+    line-height: 1.35;
+    color: var(--color-orange-900);
+  }
+
+  /* Mobile: Hero -> Rail -> Story. Desktop: Hero + Story on left, sticky Rail on right. */
+  .campaign-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    align-items: start;
+  }
+
+  @container (width >= 54rem) {
+    .campaign-layout {
+      grid-template-columns: minmax(0, 1.85fr) minmax(19rem, 1fr);
+      row-gap: 2.25rem;
+    }
+
+    .campaign-hero {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .campaign-story {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .campaign-rail {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      inset-block-start: calc(var(--compact-logo-height) + var(--safe-area-top) + 2rem);
+      align-self: start;
+    }
+  }
+
+  .hero-figure {
+    margin: 0;
+  }
+
+  .organizer-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .organizer-bar__mark {
+    flex: none;
+    inline-size: 2rem;
+    block-size: auto;
+  }
+
+  .organizer-bar__text {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-orange-900);
+  }
+
+  .organizer-bar__text strong {
+    color: var(--color-orange-950);
+    font-weight: 600;
+  }
+
+  /* Sticky right action rail */
+  .rail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    padding-inline: 1.35rem;
+    border: 1px solid var(--color-orange-200);
+    border-radius: 0.5rem;
+    background-color: oklch(1 0 none);
+    box-shadow: 0 2px 12px oklch(0.3 0.05 45 / 0.06);
+  }
+
+  .rail-goal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .rail-goal__figure {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    line-height: 1.15;
+  }
+
+  .rail-goal__figure strong {
+    font-family: var(--font-mono);
+    font-size: clamp(1.65rem, 1.35rem + 0.8vw, 2rem);
+    font-weight: 700;
+    color: var(--color-orange-950);
+  }
+
+  .rail-goal__of {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-orange-800);
+  }
+
+  .rail-goal__sub {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--color-orange-900);
+  }
+
+  .progress-track {
+    position: relative;
+    margin-block: 0.35rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background-color: oklch(0.92 0.03 65);
+    overflow: clip;
+  }
+
+  .progress-track__fill {
+    block-size: 100%;
+    border-radius: inherit;
+    background-color: oklch(0.705 0.213 47.6);
+  }
+
+  /* Primary + secondary action buttons (stacked in rail, side-by-side at story end) */
+  .action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .action-group--row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    inline-size: 100%;
+    min-block-size: 2.9rem;
+    padding-block: 0.75rem;
+    padding-inline: 1.15rem;
+    border-radius: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn > span {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .btn__icon {
+    flex: none;
+    block-size: 1.2cap;
+    inline-size: auto;
+  }
+
+  .btn--primary {
+    --btn-bg: oklch(0.705 0.213 47.6);
+    border: 1px solid transparent;
+    background-color: var(--btn-bg);
+    color: var(--color-orange-950);
+    transition: background-color 160ms var(--ease-out);
+  }
+
+  .btn--secondary {
+    border: 1px solid oklch(0.78 0.07 55);
+    background-color: transparent;
+    color: var(--color-orange-950);
+    transition:
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-orange-700);
+    outline-offset: 3px;
+  }
+
+  .btn:active {
+    scale: 0.98;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+      background-color: color-mix(in oklch, var(--btn-bg) 82%, white);
+    }
+
+    .btn--secondary:hover {
+      background-color: oklch(0.96 0.025 70);
+      border-color: oklch(0.6 0.12 48);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn {
+      transition:
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out),
+        scale 140ms var(--ease-out);
+    }
+  }
+
+  /* Compact facts inside rail when no supporters are listed yet */
+  .rail-facts {
+    margin: 0;
+    padding-block-start: 0.25rem;
+    border-block-start: 1px solid var(--color-orange-200);
+  }
+
+  .rail-facts__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-block: 0.65rem;
+  }
+
+  .rail-facts__row + .rail-facts__row {
+    border-block-start: 1px solid oklch(0.92 0.03 65);
+  }
+
+  .rail-facts__row dt {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange-800);
+  }
+
+  .rail-facts__row dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    line-height: 1.5;
+    color: var(--color-orange-950);
+  }
+
+  /* Supporter feed inside rail once donations are added */
+  .supporter-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--color-orange-200);
+    list-style: none;
+  }
+
+  .supporter-row {
+    display: flex;
+    align-items: start;
+    gap: 0.75rem;
+    padding-block: 0.8rem;
+  }
+
+  .supporter-row + .supporter-row {
+    border-block-start: 1px solid oklch(0.92 0.03 65);
+  }
+
+  .supporter-row__avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 50%;
+    background-color: oklch(0.94 0.04 68);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-orange-950);
+  }
+
+  .supporter-row__body {
+    min-inline-size: 0;
+  }
+
+  .supporter-row__name {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-orange-950);
+  }
+
+  .supporter-row__meta {
+    margin: 0.1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-orange-800);
+  }
+
+  .supporter-row__meta strong {
+    color: var(--color-orange-950);
+  }
+
+  .supporter-row__note {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-orange-950);
+  }
+
+  /* Left story column typography */
+  .campaign-story {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--color-orange-950);
+  }
+
+  .story-section > * {
+    margin-block: 0;
+  }
+
+  .story-section > * + * {
+    margin-block-start: 1.15rem;
+  }
+
+  .story-section h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-orange-950);
+  }
+
+  .story-section a {
+    color: var(--color-orange-950);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .story-section a:hover {
+      color: var(--color-orange-700);
+    }
+  }
+
+  .sub-heading {
+    margin-block-start: 2.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-orange-950);
+  }
+
+  .story-photos {
+    margin-block-start: 2rem;
+  }
+
+  .story-diagram {
+    margin-block-start: 2rem;
+  }
+
+  .story-diagram__caption {
+    margin-block: 0 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-orange-800);
+  }
+
+  /* Hairline-separated tier breakdown */
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .tier-block {
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .tier-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .tier-block__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-orange-950);
+  }
+
+  .tier-block__amount {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-orange-950);
+  }
+
+  .tier-block__summary {
+    margin-block: 0.35rem 0.85rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--color-orange-900);
+  }
+
+  .tier-block__items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-orange-950);
+    list-style-type: disc;
+  }
+
+  .tier-block__items li::marker {
+    color: oklch(0.666 0.179 58.32);
+  }
+
+  /* Ruled key/value list */
+  .ruled-list {
+    margin-block: 1rem 0;
+    border-block-start: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .ruled-list__row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+    gap: 0.35rem 1.5rem;
+    align-items: baseline;
+    padding-block: 0.8rem;
+    border-block-end: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .ruled-list__key {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-orange-950);
+  }
+
+  .ruled-list__val {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-orange-900);
+  }
+
+  /* Native <details> FAQ accordion */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .faq-item {
+    border-block-end: 1px solid oklch(0.84 0.05 60);
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+
+  .faq-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.05rem;
+    font-family: var(--font-garamond);
+    font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.35rem);
+    line-height: 1.3;
+    color: var(--color-orange-950);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__summary:focus-visible {
+    outline: 2px solid var(--color-orange-700);
+    outline-offset: 2px;
+  }
+
+  .faq-item__plus {
+    flex: none;
+    block-size: 1.15cap;
+    inline-size: auto;
+    color: var(--color-orange-800);
+  }
+
+  .faq-item[open] .faq-item__plus {
+    rotate: 45deg;
+  }
+
+  .faq-item__body {
+    padding-block-end: 1.15rem;
+    padding-inline-end: 2rem;
+  }
+
+  .faq-item__body p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--color-orange-900);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq-item__summary:hover {
+      color: var(--color-orange-700);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item::details-content {
+      transition:
+        block-size 280ms var(--ease-out),
+        content-visibility 280ms allow-discrete;
+    }
+
+    .faq-item__plus {
+      transition: rotate 220ms var(--ease-out);
+    }
+  }
+
+  /* Bottom action bar */
+  .story-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .story-footer > p {
+    margin: 0;
+  }
+
+  .story-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .story-footer__links a {
+    color: var(--color-orange-950);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .story-footer__links a:hover {
+      color: var(--color-orange-700);
+    }
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

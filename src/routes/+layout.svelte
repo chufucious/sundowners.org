@@ -2,6 +2,7 @@
   import "../app.css";
   import { page } from "$app/state";
   import SiteHeader from "#lib/components/SiteHeader.svelte";
+  import DonateFab from "#lib/components/DonateFab.svelte";
   import Agentation from "#lib/components/Agentation.svelte";
   import logoLion from "#lib/assets/logo/lion.svg";
   import { averageColor, bannerEdges, edgeGradient } from "#lib/header-colors.js";
@@ -145,6 +146,8 @@
     </div>
   </footer>
 </div>
+
+<DonateFab />
 
 {#if import.meta.env.DEV}
   <Agentation />
