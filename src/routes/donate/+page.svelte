@@ -163,11 +163,13 @@
     },
   ];
 
-  // Non-QSC items and community shares so smaller contributions feel concrete.
+  // Non-QSC items and community shares so smaller contributions feel concrete,
+  // each leading with what the gift protects.
   const contributionExamples = [
-    { amount: "$50", covers: "Dust intake mesh filters, DeoxIT, and connector weatherproofing" },
-    { amount: "$150", covers: "Weatherproof powerCON and XLR speaker cable runs and spares" },
-    { amount: "$1,000", covers: "Welded hang points, shock-isolated platforms, and grade-8/M20 hardware" },
+    { amount: "$50", covers: "Keeps dust out of the speakers: intake filters and contact cleaner for the connectors" },
+    { amount: "$150", covers: "Keeps the music playing in wind and dust: weatherproof speaker cables and spares" },
+    { amount: "$300", covers: "A share of the backup generator that keeps the music going when the batteries run low" },
+    { amount: "$1,000", covers: "Keeps every speaker steady all week: welded mounts, shock-absorbing platforms, and heavy-duty hardware" },
   ];
 
   // Plain-language benefits up front; the gear behind each one as a short list.
@@ -186,13 +188,13 @@
       specs: ["Welded hang points and side brackets", "Shock-isolated platforms", "Grade-8 / M20 hardware"],
     },
     {
-      title: "Music from sunrise to sundown",
+      title: "Music from sundown to sunrise",
       body: "A bigger system needs more power through 10-hour nights. A new inverter keeps the power steady (ours drifted in 2026), and a quiet backup generator takes over if the batteries run low.",
       specs: ["6 kW pure-sine battery inverter", "Honda EU3200i backup generator"],
     },
     {
       title: "Built for dust storms",
-      body: "Sealed cables, dust filters and spare parts keep the rig playing when the wind picks up.",
+      body: "Sealed cables, dust filters, and spare parts keep the rig playing when the wind picks up.",
       specs: [
         "Weatherproof powerCON and XLR cable runs",
         "DeoxIT contact treatment for connectors",
@@ -206,7 +208,7 @@
     {
       image: sunrise2025,
       alt: "Rexan at sunrise in 2025 with speakers on the top bar and subs on the passenger side",
-      caption: "Sunrise, 2025: the trash-fence dance floor we’re building year ten for.",
+      caption: "Sunrise, 2025: the trash-fence dance floor we’re building this rig for.",
     },
     {
       image: afterMounts2026,
@@ -297,7 +299,7 @@
   <header class="campaign-header">
     <h1 class="campaign-title">
       <span class="campaign-title__big">Help Rexan get louder</span>
-      <span class="campaign-title__sub">Donate to upgrade its sound system for year ten, 2027</span>
+      <span class="campaign-title__sub">Upgrade Rexan’s sound system for our 10th anniversary in 2027</span>
     </h1>
   </header>
 
@@ -403,7 +405,7 @@
               <div class="progress-track__fill" style:inline-size="{progressPct}%"></div>
             </div>
             <p class="rail-goal__sub tabular-nums">
-              Stretch goal: {formatDollars(STRETCH_GOAL)}{#if supporters.length > 0}
+              Stretch goal: {formatDollars(STRETCH_GOAL)} (adds a 2nd sub){#if supporters.length > 0}
                 · {supporters.length} {supporters.length === 1 ? "donation" : "donations"}{/if}
             </p>
           </div>
@@ -447,7 +449,7 @@
         <h2 id="why-2027">A Decade of Sunrises on the Playa</h2>
         <p>
           2027 marks a decade since we first brought Sundowners and Rexan to Black Rock City—and
-          it’s Rexan’s 10th birthday too. Over that decade, Rexan’s sound system has grown with us
+          it’s Rexan’s 10th anniversary too. Over that decade, Rexan’s sound system has grown with us
           burn after burn, from two Behringers in the back of a stripped-down van to the QSC rig
           that carries our sunrise sets out at the trash fence
           (<a href={resolve("/rexan-sound-system")}>read the full story</a>).
@@ -457,8 +459,8 @@
         </div>
         <p>
           Art cars that roam deep into the day and night take a beating. Instead of patching what
-          wore out in 2026, we’re giving Rexan a proper line array, more low end, and mounting and
-          power built to last.
+          wore out in 2026, we’re giving Rexan concert-grade speakers that carry clearly to the back
+          of the crowd, deeper bass you can feel, and mounts and power built to last.
         </p>
         <p>
           <a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer"
@@ -528,7 +530,7 @@
 
       <section class="story-section" aria-labelledby="layout-2027">
         <h2 id="layout-2027">Proposed 2027 layout</h2>
-        <p class="story-diagram__lede">Line array tops and side-tower subs.</p>
+        <p class="story-diagram__lede">For the audio nerds and builders: where each speaker hangs, and where it points.</p>
         <div class="story-diagram">
           <SideTowersDiagram />
         </div>
@@ -564,8 +566,8 @@
 
       <div class="story-footer">
         <p>
-          Ten years of this crew built Sundowners and Rexan into what it is, and this is how we
-          take it into year ten.
+          Ten years of this crew made Sundowners and Rexan what they are, and this is how we build
+          for the next decade.
         </p>
         {@render actionButtons("row")}
         <p class="story-footer__links">

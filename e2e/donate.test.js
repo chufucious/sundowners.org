@@ -16,7 +16,7 @@ test("the floating donate link opens /donate and hides while there", async ({ pa
 
   await fab.click();
   await expect(page).toHaveURL("/donate");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Help Rexan get louder\s*Donate to upgrade its sound system for year ten, 2027/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Help Rexan get louder\s*Upgrade Rexan’s sound system for our 10th anniversary in 2027/);
   await expect(fab).toHaveCount(0);
 
   // With nothing raised yet, the card leads with the goal instead of an empty bar.
