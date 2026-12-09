@@ -165,7 +165,7 @@
             {#if blueprint}
               <!-- Drawn in the 542×870 space of the 2026 drawing. -->
               <svg viewBox="0 0 542 870" class="blueprint__plan absolute inset-0 size-full" aria-hidden="true">
-                <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round">
+                <g fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round">
                   <!-- LA112 line array: three boxes hung under each top pair, curving in -->
                   <path d="M86 410 H180 L178 438 H88 Z" />
                   <path d="M90 444 H178 L172 472 H96 Z" />
@@ -224,8 +224,8 @@
 
 <style>
   /* A classic blueprint: white lines on deep blue. Inverting the black-on-white
-     drawing and screening it onto the blue keeps only its lines, a little
-     dimmer than the dashed new parts. */
+     drawing and screening it onto the blue keeps only its lines, faded so the
+     dashed new parts stand out. */
   .blueprint {
     --blueprint-ink: white;
     background-color: oklch(0.38 0.1 255);
@@ -234,7 +234,7 @@
   .blueprint__rig {
     filter: invert(1);
     mix-blend-mode: screen;
-    opacity: 0.75;
+    opacity: 0.4;
   }
 
   .blueprint__plan {
