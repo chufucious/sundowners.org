@@ -312,7 +312,7 @@
           class="organizer-bar__mark"
         />
         <p class="organizer-bar__text">
-          Organized by <strong>Joshuah Vincent</strong> and the <strong>Sundowners</strong> crew
+          Organized by the <strong>Sundowners</strong>
         </p>
         <div class="hero-nav">
           {@render galleryButton(-1)}
