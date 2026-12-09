@@ -365,20 +365,10 @@
       >
         <div class="rail-card">
           <div class="rail-goal">
-            <!-- Lead with the goal until money comes in, then with the total. -->
-            {#if AMOUNT_RAISED > 0}
-              <p class="rail-goal__figure tabular-nums">
-                <strong>{formatDollars(AMOUNT_RAISED)}</strong>
-                <span class="rail-goal__of">
-                  of {formatDollars(activeGoal)} raised
-                </span>
-              </p>
-            {:else}
-              <p class="rail-goal__figure tabular-nums">
-                <strong>{formatDollars(CORE_GOAL)}</strong>
-                <span class="rail-goal__of">to build the year-ten rig</span>
-              </p>
-            {/if}
+            <p class="rail-goal__figure tabular-nums">
+              <strong>{formatDollars(AMOUNT_RAISED)} raised</strong>
+              of {formatDollars(activeGoal)}
+            </p>
             <div
               class="progress-track"
               role="progressbar"
@@ -872,26 +862,19 @@
     gap: 0.35rem;
   }
 
+  /* One line at one size: the amount raised in bold, the goal in a lighter
+     weight and color. */
   .rail-goal__figure {
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.45rem;
-    line-height: 1.15;
+    font-family: var(--font-mono);
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    color: color-mix(in oklch, var(--color-orange-800) 70%, var(--color-orange-50));
   }
 
   .rail-goal__figure strong {
-    font-family: var(--font-mono);
-    font-size: var(--text-h2);
     font-weight: 700;
     color: var(--color-orange-950);
-  }
-
-  .rail-goal__of {
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    color: var(--color-orange-800);
   }
 
   .rail-goal__sub {
