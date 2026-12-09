@@ -126,7 +126,7 @@
     {
       name: "Stretch goal",
       amount: "$22,400",
-      summary: "Adds a second dual-18″ sub with zero rework.",
+      summary: "Adds a second dual-18″ sub.",
       items: [
         "Everything in the core upgrade",
         "Second QSC LS218 dual-18″ subwoofer for balanced low end on both sides",
