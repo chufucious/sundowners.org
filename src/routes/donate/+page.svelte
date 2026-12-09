@@ -158,7 +158,7 @@
       specs: ["Welded hang points and side brackets", "Shock-isolated platforms", "Grade-8 / M20 hardware"],
     },
     {
-      title: "Music all the way to sunrise",
+      title: "Music from sunrise to sundown",
       body: "A bigger system needs more power through 10-hour nights. A new inverter keeps the power steady (ours drifted in 2026), and a quiet backup generator takes over if the batteries run low.",
       specs: ["6 kW pure-sine battery inverter", "Honda EU3200i backup generator"],
     },
