@@ -866,14 +866,14 @@
      weight and color. */
   .rail-goal__figure {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-h3);
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
     line-height: 1.25;
     color: color-mix(in oklch, var(--color-orange-800) 70%, var(--color-orange-50));
   }
 
   .rail-goal__figure strong {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-orange-950);
   }
 
