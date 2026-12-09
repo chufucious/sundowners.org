@@ -1,7 +1,7 @@
 <script>
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import rexanSticker from "#lib/assets/rexan-sound/rexan-sticker.png?w=420;646&enhanced";
+  import rexanSticker from "#lib/assets/rexan-sound/rexan-sticker.png?w=420;639&enhanced";
 
   // Floating link to /donate: a die-cut sticker of Rexan that says
   // "Help Rexan Get Louder" (the lettering is part of the image).

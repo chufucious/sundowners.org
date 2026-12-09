@@ -50,7 +50,7 @@
     year: 2027,
     image: evolution2026,
     fabric: sunrise,
-    tint: "#5b2d72",
+    tint: "oklch(0.39 0.12 313)",
     story: "The line array and subs we’re building with your help.",
     blueprint: true,
     // 2027's Burning Man theme; the expeditions list starts it once we've been.
@@ -206,7 +206,7 @@
               {#if blueprint}
                 <a
                   href="{resolve('/donate')}#give"
-                  class="mt-2 inline-block font-mono text-xs text-orange-800 underline underline-offset-2 hover:text-orange-700 active:text-orange-900"
+                  class="mbs-2 inline-block font-mono text-xs text-orange-800 underline underline-offset-2 can-hover:hover:text-orange-700 active:text-orange-900"
                   >Donate</a
                 >
               {/if}
@@ -237,7 +237,7 @@
      dashed in a deep blueprint blue. */
   .blueprint {
     --blueprint-ink: oklch(0.38 0.1 255);
-    background-color: white;
+    background-color: oklch(1 0 none);
   }
 
   .blueprint__rig {

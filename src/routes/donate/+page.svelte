@@ -219,7 +219,7 @@
     type="button"
     onclick={() => showHero(heroIndex + direction)}
     aria-label={direction < 0 ? "Previous photo" : "Next photo"}
-    class="hit-area relative size-9 rounded-full bg-orange-950/10 hover:bg-orange-950/20 active:bg-orange-950/30 text-orange-950 grid place-items-center cursor-pointer focus-visible:outline-offset-2"
+    class="hit-area relative size-9 rounded-full bg-orange-950/10 can-hover:hover:bg-orange-950/20 active:bg-orange-950/30 text-orange-950 grid place-items-center cursor-pointer focus-visible:outline-offset-2"
   >
     <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true">
       <path
@@ -723,11 +723,13 @@
     cursor: pointer;
   }
 
-  /* A 44px tap target around each small dot; neighbours overlap harmlessly. */
+  /* A 44px-tall tap target. It keeps the dot's own width: ten 44px-wide
+     targets don't fit on a phone, and wider ones would cover the next dot. */
   .hero-dot::after {
     content: "";
     position: absolute;
-    inset: min(0px, (100% - 44px) / 2);
+    inset-block: min(0px, (100% - 44px) / 2);
+    inset-inline: 0;
   }
 
   .hero-dot:active .hero-dot__track {
@@ -851,7 +853,7 @@
   /* Sticky right action rail */
   /* The yellow-and-purple sunburst fabric, echoing the band under the header. */
   .rail-frame {
-    --tint: #5b2d72;
+    --tint: oklch(0.39 0.12 313);
     padding: var(--frame-width);
   }
 
@@ -1077,7 +1079,7 @@
   }
 
   .supporter-row__meta {
-    margin: 0.1rem 0 0;
+    margin-block-start: 0.1rem;
     font-family: var(--font-mono);
     font-size: var(--text-fine);
     color: var(--color-orange-800);
@@ -1088,7 +1090,7 @@
   }
 
   .supporter-row__note {
-    margin: 0.35rem 0 0;
+    margin-block-start: 0.35rem;
     font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: 1.4;
@@ -1143,6 +1145,10 @@
     .story-section a:hover {
       color: var(--color-orange-700);
     }
+  }
+
+  .story-section a:active {
+    color: var(--color-orange-800);
   }
 
   .story-section > .sub-heading {
@@ -1357,6 +1363,10 @@
     }
   }
 
+  .faq-item__summary:active {
+    color: var(--color-orange-800);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .faq-item::details-content {
       transition:
@@ -1398,6 +1408,10 @@
     .story-footer__links a:hover {
       color: var(--color-orange-700);
     }
+  }
+
+  .story-footer__links a:active {
+    color: var(--color-orange-800);
   }
 
   .tabular-nums {
