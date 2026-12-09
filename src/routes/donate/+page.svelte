@@ -1,4 +1,5 @@
 <script>
+  import { AMOUNT_RAISED, STRETCH_GOAL, activeGoal, progressPct } from "#lib/fundraiser.js";
   import { resolve } from "$app/paths";
   import PhotoRow from "#lib/components/PhotoRow.svelte";
   import EvolutionCarousel from "#lib/components/rexan/EvolutionCarousel.svelte";
@@ -67,17 +68,11 @@
   const DONATION_EMAIL =
     "mailto:sundownersbrc@gmail.com?subject=Rexan%202027%20Sound%20Upgrade%20Donation";
 
-  // Update as pledges and donations arrive; the progress bar and supporter list
-  // appear automatically once real data is added.
-  const AMOUNT_RAISED = 0;
-  const CORE_GOAL = 19200;
-  const STRETCH_GOAL = 22400;
+  // Amounts live in #lib/fundraiser.js; add supporters here as they give.
   /** @type {Array<{ name: string; amount: number; date: string; note?: string }>} */
   const supporters = [];
 
   const formatDollars = (n) => `$${n.toLocaleString("en-US")}`;
-  const activeGoal = AMOUNT_RAISED >= CORE_GOAL ? STRETCH_GOAL : CORE_GOAL;
-  const progressPct = Math.min((AMOUNT_RAISED / activeGoal) * 100, 100);
 
   const donateHref = DONATION_URL || DONATION_EMAIL;
 
@@ -889,16 +884,19 @@
   .progress-track {
     position: relative;
     margin-block: 0.75rem 0.6rem;
-    block-size: 0.5rem;
+    block-size: 0.65rem;
     border-radius: 999px;
-    background-color: oklch(0.92 0.03 65);
+    background-color: var(--color-orange-200);
     overflow: clip;
   }
 
+  /* Never narrower than its own height, so at $0 a small orange nub still
+     shows where the fill starts. */
   .progress-track__fill {
     block-size: 100%;
+    min-inline-size: 0.65rem;
     border-radius: inherit;
-    background-color: oklch(0.705 0.213 47.6);
+    background-color: var(--color-orange-500);
   }
 
   /* Primary + secondary action buttons (stacked in rail, side-by-side at story end) */

@@ -1,6 +1,7 @@
 <script>
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { progressPct } from "#lib/fundraiser.js";
   import rexanSticker from "#lib/assets/rexan-sound/rexan-sticker.png?w=420;646&enhanced";
 
   // Floating link to /donate: a die-cut sticker of Rexan with a Donate tag.
@@ -14,7 +15,10 @@
 {#if visible}
   <a href={donatePath} aria-label="Help Rexan Get Louder: donate to the 2027 sound upgrade" class="donate-fab">
     <enhanced:img src={rexanSticker} alt="" sizes="208px" class="donate-fab__sticker" />
-    <span class="donate-fab__tag">Help Rexan Get Louder</span>
+    <span class="donate-fab__tag">
+      Help Rexan Get Louder
+      <span class="donate-fab__bar" aria-hidden="true"><span style:inline-size="{progressPct}%"></span></span>
+    </span>
   </a>
 {/if}
 
@@ -59,6 +63,24 @@
     max-inline-size: 7.5rem;
     text-align: center;
     text-wrap: balance;
+  }
+
+  /* A mini goal bar, like the one on /donate: a nub at $0, filling to 100%. */
+  .donate-fab__bar {
+    display: block;
+    margin-block-start: 0.35rem;
+    block-size: 0.3rem;
+    border-radius: 999px;
+    background-color: var(--color-orange-200);
+    overflow: clip;
+  }
+
+  .donate-fab__bar > span {
+    display: block;
+    block-size: 100%;
+    min-inline-size: 0.3rem;
+    border-radius: inherit;
+    background-color: var(--color-orange-950);
   }
 
   .donate-fab:focus-visible {
