@@ -160,9 +160,12 @@
                 ? "Blueprint of Rexan for 2027: the 2026 rig faded, with the new line array speakers and subwoofer drawn in dashed lines"
                 : `Line drawing of Rexan from the front in ${year}`}
               loading="lazy"
-              class={["w-full h-auto", blueprint && "blueprint__rig"]}
+              class="w-full h-auto"
             />
             {#if blueprint}
+              <!-- Screening light blue over the black-on-white drawing turns its
+                   lines light blue and leaves the white white. -->
+              <div class="blueprint__rig absolute inset-0 mix-blend-screen"></div>
               <!-- Drawn in the 542×870 space of the 2026 drawing. -->
               <svg viewBox="0 0 542 870" class="blueprint__plan absolute inset-0 size-full" aria-hidden="true">
                 <g fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round">
@@ -223,18 +226,15 @@
 </div>
 
 <style>
-  /* A classic blueprint: white lines on deep blue. Inverting the black-on-white
-     drawing and screening it onto the blue keeps only its lines, faded so the
-     dashed new parts stand out. */
+  /* Blueprint on white: today's rig faded to light blue, the new parts
+     dashed in a deep blueprint blue. */
   .blueprint {
-    --blueprint-ink: white;
-    background-color: oklch(0.38 0.1 255);
+    --blueprint-ink: oklch(0.38 0.1 255);
+    background-color: white;
   }
 
   .blueprint__rig {
-    filter: invert(1);
-    mix-blend-mode: screen;
-    opacity: 0.4;
+    background-color: oklch(0.8 0.06 250);
   }
 
   .blueprint__plan {
