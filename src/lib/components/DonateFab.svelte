@@ -1,9 +1,9 @@
 <script>
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import rexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=200;400&enhanced";
+  import rexanSticker from "#lib/assets/rexan-sound/rexan-sticker.png?w=420;646&enhanced";
 
-  // Floating link to /donate: a photo sticker of Rexan with a Donate tag.
+  // Floating link to /donate: a die-cut sticker of Rexan with a Donate tag.
   // Hidden on /donate itself, and on the camp-tips guide, where it would sit
   // over long runs of list text on phones.
   const donatePath = resolve("/donate");
@@ -13,7 +13,7 @@
 
 {#if visible}
   <a href={donatePath} aria-label="Help Rexan Get Louder: donate to the 2027 sound upgrade" class="donate-fab">
-    <enhanced:img src={rexanDusk} alt="" sizes="96px" class="donate-fab__sticker" />
+    <enhanced:img src={rexanSticker} alt="" sizes="208px" class="donate-fab__sticker" />
     <span class="donate-fab__tag">Help Rexan Get Louder</span>
   </a>
 {/if}
@@ -30,24 +30,20 @@
     rotate: 4deg;
     text-decoration: none;
     /* fabric-shadow's three soft layers, as drop-shadows so they follow the
-       sticker and its tag together. */
+       sticker's die-cut edge and its tag. */
     --shade: oklch(0 0 none / 0.14);
     filter: drop-shadow(0 1px 1px var(--shade)) drop-shadow(0 2px 2px var(--shade)) drop-shadow(0 4px 4px var(--shade));
   }
 
-  /* A square crop around Rexan, with a sticker's thick white border. */
+  /* Rexan cut out with a white die-cut edge (baked into the image). */
   .donate-fab__sticker {
-    inline-size: 6rem;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: 52% 56%;
-    border: 4px solid white;
-    border-radius: 1rem;
+    inline-size: 13rem;
+    block-size: auto;
   }
 
-  /* The tag overlaps the sticker's bottom edge, like a label stuck on top. */
+  /* The tag overlaps the sticker's wheels, like a label stuck on top. */
   .donate-fab__tag {
-    margin-block-start: -0.9rem;
+    margin-block-start: -2.5rem;
     padding: 0.4rem 0.75rem;
     border: 2px solid white;
     border-radius: 0.85rem;
@@ -59,7 +55,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     line-height: 1.2;
-    /* Two short lines, about as wide as the photo. */
+    /* Two short lines, about as wide as the sticker. */
     max-inline-size: 7.5rem;
     text-align: center;
     text-wrap: balance;
