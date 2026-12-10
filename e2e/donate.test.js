@@ -20,10 +20,10 @@ test("the floating donate link opens /donate and hides while there", async ({ pa
   await expect(fab).toHaveCount(0);
 
   // With nothing raised yet, the card leads with the goal instead of an empty bar.
-  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "$0 of $19,200 raised");
-  await expect(page.locator(".rail-goal__figure")).toHaveText("$0 raised of $19,200");
-  await expect(page.getByText("$19,200").first()).toBeVisible();
-  await expect(page.getByText("$22,400").first()).toBeVisible();
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "$0 of $19,000 raised");
+  await expect(page.locator(".rail-goal__figure")).toHaveText("$0 raised of $19,000");
+  await expect(page.getByText("$19,000").first()).toBeVisible();
+  await expect(page.getByText("$22,500").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Donate", exact: true }).first()).toHaveAttribute(
     "href",
     /^mailto:sundownersbrc@gmail\.com/,

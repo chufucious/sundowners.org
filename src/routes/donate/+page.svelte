@@ -1,5 +1,5 @@
 <script>
-  import { AMOUNT_RAISED, STRETCH_GOAL, activeGoal, progressPct } from "#lib/fundraiser.js";
+  import { AMOUNT_RAISED, CORE_GOAL, STRETCH_GOAL, activeGoal, progressPct } from "#lib/fundraiser.js";
   import { resolve } from "$app/paths";
   import PhotoRow from "#lib/components/PhotoRow.svelte";
   import EvolutionCarousel from "#lib/components/rexan/EvolutionCarousel.svelte";
@@ -144,7 +144,7 @@
       icon: "array",
       fabric: patternMic,
       tint: "oklch(0.71 0.12 62)",
-      amount: "$19,200",
+      amount: formatDollars(CORE_GOAL),
       summary: "Concert-grade speakers, deeper bass, and playa-grade mounts and power.",
     },
     {
@@ -152,7 +152,7 @@
       icon: "sub",
       fabric: patternFans,
       tint: "oklch(0.42 0.14 25)",
-      amount: "$22,400",
+      amount: formatDollars(STRETCH_GOAL),
       summary: "Adds a second dual-18″ sub.",
     },
   ];
@@ -222,9 +222,9 @@
         "Right now donations go directly to the Sundowners LLC camp account (not a 501(c)(3)). We’re looking into fiscal sponsorship for tax-deductible gifts and corporate matching—email us if your employer matches and you want a heads-up when that’s set up.",
     },
     {
-      question: "What happens if we raise under $19,200, or over $22,400?",
+      question: `What happens if we raise under ${formatDollars(CORE_GOAL)}, or over ${formatDollars(STRETCH_GOAL)}?`,
       answer:
-        "Under $19,200, we prioritize the line array, mounting, and inverter first and cover any remaining gap from camp funds. Above $19,200 goes toward the second LS218 sub ($22,400 stretch), and anything beyond that goes to Rexan’s 2027 build and maintenance.",
+        `Under ${formatDollars(CORE_GOAL)}, we prioritize the line array, mounting, and inverter first and cover any remaining gap from camp funds. Above ${formatDollars(CORE_GOAL)} goes toward the second LS218 sub (${formatDollars(STRETCH_GOAL)} stretch), and anything beyond that goes to Rexan’s 2027 build and maintenance.`,
     },
     {
       question: "Who manages the funds?",
