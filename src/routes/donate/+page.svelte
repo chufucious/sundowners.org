@@ -679,11 +679,13 @@
 
     /* Fabric frames: thin on phones, 0.5rem on wide screens. */
     --frame-width: clamp(0.25rem, 1.2vw, 0.5rem);
-    container-type: inline-size;
+    /* Matches the site's standard 1.5rem gutter on phones, opening to 2rem on wide screens. */
+    --gutter: clamp(var(--spacing-gutter), 1rem + 1.5vw, 2rem);
+    container: campaign / inline-size;
     inline-size: 100%;
     max-inline-size: 72rem;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3.5vw, 2rem);
+    padding-inline: var(--gutter);
     padding-block-start: clamp(2rem, 4vw, 3.25rem);
     color: var(--color-orange-950);
   }
@@ -727,7 +729,7 @@
     align-items: start;
   }
 
-  @container (width >= 54rem) {
+  @container campaign (width >= 54rem) {
     .campaign-layout {
       grid-template-columns: minmax(0, 1.85fr) minmax(19rem, 1fr);
       row-gap: 2.25rem;
@@ -1044,7 +1046,7 @@
     display: none;
   }
 
-  @container (width < 54rem) {
+  @container campaign (width < 54rem) {
     .donate-sticky {
       position: fixed;
       inset-inline: 0;
@@ -1053,7 +1055,7 @@
       display: grid;
       gap: 0.6rem;
       padding-block: 0.75rem calc(0.75rem + var(--safe-area-bottom));
-      padding-inline: calc(1rem + var(--safe-area-left)) calc(1rem + var(--safe-area-right));
+      padding-inline: calc(var(--gutter) + var(--safe-area-left)) calc(var(--gutter) + var(--safe-area-right));
       border-block-start: 1px solid oklch(0.84 0.05 60);
       background-color: var(--color-orange-50);
       box-shadow: 0 -2px 8px oklch(0 0 none / 0.08);
@@ -1243,6 +1245,7 @@
     --space-text: 1.5rem;
     --space-block: clamp(2.25rem, 1.5rem + 2vw, 3rem);
     --space-section: clamp(4.5rem, 3rem + 5vw, 7rem);
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: var(--space-section);
@@ -1304,7 +1307,14 @@
 
   /* Let the carousel cards line up with the text edge and run to the column's edges. */
   .story-carousel {
-    margin-inline: calc(-1 * clamp(1rem, 3.5vw, 1.5rem));
+    margin-inline: calc(-1 * var(--gutter));
+    --reading-width: 100cqi;
+  }
+
+  @container campaign (width >= 54rem) {
+    .story-carousel {
+      margin-inline: calc(-1 * var(--spacing-gutter));
+    }
   }
 
   .story-diagram__lede {
