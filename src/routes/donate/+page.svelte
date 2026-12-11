@@ -388,7 +388,7 @@
 
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
-    <enhanced:img src={rexanSticker} alt="" class="campaign-sticker" sizes="(max-width: 768px) 72px, 128px" />
+    <enhanced:img src={rexanSticker} alt="" class="campaign-sticker" sizes="(min-width: 90rem) 208px, (max-width: 768px) 104px, 128px" />
     <h1 class="campaign-title">
       <span class="campaign-title__big">Help Rexan Roar!</span>
       <span class="campaign-title__sub">Upgrade Rexan’s sound system for our 10th anniversary in 2027</span>
@@ -794,6 +794,28 @@
     rotate: 8deg;
     pointer-events: none;
     filter: drop-shadow(0 3px 3px oklch(0 0 none / 25%));
+  }
+
+  @media (width < 48rem) {
+    .campaign-sticker {
+      inset-inline-start: 2cqi;
+      inset-inline-end: auto;
+      inset-block-end: calc(100% + 0.25rem);
+      inline-size: clamp(4.5rem, 23cqi, 6.5rem);
+      rotate: -15deg;
+    }
+  }
+
+  /* Use the outer margin when it can fit Rexan beside the full headline. */
+  @media (min-width: 90rem) {
+    .campaign-sticker {
+      inset-inline-end: calc(100% + 10px);
+      inset-block-end: auto;
+      inset-block-start: 26%;
+      rotate: -12deg;
+      translate: 0 -50%;
+      inline-size: clamp(8rem, 50vw - 38.5rem, 13rem);
+    }
   }
 
   .campaign-header {
