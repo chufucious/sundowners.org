@@ -1,9 +1,11 @@
 <script>
   import { AMOUNT_RAISED, CORE_GOAL, STRETCH_GOAL, activeGoal, progressPct } from "#lib/fundraiser.js";
   import { resolve } from "$app/paths";
+  import DonationRequest from "./DonationRequest.svelte";
   import PhotoRow from "#lib/components/PhotoRow.svelte";
   import EvolutionCarousel from "#lib/components/rexan/EvolutionCarousel.svelte";
   import SideTowersDiagram from "#lib/components/rexan/SideTowersDiagram.svelte";
+  import rexanSticker from "#lib/assets/rexan-sound/rexan-sticker.png?w=210;420&enhanced";
   import logoLion from "#lib/assets/logo/lion.svg";
   import heroRexanDusk from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=400;800;1200;1600&enhanced";
   import sunrise2025 from "#lib/assets/rexan-sound/2025-sunrise.jpg?w=400;800;1179&enhanced";
@@ -44,6 +46,8 @@
     { image: rexanNightWide, fabric: patternFeathers, tilt: 1, alt: "Rexan glowing far out on the dark playa at night, the city’s lights on the horizon" },
   ];
   let heroIndex = $state(0);
+  // Keep the outgoing print mounted for its fade.
+  let previousHero = $state(0);
 
   // The current dot fills over 5s and the photo changes when it's full, until
   // someone taps the photo, an arrow or a dot; then they're in charge. The fill
@@ -58,6 +62,7 @@
     const n = heroPhotos.length;
     const target = (i + n) % n;
     heroDir = target === (heroIndex + 1) % n ? "next" : "jump";
+    previousHero = heroIndex;
     heroIndex = target;
   }
 
@@ -66,18 +71,24 @@
     moveHero(i);
   }
 
-  // Drop in the Mercury (or fiscal sponsor / Givebutter) URL once ready.
-  const DONATION_URL = "";
-  const DONATION_EMAIL =
-    "mailto:sundownersbrc@gmail.com?subject=Rexan%202027%20Sound%20Upgrade%20Donation";
+  /** @type {HTMLDialogElement} */
+  let donationDialog;
+  let requesting = $state(false);
+  let requestStatus = $state("idle");
 
-  // Amounts live in #lib/fundraiser.js; add supporters here as they give.
+  function dismissRequest() {
+    // Keep the in-flight form mounted so reopening shows its eventual result.
+    if (donationDialog.open || requestStatus === "sending") return;
+    requesting = false;
+    requestStatus = "idle";
+  }
+
+  // Only add confirmed gifts. Use "Anonymous" unless the donor agrees to
+  // public attribution. Never include private messages in this public file.
   /** @type {Array<{ name: string; amount: number; date: string; note?: string }>} */
   const supporters = [];
 
   const formatDollars = (n) => `$${n.toLocaleString("en-US")}`;
-
-  const donateHref = DONATION_URL || DONATION_EMAIL;
 
   // Phones: between the rail's Donate and Share buttons (scrolled away above)
   // and the matching pair at the end of the story, a bar with the same
@@ -100,6 +111,10 @@
     };
   });
 
+  /** @type {HTMLDialogElement} */
+  let shareDialog;
+  /** @type {HTMLInputElement} */
+  let shareInput;
   let copied = $state(false);
   let copyTimer;
 
@@ -117,14 +132,17 @@
       }
     }
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareData.url);
       copied = true;
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
         copied = false;
       }, 2400);
     } catch {
-      // Clipboard unavailable.
+      shareInput.value = shareData.url;
+      shareDialog.showModal();
+      shareInput.focus();
+      shareInput.select();
     }
   }
 
@@ -338,14 +356,9 @@
 {#snippet actionButtons(layout = "stack")}
   <div class={["action-group", layout === "row" && "action-group--row"]}>
     <div class="donate-cta">
-      <a
-        href={donateHref}
-        class="btn btn--primary"
-        target={DONATION_URL ? "_blank" : undefined}
-        rel={DONATION_URL ? "noopener noreferrer" : undefined}
-      >
+      <button type="button" class="btn btn--primary" aria-haspopup="dialog" onclick={() => { requesting = true; donationDialog.showModal(); }}>
         <span>Donate</span>
-      </a>
+      </button>
     </div>
 
     <button type="button" class="btn btn--secondary" onclick={sharePage}>
@@ -375,6 +388,7 @@
 
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
+    <enhanced:img src={rexanSticker} alt="" class="campaign-sticker" sizes="(max-width: 768px) 72px, 128px" />
     <h1 class="campaign-title">
       <span class="campaign-title__big">Help Rexan Roar!</span>
       <span class="campaign-title__sub">Upgrade Rexan’s sound system for our 10th anniversary in 2027</span>
@@ -393,22 +407,25 @@
         data-dir={heroDir}
       >
         {#each heroPhotos as photo, i (photo.alt)}
-          <div
-            class={["hero-slide pattern-frame fabric-shadow", i === heroIndex && "is-active"]}
-            style:background-image="url({photo.fabric})"
-            style:rotate="{photo.tilt}deg"
-            data-depth={(i - heroIndex + heroPhotos.length) % heroPhotos.length}
-            aria-hidden={i !== heroIndex}
-          >
-            <enhanced:img
-              src={photo.image}
-              sizes="(max-width: 864px) 94vw, min(60vw, 41rem)"
-              alt={photo.alt}
-              class="hero-slide__img"
-              fetchpriority={i === 0 ? "high" : undefined}
-              loading={i === 0 ? undefined : "lazy"}
-            />
-          </div>
+          {@const depth = (i - heroIndex + heroPhotos.length) % heroPhotos.length}
+          {#if depth < 3 || i === previousHero}
+            <div
+              class={["hero-slide pattern-frame fabric-shadow", i === heroIndex && "is-active"]}
+              style:background-image="url({photo.fabric})"
+              style:rotate="{photo.tilt}deg"
+              data-depth={depth}
+              aria-hidden={i !== heroIndex}
+            >
+              <enhanced:img
+                src={photo.image}
+                sizes="(max-width: 864px) 94vw, min(60vw, 41rem)"
+                alt={photo.alt}
+                class="hero-slide__img"
+                fetchpriority={i === 0 ? "high" : undefined}
+                loading={i === 0 ? undefined : "lazy"}
+              />
+            </div>
+          {/if}
         {/each}
         <!-- Tapping the photo also advances; keyboard and screen readers use the buttons below. -->
         <button
@@ -451,6 +468,7 @@
         />
         <p class="organizer-bar__text">
           Organized by the <strong>Sundowners</strong>
+          <a href="mailto:sundownersbrc@gmail.com?subject=Rexan%202027%20fundraiser">Contact organizer</a>
         </p>
         <div class="hero-nav">
           {@render galleryButton(-1)}
@@ -492,7 +510,7 @@
 
           {#if supporters.length > 0}
             <ul class="supporter-list" aria-label="Recent donations">
-              {#each supporters as supporter (`${supporter.name}-${supporter.date}`)}
+              {#each supporters as supporter, index (index)}
                 <li class="supporter-row">
                   <span class="supporter-row__avatar" aria-hidden="true">
                     {initialsOf(supporter.name)}
@@ -528,23 +546,34 @@
         <div class="story-carousel">
           <EvolutionCarousel />
         </div>
-        <p>
-          Art cars that roam deep into the day and night take a beating. Instead of patching what
-          wore out in 2026, we’re giving Rexan concert-grade speakers that carry clearly to the back
-          of the crowd, deeper bass you can feel, and mounts and power built to last.
-        </p>
-        <p>
-          <strong
-            ><a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer">QSC</a>, one of
-            the best-known names in concert and club sound and the maker of our system, has brought
-            Sundowners on as a sponsored artist</strong
-          > and is giving
-          us a serious assist to make this happen. Now it’s on us to cover the rest.
-        </p>
+      </section>
 
-        <div class="story-photos">
-          <PhotoRow photos={beforeAfter} />
-        </div>
+      <section class="story-section" aria-labelledby="updates">
+        <h2 id="updates">Campaign updates</h2>
+        <ol class="updates-timeline" aria-labelledby="updates">
+          <li>
+            <time datetime="2026-12">December 2026</time>
+            <h3>Planning the new rig</h3>
+            <p>
+              <a href="https://www.qscaudio.com/" target="_blank" rel="noopener noreferrer">QSC</a>
+              has brought Sundowners on as a sponsored artist. With their support, we’re planning
+              a new line array for Rexan’s 2027 season. We’re raising money for the speakers,
+              welded mounts and power upgrades to run them through sunrise.
+            </p>
+            <p>We’ll post photos from Reno as we build the new rig and test the sound.</p>
+          </li>
+          <li>
+            <time datetime="2026">Burning Man 2026</time>
+            <h3>Why we’re replacing the mounts</h3>
+            <p>
+              The old speaker mounts cracked on the lakebed. We stacked the speakers in pairs
+              on the sides to keep the music going. Here’s how the setup changed.
+            </p>
+            <div class="story-photos">
+              <PhotoRow photos={beforeAfter} />
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section class="story-section" aria-labelledby="goals">
@@ -665,9 +694,71 @@
     </p>
     {@render actionButtons("row")}
   </div>
+  <dialog bind:this={shareDialog} aria-labelledby="share-heading" class="campaign-dialog">
+    <form method="dialog">
+      <button aria-label="Close" class="btn btn--secondary">×</button>
+    </form>
+    <h2 id="share-heading">Share the fundraiser</h2>
+    <p>We couldn’t copy the link automatically. Copy it below to share it.</p>
+    <input bind:this={shareInput} aria-label="Fundraiser link" readonly onclick={() => shareInput.select()} />
+  </dialog>
+
+  <dialog bind:this={donationDialog} aria-labelledby="wire-heading" class="campaign-dialog" onclose={dismissRequest}>
+    <form method="dialog">
+      <button aria-label="Close" class="btn btn--secondary">×</button>
+    </form>
+    {#if requesting}
+      <DonationRequest bind:status={requestStatus} />
+    {/if}
+  </dialog>
 </div>
 
 <style>
+  :global(html:has(.campaign-dialog:modal)) {
+    overflow: hidden;
+  }
+
+  .campaign-dialog {
+    margin: auto;
+    inline-size: min(32rem, 92vw);
+    max-block-size: 90dvh;
+    padding: clamp(1rem, 4vw, 2rem);
+    color: var(--color-orange-950);
+    background: oklch(0.99 0.01 75);
+    line-height: 1.5;
+  }
+
+  .campaign-dialog input {
+    inline-size: 100%;
+    margin-block-start: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-orange-700);
+    user-select: all;
+  }
+
+  .campaign-dialog::backdrop {
+    background: oklch(0.15 0.03 50 / 70%);
+  }
+
+  .campaign-dialog form {
+    float: inline-end;
+  }
+
+  .campaign-dialog button {
+    inline-size: 2.9rem;
+    padding: 0;
+    font-size: 1.5rem;
+  }
+
+  .campaign-dialog h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+  }
+
+  .campaign-dialog > p {
+    margin-block-start: 1rem;
+  }
+
   .campaign-shell {
     /* The page's type scale. Apart from the big title, every size on the page
        is one of these five. */
@@ -690,7 +781,19 @@
     color: var(--color-orange-950);
   }
 
+  .campaign-sticker {
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    inline-size: clamp(3.5rem, 14cqi, 8rem);
+    block-size: auto;
+    rotate: 8deg;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 3px oklch(0 0 none / 25%));
+  }
+
   .campaign-header {
+    position: relative;
     margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
   }
 
@@ -949,6 +1052,15 @@
     inline-size: 2rem;
     block-size: auto;
   }
+
+  .organizer-bar__text a {
+    display: block;
+    inline-size: fit-content;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .organizer-bar__text a:active { color: var(--color-orange-700); }
 
   .organizer-bar__text {
     margin: 0;
@@ -1267,7 +1379,7 @@
   }
 
   /* Blocks get more room on both sides than paragraphs do. */
-  .story-section > :is(.story-carousel, .story-photos, .story-diagram, .tier-list, .ruled-list, .benefit),
+  .story-section > :is(.story-carousel, .updates-timeline, .story-diagram, .tier-list, .ruled-list, .benefit),
   .story-section > :is(.story-carousel, .tier-list, .benefit) + * {
     margin-block-start: var(--space-block);
   }
@@ -1295,6 +1407,59 @@
   .story-section a:active {
     color: var(--color-orange-800);
   }
+
+  .updates-timeline {
+    padding: 0;
+    list-style: none;
+  }
+
+  .updates-timeline li {
+    position: relative;
+    padding-inline-start: clamp(1.65rem, 4cqi, 2.75rem);
+  }
+
+  .updates-timeline li:not(:last-child) {
+    padding-block-end: 2rem;
+  }
+
+  .updates-timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(0.5rem - 0.5px);
+    inset-block-start: 0.625rem;
+    block-size: 100%;
+    inline-size: 1px;
+    background: var(--color-orange-500);
+  }
+
+  .updates-timeline time {
+    display: block;
+    font: 600 var(--text-small)/1.25rem var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-orange-900);
+  }
+
+  .updates-timeline time::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.25rem;
+    inset-block-start: 0.375rem;
+    inline-size: 0.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-orange-500);
+  }
+
+  .updates-timeline h3 {
+    margin-block-start: 0.35rem;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .updates-timeline p { margin-block-start: 0.55rem; }
+  .updates-timeline .story-photos { margin-block-start: var(--space-block); }
 
   .story-section > .sub-heading {
     margin-block-start: calc(var(--space-block) + 1rem);

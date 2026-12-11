@@ -1,0 +1,10 @@
+{
+  "name": "sundowners",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./build" },
+  "send_email": [{
+    "name": "EMAIL",
+    "destination_address": "sundownersbrc@gmail.com"
+  }]
+}
