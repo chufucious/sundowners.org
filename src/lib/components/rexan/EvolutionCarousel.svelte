@@ -157,7 +157,7 @@
               src={image}
               sizes={isCarousel ? "(min-width: 768px) 200px, 168px" : "(min-width: 1600px) 208px, (min-width: 816px) calc((100vw - 160px) / 7), 94px"}
               alt={blueprint
-                ? "Blueprint of Rexan for 2027: the 2026 rig faded, with line arrays in place of the top speakers and a new subwoofer, drawn in dashed lines"
+                ? "Blueprint of Rexan for 2027: the 2026 rig faded, with line arrays hanging from the top cross bars and a new subwoofer, drawn in dashed lines"
                 : `Line drawing of Rexan from the front in ${year}`}
               loading="lazy"
               class="w-full h-auto"
@@ -168,21 +168,19 @@
               <div class="blueprint__rig absolute inset-0 mix-blend-screen"></div>
               <!-- Drawn in the 542×870 space of the 2026 drawing. -->
               <svg viewBox="0 0 542 870" class="blueprint__plan absolute inset-0 size-full" aria-hidden="true">
-                <!-- The K12.2 pairs on the top bar come off; the line arrays hang in their place. -->
-                <g fill="white">
-                  <rect x="80" y="320" width="108" height="88" />
-                  <rect x="375" y="320" width="108" height="88" />
+                <!-- Hangers from the top cross bar (y=411) to the LA112 fly frames -->
+                <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                  <line x1="109" y1="411" x2="109" y2="418" />
+                  <line x1="159" y1="411" x2="159" y2="418" />
+                  <line x1="404" y1="411" x2="404" y2="418" />
+                  <line x1="454" y1="411" x2="454" y2="418" />
                 </g>
                 <g fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="4" stroke-dasharray="9 5" stroke-linejoin="round">
-                  <!-- LA112 line array, four a side, to the drawing's scale (630 × 392 mm each) -->
-                  <rect x="91" y="322" width="86" height="54" rx="3" />
-                  <rect x="91" y="379" width="86" height="54" rx="3" />
-                  <rect x="91" y="436" width="86" height="54" rx="3" />
-                  <rect x="91" y="493" width="86" height="54" rx="3" />
-                  <rect x="386" y="322" width="86" height="54" rx="3" />
-                  <rect x="386" y="379" width="86" height="54" rx="3" />
-                  <rect x="386" y="436" width="86" height="54" rx="3" />
-                  <rect x="386" y="493" width="86" height="54" rx="3" />
+                  <!-- LA112 line array, two a side hanging under the top cross bars, to the drawing's scale (630 × 392 mm each) -->
+                  <rect x="91" y="418" width="86" height="54" rx="3" />
+                  <rect x="91" y="475" width="86" height="54" rx="3" />
+                  <rect x="386" y="418" width="86" height="54" rx="3" />
+                  <rect x="386" y="475" width="86" height="54" rx="3" />
                   <!-- LS218 dual-18″ sub on the side bracket -->
                   <rect x="436" y="664" width="88" height="112" rx="4" />
                   <circle cx="480" cy="693" r="20" />
