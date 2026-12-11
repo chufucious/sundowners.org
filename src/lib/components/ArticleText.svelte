@@ -4,7 +4,7 @@
   let { children, class: className = "" } = $props();
 </script>
 
-<div class={["px-6", className]}>
+<div class={["px-gutter", className]}>
   <div class="mx-auto {articleProse}">
     {@render children()}
   </div>

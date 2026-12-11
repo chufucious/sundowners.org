@@ -61,17 +61,20 @@ test("arrows advance one year at a time and stop at the ends", async ({ page }) 
   const next = page.getByRole("button", { name: "Next years" });
   const prev = page.getByRole("button", { name: "Previous years" });
 
-  for (let i = 1; i < 7; i++) {
+  // Seven years Rexan went out, then the 2027 blueprint.
+  for (let i = 1; i < 8; i++) {
     await clickAndSettle(page, next);
     await expect.poll(async () => (await cardOffsets(page))[i]).toBe(0);
     await expect(prev).toBeEnabled();
   }
   await expect(next).toBeDisabled();
-  // The last card is fully on screen.
-  const lastCard = page.locator('[aria-roledescription="carousel"] li').last();
-  await expect(lastCard).toBeInViewport({ ratio: 1 });
+  // The last card fits across the screen, not cut off at the right. (Only
+  // across: the 2027 card is taller than a phone's screen below the arrows.)
+  const lastBox = await page.locator('[aria-roledescription="carousel"] li').last().boundingBox();
+  expect(lastBox.x).toBeGreaterThanOrEqual(0);
+  expect(lastBox.x + lastBox.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
 
-  for (let i = 5; i >= 0; i--) {
+  for (let i = 6; i >= 0; i--) {
     await clickAndSettle(page, prev);
     await expect.poll(async () => (await cardOffsets(page))[i]).toBe(0);
   }

@@ -2,9 +2,12 @@
 @plugin "@tailwindcss/typography";
 
 :root {
+  interpolate-size: allow-keywords;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-left: env(safe-area-inset-left, 0px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* CompactLogo is 4.5rem wide at 551:432; anchor jumps clear it plus breathing room. */
   --compact-logo-width: 4.5rem;
   --compact-logo-height: calc(var(--compact-logo-width) * 432 / 551);
@@ -69,6 +72,8 @@ html, body {
   --font-serif: "EB Garamond", ui-serif, Georgia, serif;
   /* Vertical rhythm between homepage sections: mt-section, pt-section, mb-section. */
   --spacing-section: 5rem;
+  /* Standard horizontal page gutter (matches px-6 on article pages). */
+  --spacing-gutter: 1.5rem;
 }
 
 @media (width >= 48rem) {

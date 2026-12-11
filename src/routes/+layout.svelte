@@ -2,7 +2,7 @@
   import "../app.css";
   import { page } from "$app/state";
   import SiteHeader from "#lib/components/SiteHeader.svelte";
-  import Agentation from "#lib/components/Agentation.svelte";
+  import DonateFab from "#lib/components/DonateFab.svelte";
   import logoLion from "#lib/assets/logo/lion.svg";
   import { averageColor, bannerEdges, edgeGradient } from "#lib/header-colors.js";
 
@@ -96,7 +96,7 @@
       class="px-8 md:px-0 max-w-prose mx-auto text-xl md:text-2xl font-garamond text-orange-950 mb-4 text-center"
     >
       Collaborate with us if you would like to participate as a musician, DJ,
-      dancer, artist or in any creative capacity.
+      dancer, artist, or in any creative capacity.
     </p>
     <div
       class="max-w-prose mx-auto px-8 md:px-0 text-sm text-center leading-relaxed text-orange-900 space-y-[1lh]"
@@ -146,6 +146,4 @@
   </footer>
 </div>
 
-{#if import.meta.env.DEV}
-  <Agentation />
-{/if}
+<DonateFab />

@@ -48,6 +48,8 @@ test("keyboard users can skip the header, open an article, and operate its carou
   const previous = page.getByRole("button", { name: "Previous years", exact: true });
   await expect(previous).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBe(0);
-  await expect(previous).toBeDisabled();
+  // Back to where Next started. That's not necessarily the first card: tabbing
+  // past the 2027 card's Donate link scrolls that card into view first.
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeLessThan(before + 2);
+  await expect(previous).toBeFocused();
 });
