@@ -4,7 +4,7 @@ import img from "#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=1200&h=630&fit=co
 export const load = () => {
   const imageUrl = Array.isArray(img) ? img[0] : img;
   return {
-    title: "Help Upgrade Rexan’s Sound System for 2027 | Sundowners",
+    title: "Help Rexan Roar! — 2027 Sound System Upgrade | Sundowners",
     description:
       "2027 marks ten years of Sundowners and Rexan on the playa. Help fund our 10th-anniversary QSC line array sound system upgrade.",
     ogType: "website",

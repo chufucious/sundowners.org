@@ -4,7 +4,7 @@ test("the floating donate link opens /donate and hides while there", async ({ pa
   await page.goto("/");
   // The sticker on wide screens, the bottom bar on phones; role queries skip
   // whichever one is display: none.
-  const fab = page.getByRole("link", { name: /help rexan get louder/i });
+  const fab = page.getByRole("link", { name: /help rexan roar!/i });
   await expect(fab).toBeVisible();
 
   const box = await fab.boundingBox();
@@ -16,7 +16,7 @@ test("the floating donate link opens /donate and hides while there", async ({ pa
 
   await fab.click();
   await expect(page).toHaveURL("/donate");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Help Rexan get louder\s*Upgrade Rexan’s sound system for our 10th anniversary in 2027/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Help Rexan Roar!\s*Upgrade Rexan’s sound system for our 10th anniversary in 2027/);
   await expect(fab).toHaveCount(0);
 
   // With nothing raised yet, the card leads with the goal instead of an empty bar.

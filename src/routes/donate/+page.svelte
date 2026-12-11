@@ -105,7 +105,7 @@
 
   async function sharePage() {
     const shareData = {
-      title: "Upgrade Rexan’s Sound System for 2027 | Sundowners",
+      title: "Help Rexan Roar! — 2027 Sound System Upgrade | Sundowners",
       url: window.location.href,
     };
     if (typeof navigator.share === "function") {
@@ -376,7 +376,7 @@
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
     <h1 class="campaign-title">
-      <span class="campaign-title__big">Help Rexan get louder</span>
+      <span class="campaign-title__big">Help Rexan Roar!</span>
       <span class="campaign-title__sub">Upgrade Rexan’s sound system for our 10th anniversary in 2027</span>
     </h1>
   </header>
@@ -696,7 +696,7 @@
     display: flex;
     flex-direction: column;
     /* Clears the title's descenders, which hang below its tight line height. */
-    gap: clamp(0.6rem, 2.5cqi, 1.5rem);
+    gap: clamp(0.8rem, 3.4cqi, 2.25rem);
     margin-block: 0;
     font-family: var(--font-garamond);
     font-weight: 400;
@@ -705,8 +705,8 @@
 
   .campaign-title__big {
     /* Sized so the one-line title spans the page's width: in Garamond it's
-       about 8.3em wide. */
-    font-size: 11.9cqi;
+       about 6.65em wide. */
+    font-size: 14.8cqi;
     line-height: 0.9;
     letter-spacing: -0.015em;
     white-space: nowrap;
@@ -1246,6 +1246,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-section);
+    /* Give the story's opening heading the same breathing room as the sections
+       below it, on top of the layout's grid row-gap. */
+    padding-block-start: clamp(2.5rem, 1.5rem + 2.5vw, 3.5rem);
     font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: 1.65;

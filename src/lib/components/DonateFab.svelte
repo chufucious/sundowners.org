@@ -6,7 +6,7 @@
   import rexanCar from "#lib/assets/rexan-sound/rexan-sticker-car.png?w=112;224&enhanced";
 
   // Links to /donate. Desktop: a floating die-cut sticker of Rexan that says
-  // "Help Rexan Get Louder" (the lettering is part of the image). Phones: a
+  // "Help Rexan Roar!" (the lettering is part of the image). Phones: a
   // slim bar along the bottom edge, as GoFundMe does, since the sticker would
   // cover half the screen. Hidden on /donate itself (it has its own bar), and
   // on the camp-tips guide, where it would sit over long runs of list text.
@@ -17,14 +17,14 @@
 </script>
 
 {#if visible}
-  <a href={donatePath} aria-label="Help Rexan Get Louder: donate to the 2027 sound upgrade" class="donate-fab">
+  <a href={donatePath} aria-label="Help Rexan Roar! Donate to the 2027 sound upgrade" class="donate-fab">
     <enhanced:img src={rexanSticker} alt="" sizes="208px" class="donate-fab__sticker" />
   </a>
 
   <a href={donatePath} class="donate-bar">
     <enhanced:img src={rexanCar} alt="" sizes="56px" class="donate-bar__sticker" />
     <span class="donate-bar__text">
-      <strong>Help Rexan get louder</strong>
+      <strong>Help Rexan Roar!</strong>
       <span class="tabular-nums">{formatDollars(AMOUNT_RAISED)} raised of {formatDollars(activeGoal)}</span>
     </span>
     <span class="donate-bar__button">Donate</span>
