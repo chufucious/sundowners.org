@@ -714,6 +714,10 @@
 </div>
 
 <style>
+  :global(html:has(.campaign-shell)) {
+    scrollbar-gutter: stable;
+  }
+
   :global(html:has(.campaign-dialog:modal)) {
     overflow: hidden;
   }

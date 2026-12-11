@@ -1,5 +1,15 @@
 import { test, expect } from "@playwright/test";
 
+// Headless Chromium normally hides the scrollbar that causes the modal shift.
+test.use({
+  launchOptions: async ({ browserName }, use) => {
+    await use(browserName === "chromium" ? {
+      ignoreDefaultArgs: ["--hide-scrollbars"],
+      args: ["--disable-features=OverlayScrollbar"],
+    } : {});
+  },
+});
+
 test("the floating donate link opens /donate and hides while there", async ({ page }) => {
   await page.goto("/");
   // The sticker on wide screens, the bottom bar on phones; role queries skip
@@ -29,9 +39,14 @@ test("the floating donate link opens /donate and hides while there", async ({ pa
   await expect(page.getByRole("link", { name: "Contact organizer" })).toHaveAttribute("href", /^mailto:sundownersbrc@gmail.com/);
   await expect(page.getByRole("heading", { name: "Campaign updates" })).toBeVisible();
   const donate = page.getByRole("button", { name: "Donate", exact: true }).first();
+  await donate.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  const rail = page.locator(".campaign-rail");
+  const before = await rail.boundingBox();
   await donate.click();
   const dialog = page.getByRole("dialog", { name: "I’d like to donate" });
   await expect(dialog).toContainText("Sundowners LLC");
+  expect(await rail.boundingBox()).toEqual(before);
   await expect(dialog.getByRole("link", { name: "Mercury" })).toHaveAttribute("href", "https://mercury.com/");
   await expect(dialog.getByRole("link", { name: /PDF/ })).toHaveCount(0);
   const amount = dialog.getByRole("spinbutton");
@@ -50,6 +65,7 @@ test("the floating donate link opens /donate and hides while there", async ({ pa
   expect(await dialog.locator("form:not([method=dialog])").evaluate(form => form.checkValidity())).toBe(true);
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(dialog).toBeHidden();
+  expect(await rail.boundingBox()).toEqual(before);
   await expect(page.getByRole("button", { name: "Share" }).first()).toBeVisible();
 
   // The hero gallery advances on its own (every 5s) until someone uses its buttons.
