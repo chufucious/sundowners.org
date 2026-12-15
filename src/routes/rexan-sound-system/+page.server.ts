@@ -1,4 +1,5 @@
 import { rexanEdges } from '#lib/header-colors.js';
+import { socialUrl } from '#lib/site.js';
 
 // @ts-ignore - imagetools types not available in server context
 import img from '#lib/assets/rexan-sound/hero-rexan-dusk.jpg?w=1200&h=630&fit=cover&format=jpg&as=src';
@@ -16,7 +17,7 @@ export const load = () => {
     description:
       'How we built a solar-powered QSC rig on Rexan, our psychedelic safari art car at Burning Man: the gear, the batteries, the bumps in the road on playa, and the plan for year ten in 2027.',
     ogType: 'article',
-    ogImage: new URL(imageUrl, 'https://sundowners.org').href,
+    ogImage: socialUrl(imageUrl),
     ogImageAlt: heroAlt,
     // The hero is the site header on this page; object-position keeps the
     // car centred as the frame is trimmed to the screen. The placeholder is a

@@ -47,6 +47,59 @@ for (const route of routes) {
   });
 }
 
+// Social crawlers (iMessage, WhatsApp, Slack, Discord, X, Facebook) parse raw
+// HTML without running JavaScript, require absolute HTTPS image URLs in JPEG/PNG,
+// and drop previews whose images exceed ~300 KB (notably WhatsApp).
+test.describe("crawler social metadata without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const route of routes) {
+    test(`${route} serves complete OG/Twitter tags and a crawler-safe image`, async ({ page, request }) => {
+      const response = await page.goto(route);
+      expect(response.status()).toBe(200);
+
+      for (const selector of [
+        'meta[property="og:title"]',
+        'meta[property="og:description"]',
+        'meta[property="og:type"]',
+        'meta[property="og:url"]',
+        'meta[property="og:image"]',
+        'meta[property="og:image:type"]',
+        'meta[property="og:image:width"]',
+        'meta[property="og:image:height"]',
+        'meta[property="og:image:alt"]',
+        'meta[property="og:site_name"]',
+        'meta[property="og:locale"]',
+        'meta[name="twitter:card"]',
+        'meta[name="twitter:title"]',
+        'meta[name="twitter:description"]',
+        'meta[name="twitter:image"]',
+        'meta[name="twitter:image:alt"]',
+      ]) {
+        const tag = page.locator(selector);
+        await expect(tag).toHaveCount(1);
+        await expect(tag).toHaveAttribute("content", /\S/);
+      }
+
+      const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+      const ogImageType = await page.locator('meta[property="og:image:type"]').getAttribute("content");
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", ogImage);
+      await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute("content", "1200");
+      await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute("content", "630");
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+      expect(ogImage).toMatch(/^https:\/\/sundowners\.org\//);
+      expect(ogImageType).toMatch(/^image\/(jpeg|png)$/);
+
+      const assetResponse = await request.get(new URL(ogImage).pathname);
+      expect(assetResponse.status()).toBe(200);
+      expect(assetResponse.headers()["content-type"]).toContain(ogImageType);
+      const bytes = (await assetResponse.body()).byteLength;
+      expect(bytes).toBeGreaterThan(0);
+      expect(bytes).toBeLessThan(300 * 1024);
+    });
+  }
+});
+
 test("homepage loads its shared monospace font and smaller secondary copy", async ({ page }) => {
   await page.goto("/");
   const faces = await page.evaluate(async () => {
@@ -75,17 +128,20 @@ test("rexan diagrams draw as SVG", async ({ page }) => {
 
 test("homepage gallery pages with its hints", async ({ page }) => {
   await page.goto("/");
+  const gallery = page.locator("#gallery");
   const more = page.getByRole("button", { name: "more photos →" });
   const back = page.getByRole("button", { name: "← back", includeHidden: true });
-  await more.scrollIntoViewIfNeeded();
+  // Scroll the strip itself into view: before its lazy photos load in WebKit,
+  // scrollWidth === clientWidth so "more photos →" can hydrate hidden.
+  await gallery.scrollIntoViewIfNeeded();
   // Click only once hydration has installed the handlers (the scroll-linked
   // logo appears) and the lazy photos have made the strip wider than the screen.
   await expect(page.getByRole("link", { name: "Sundowners home", exact: true })).toBeVisible();
-  await expect.poll(() => page.locator("#gallery").evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  await expect.poll(() => gallery.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
   await expect(back).toBeHidden();
   await more.click();
   await expect(back).toBeVisible();
-  await expect.poll(() => page.locator("#gallery").evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await expect.poll(() => gallery.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
 
 test("homepage gallery opens with fire, a bottom-aligned loop, and fisheye", async ({ page }) => {

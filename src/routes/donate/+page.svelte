@@ -32,7 +32,7 @@
   import patternLeopard from "#lib/assets/wax-fabric/leopard-pattern.avif?w=600&format=avif&quality=50";
 
   // Hero gallery: each photo sits on its own wax fabric at its own slight tilt,
-  // like a stack of prints. The dusk photo stays first (it's also the share image).
+  // like a stack of prints. The dusk photo stays first.
   const heroPhotos = [
     { image: heroRexanDusk, fabric: patternSunflower, tilt: -1, alt: "Rexan at dusk on the playa, headlight eyes glowing blue, speakers and lanterns on the top deck" },
     { image: crewOnRexan, fabric: patternChickens, tilt: 1, alt: "The crew piled onto Rexan’s decks under a blue sky, cheering and waving" },
