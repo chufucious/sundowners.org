@@ -11,8 +11,10 @@
   // cover half the screen. Hidden on /donate itself (it has its own bar), and
   // on the camp-tips guide, where it would sit over long runs of list text.
   const donatePath = resolve("/donate");
-  const hiddenOn = [donatePath, resolve("/jagged-balls-of-rolling-chaos")];
-  const visible = $derived(!hiddenOn.includes(page.url.pathname));
+  // Prerendered links can be relative, so compare route IDs instead.
+  const visible = $derived(
+    page.route.id !== "/donate" && page.route.id !== "/jagged-balls-of-rolling-chaos",
+  );
   const formatDollars = (n) => `$${n.toLocaleString("en-US")}`;
 </script>
 

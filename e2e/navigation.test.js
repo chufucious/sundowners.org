@@ -15,7 +15,7 @@ test("client navigation updates the hero and one set of social tags", async ({ p
   const homeHeight = (await header.boundingBox()).height;
   const homeImage = await header.getByRole("img", { name: banner, exact: true }).evaluate((image) => image.src);
 
-  async function checkPage({ path, title, description, image, type, hero = banner, tint = tints.banner }) {
+  async function checkPage({ path, title, description, image, imageAlt, type, hero = banner, tint = tints.banner }) {
     await expect(page).toHaveURL(path);
     await expect(page).toHaveTitle(title);
     await checkTint(page, tint);
@@ -26,9 +26,16 @@ test("client navigation updates the hero and one set of social tags", async ({ p
       ['meta[property="og:url"]', `https://sundowners.org${path}`],
       ['meta[property="og:type"]', type],
       ['meta[property="og:image"]', image],
+      ['meta[property="og:image:type"]', "image/jpeg"],
+      ['meta[property="og:image:width"]', "1200"],
+      ['meta[property="og:image:height"]', "630"],
+      ['meta[property="og:image:alt"]', imageAlt],
+      ['meta[property="og:locale"]', "en_US"],
+      ['meta[name="twitter:card"]', "summary_large_image"],
       ['meta[name="twitter:title"]', title],
       ['meta[name="twitter:description"]', description],
       ['meta[name="twitter:image"]', image],
+      ['meta[name="twitter:image:alt"]', imageAlt],
     ]) {
       const tag = page.locator(selector);
       await expect(tag).toHaveCount(1);
@@ -48,6 +55,7 @@ test("client navigation updates the hero and one set of social tags", async ({ p
     title: "Sundowners | Burning Man Camp & Rexan Art Car",
     description: /^Sundowners is a Burning Man camp/,
     image: "https://sundowners.org/og-image.jpg",
+    imageAlt: "Sundowners walking in Black Rock City",
     type: "website",
   };
   await checkPage(home);
@@ -58,6 +66,7 @@ test("client navigation updates the hero and one set of social tags", async ({ p
     title: "The Rexan Art Car Sound System | Sundowners",
     description: /^How we built a solar-powered QSC rig/,
     image: /^https:\/\/sundowners\.org\/.*hero-rexan-dusk.*\.jpe?g$/,
+    imageAlt: /^Rexan at dusk on the playa/,
     type: "article",
     hero: "Rexan at dusk on the playa, headlight eyes glowing blue, speakers and lanterns on the top deck",
     tint: tints.rexan,
@@ -82,6 +91,7 @@ test("client navigation updates the hero and one set of social tags", async ({ p
     title: "Jagged Balls of Rolling Chaos: Burning Man Camp Tips | Sundowners",
     description: /^Hard-won Burning Man camp tips/,
     image: /^https:\/\/sundowners\.org\/.*jagged-balls-of-rolling-chaos.*\.jpe?g$/,
+    imageAlt: "A shredded canopy tumbling through a dust storm as people run from it",
     type: "article",
     tint: tints.guide,
   });
@@ -101,6 +111,19 @@ test("client navigation updates the hero and one set of social tags", async ({ p
   await expect(page).toHaveURL("/jagged-balls-of-rolling-chaos");
   await checkTint(page, tints.guide);
   await page.goForward();
+  await checkPage(home);
+
+  await page.getByRole("link", { name: /help rexan roar!/i }).click();
+  await checkPage({
+    path: "/donate",
+    title: "Help Rexan Roar! — 2027 Sound System Upgrade | Sundowners",
+    description: /^2027 marks ten years of Sundowners and Rexan/,
+    image: /^https:\/\/sundowners\.org\/.*donate-og.*\.jpe?g$/,
+    imageAlt: /Die-cut sticker of the Rexan art car/,
+    type: "website",
+    tint: tints.guide,
+  });
+  await page.getByRole("link", { name: "Back to home", exact: true }).click();
   await checkPage(home);
 });
 
@@ -239,6 +262,7 @@ test.describe("direct loads before hydration", () => {
       ["/", tints.banner],
       ["/rexan-sound-system", tints.rexan],
       ["/jagged-balls-of-rolling-chaos", tints.guide],
+      ["/donate", tints.guide],
     ]) {
       await page.goto(route);
       await checkTint(page, tint);

@@ -5,6 +5,7 @@
   import DonateFab from "#lib/components/DonateFab.svelte";
   import logoLion from "#lib/assets/logo/lion.svg";
   import { averageColor, bannerEdges, edgeGradient } from "#lib/header-colors.js";
+  import { SITE_URL, SOCIAL_ORIGIN, socialUrl } from "#lib/site.js";
 
   let { children } = $props();
 
@@ -22,25 +23,31 @@
     @media (min-width: 48rem) { html { --header-tint: ${headerTint.desktop}; --header-edge: ${edgeGradient(headerEdge.desktop)}; } }
   `);
 
-  const SITE_URL = "https://sundowners.org";
   const DEFAULT_TITLE = "Sundowners | Burning Man Camp & Rexan Art Car";
   const DEFAULT_DESCRIPTION =
     "Sundowners is a Burning Man camp centered on creating liminal spaces to celebrate the multicultural art, music, dance, and hospitality that African traditions and speakeasies bring to the world.";
-  const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
+  const DEFAULT_IMAGE = socialUrl("/og-image.jpg");
   const DEFAULT_IMAGE_ALT = "Sundowners walking in Black Rock City";
 
   // Pages override any of these via their load(); the layout owns the single
   // canonical set of tags so a page's values can't end up as ignored duplicates.
-  const meta = $derived({
-    title: page.error
-      ? `${page.status === 404 ? "Page not found" : "Something went wrong"} | Sundowners`
-      : (page.data.title ?? DEFAULT_TITLE),
-    description: page.data.description ?? DEFAULT_DESCRIPTION,
-    image: page.data.ogImage ?? DEFAULT_IMAGE,
-    imageAlt: page.data.ogImageAlt ?? DEFAULT_IMAGE_ALT,
-    type: page.data.ogType ?? "website",
-    // Also the canonical URL: prerendered paths have no query or trailing slash.
-    url: SITE_URL + page.url.pathname,
+  const meta = $derived.by(() => {
+    const image = page.data.ogImage ?? DEFAULT_IMAGE;
+    return {
+      title: page.error
+        ? `${page.status === 404 ? "Page not found" : "Something went wrong"} | Sundowners`
+        : (page.data.title ?? DEFAULT_TITLE),
+      description: page.data.description ?? DEFAULT_DESCRIPTION,
+      image,
+      imageType: page.data.ogImageType ?? (image.endsWith(".png") ? "image/png" : "image/jpeg"),
+      imageAlt: page.data.ogImageAlt ?? DEFAULT_IMAGE_ALT,
+      type: page.data.ogType ?? "website",
+      // Prerendered paths have no query or trailing slash. Canonical always
+      // stays on SITE_URL; og:url follows SOCIAL_ORIGIN on deploy previews so
+      // social debuggers scrape the preview rather than production.
+      canonical: SITE_URL + page.url.pathname,
+      url: SOCIAL_ORIGIN + page.url.pathname,
+    };
   });
 </script>
 
@@ -54,7 +61,7 @@
   <title>{meta.title}</title>
   <meta name="description" content={meta.description} />
   {#if !page.error}
-    <link rel="canonical" href={meta.url} />
+    <link rel="canonical" href={meta.canonical} />
   {/if}
   <!-- Open Graph -->
   <meta property="og:title" content={meta.title} />
@@ -62,10 +69,12 @@
   <meta property="og:type" content={meta.type} />
   <meta property="og:url" content={meta.url} />
   <meta property="og:image" content={meta.image} />
+  <meta property="og:image:type" content={meta.imageType} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={meta.imageAlt} />
   <meta property="og:site_name" content="Sundowners" />
+  <meta property="og:locale" content="en_US" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={meta.title} />
