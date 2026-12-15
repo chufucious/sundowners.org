@@ -796,15 +796,16 @@
     filter: drop-shadow(0 3px 3px oklch(0 0 none / 25%));
   }
 
-  /* Phones: a bigger Rexan, centered on the seam between the header photo and
-     the page, half over each. The seam sits 3rem above this header: the page
-     grid's 1rem gap plus the shell's 2rem top padding at this width. The
-     header's top padding drops the title below the sticker's lower half
-     (the image is about 1.45 times as tall as it is wide). */
+  /* Phones: a bigger Rexan, centered across the seam between the header photo
+     and the page, with about two thirds of it over the photo. The seam sits
+     3rem above this header: the page grid's 1rem gap plus the shell's 2rem top
+     padding at this width. The header's top padding drops the title below the
+     part that hangs over the page (the image is about 1.45 times as tall as
+     it is wide). */
   @media (width < 48rem) {
     .campaign-header {
       --sticker-size: clamp(8rem, 40cqi, 11rem);
-      padding-block-start: max(0rem, calc(var(--sticker-size) * 0.73 - 2.5rem));
+      padding-block-start: max(0rem, calc(var(--sticker-size) * 0.5 - 2.5rem));
     }
 
     .campaign-sticker {
@@ -812,7 +813,7 @@
       inset-inline-end: auto;
       inset-block-start: -3rem;
       inset-block-end: auto;
-      translate: -50% -50%;
+      translate: -50% -66%;
       inline-size: var(--sticker-size);
       rotate: -6deg;
     }
