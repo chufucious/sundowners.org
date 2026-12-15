@@ -388,7 +388,7 @@
 
 <div class="campaign-shell col-span-12">
   <header class="campaign-header">
-    <enhanced:img src={rexanSticker} alt="" class="campaign-sticker" sizes="(min-width: 90rem) 208px, (max-width: 768px) 104px, 128px" />
+    <enhanced:img src={rexanSticker} alt="" class="campaign-sticker" sizes="(min-width: 90rem) 208px, (max-width: 768px) 176px, 128px" />
     <h1 class="campaign-title">
       <span class="campaign-title__big">Help Rexan Roar!</span>
       <span class="campaign-title__sub">Upgrade Rexan’s sound system for our 10th anniversary in 2027</span>
@@ -796,13 +796,25 @@
     filter: drop-shadow(0 3px 3px oklch(0 0 none / 25%));
   }
 
+  /* Phones: a bigger Rexan, centered on the seam between the header photo and
+     the page, half over each. The seam sits 3rem above this header: the page
+     grid's 1rem gap plus the shell's 2rem top padding at this width. The
+     header's top padding drops the title below the sticker's lower half
+     (the image is about 1.45 times as tall as it is wide). */
   @media (width < 48rem) {
+    .campaign-header {
+      --sticker-size: clamp(8rem, 40cqi, 11rem);
+      padding-block-start: max(0rem, calc(var(--sticker-size) * 0.73 - 2.5rem));
+    }
+
     .campaign-sticker {
-      inset-inline-start: 2cqi;
+      inset-inline-start: 50%;
       inset-inline-end: auto;
-      inset-block-end: calc(100% + 0.25rem);
-      inline-size: clamp(4.5rem, 23cqi, 6.5rem);
-      rotate: -15deg;
+      inset-block-start: -3rem;
+      inset-block-end: auto;
+      translate: -50% -50%;
+      inline-size: var(--sticker-size);
+      rotate: -6deg;
     }
   }
 
