@@ -493,6 +493,7 @@
             <div
               class="progress-track"
               role="progressbar"
+              aria-label="Fundraising progress"
               aria-valuemin={0}
               aria-valuemax={activeGoal}
               aria-valuenow={AMOUNT_RAISED}
@@ -972,7 +973,8 @@
 
   .hero-dot {
     position: relative;
-    padding: 0.6rem 0.25rem;
+    /* Pads the 0.45rem dot to 1.5rem (24px) wide, the WCAG minimum target. */
+    padding: 0.6rem 0.525rem;
     border: 0;
     background: none;
     cursor: pointer;
