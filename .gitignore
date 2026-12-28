@@ -13,5 +13,9 @@ vite.config.ts.timestamp-*
 # Playwright
 /test-results/
 /playwright-report/
+
+# Lighthouse
+/.lighthouseci/
+/lighthouse-report/
 .wrangler/
 .dev.vars*
