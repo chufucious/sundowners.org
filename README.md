@@ -83,4 +83,12 @@ git diff --check
 
 The suite starts its own preview on port 4173 and covers desktop Chromium, desktop WebKit, and iPhone emulation. It checks page rendering, image loading, social tags and headers during client navigation, keyboard access, narrow-screen overflow, article links, galleries, the logo handoff, diagrams, video playback, and the table of contents. Some cases intentionally skip layouts where they do not apply. Review new content visually as well.
 
+Audit every page in the sitemap with Lighthouse, using the Chromium installed above:
+
+```sh
+bun run test:lighthouse
+```
+
+It builds the site, serves it on port 4193, and saves HTML reports to `lighthouse-report/`; nothing is uploaded. It fails if accessibility drops below 90, or best practices or SEO below 95. Performance under 80 only warns, because the score depends on your machine. For steadier performance numbers, close other work and add `--collect.numberOfRuns=3`. Thresholds live in `lighthouserc.cjs`.
+
 Deployment settings live in `netlify.toml`: `npm run build`, output `build/`, Node 22. Local preview and test commands do not publish the site.
